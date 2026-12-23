@@ -1,0 +1,31 @@
+{
+  "title": "Loss of memory in the dynamic Maxwell problem",
+  "description": "<p>We follow the complex zeros of the electric field of N charges in uniform motion, for N large. As currents, their curves converge to the average intersection of 3 random light cones. Does a typical zero keep following the same triple? For comparable charges it does not, for times with a random imaginary shift. Every limit of the paths has the one-time laws and the mean velocity of the random triple, with strictly smaller dispersion. If one of the charges has size M, much larger than N<sup>3/4</sup>, then the memory is kept for M much larger than N<sup>3/2</sup>, while for M much smaller the shifted paths follow the flow of the mean velocity field. For M of order N<sup>3/2</sup> the limit is a random flight, in compact regions, with the light cones exchanged one by one. We also obtain a stable law of index 4/3 for the field, and at least &kappa;N<sup>4/3</sup> births and as many deaths of pairs of real equilibria, with high probability, on a fixed time interval.</p><p>The record contains the paper and the Python and C programs used for the computations.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Opus 5.6"
+    },
+    {
+      "name": "Codex 6.3"
+    }
+  ],
+  "keywords": [
+    "point charges",
+    "Maxwell equations",
+    "moving charges",
+    "equilibrium points",
+    "Maxwell conjecture",
+    "complex zeros",
+    "light cones",
+    "random flight",
+    "stable laws",
+    "large N limit"
+  ]
+}
