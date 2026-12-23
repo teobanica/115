@@ -1,0 +1,4 @@
+c 0.1 zeros 499 passages 465 failed 0 label changes without exchange 1 | still with the triple at 1/4,1/2,3/4,1: [0.96  0.944 0.916 0.896] +- 0.014
+c 0.3 zeros 499 passages 1429 failed 0 label changes without exchange 6 | still with the triple at 1/4,1/2,3/4,1: [0.896 0.826 0.76  0.719] +- 0.02
+c 1.0 zeros 499 passages 4795 failed 0 label changes without exchange 6 | still with the triple at 1/4,1/2,3/4,1: [0.717 0.603 0.499 0.429] +- 0.022
+c 3.0 zeros 499 passages 14494 failed 0 label changes without exchange 8 | still with the triple at 1/4,1/2,3/4,1: [0.445 0.269 0.212 0.176] +- 0.017

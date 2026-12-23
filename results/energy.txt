@@ -1,0 +1,3 @@
+zeros_N100 number 59901 near 19837 mean of |v|^2 5.285 +- 0.117 median of |v| 1.481
+zeros_N1000 number 7984 near 2602 mean of |v|^2 4.746 +- 0.173 median of |v| 1.484
+common_points number 59901 near 19809 mean of |v|^2 5.209 +- 0.103 median of |v| 1.450

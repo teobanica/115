@@ -1,0 +1,8 @@
+t (0.1+0.2j) orbits on germs 1 on poles 1 bijective True lost 0 max exchanged 154
+t 0.0 orbits on germs 1 on poles 1 bijective True lost 0 max exchanged 140
+t (0.1+0.2j) orbits on germs 1 on poles 1 bijective True lost 0 max exchanged 168
+t 0.0 orbits on germs 1 on poles 1 bijective True lost 0 max exchanged 155
+t (0.1+0.2j) orbits on germs 1 on poles 1 bijective True lost 0 max exchanged 144
+t 0.0 orbits on germs 1 on poles 1 bijective True lost 0 max exchanged 157
+t (0.1+0.2j) orbits on germs 1 on poles 1 bijective True lost 0 max exchanged 164
+t 0.0 orbits on germs 1 on poles 1 bijective True lost 0 max exchanged 155

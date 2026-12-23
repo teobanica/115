@@ -1,0 +1,18 @@
+t100.flow rows 1497 with finite outputs 1463 near 516 | distance to the flow, all [1.171 2.227 3.938] near [0.734 1.009 1.43 ] +- 0.025 | displacement near [0.708 0.975 1.507]
+t1000.flow rows 1998 with finite outputs 1983 near 644 | distance to the flow, all [0.822 1.545 2.621] near [0.512 0.681 1.028] +- 0.019 | displacement near [0.558 0.785 1.239]
+t10000.flow rows 499 with finite outputs 498 near 170 | distance to the flow, all [0.516 0.987 1.689] near [0.321 0.436 0.576] +- 0.015 | displacement near [0.441 0.635 0.938]
+tc.flow rows 1969 with finite outputs 1955 near 659 | distance to the flow, all [1.986 3.313 5.43 ] near [1.204 1.746 2.493] +- 0.04 | displacement near [1.071 1.5   2.47 ]
+u2000_0.flow rows 899 with finite outputs 892 near 296 | distance to the flow, all [0.707 1.367 2.459] near [0.439 0.599 0.865] +- 0.027 | displacement near [0.502 0.708 1.144]
+u2000_1.flow rows 898 with finite outputs 893 near 325 | distance to the flow, all [1.653 2.797 4.746] near [1.019 1.454 2.125] +- 0.046 | displacement near [0.919 1.371 2.248]
+u2000_10.flow rows 899 with finite outputs 889 near 302 | distance to the flow, all [1.083 1.994 3.284] near [0.622 0.905 1.302] +- 0.026 | displacement near [0.636 0.928 1.568]
+u2000_3.flow rows 899 with finite outputs 884 near 292 | distance to the flow, all [1.389 2.519 4.353] near [0.814 1.194 1.659] +- 0.057 | displacement near [0.827 1.129 1.821]
+u2000_30.flow rows 899 with finite outputs 885 near 285 | distance to the flow, all [0.812 1.504 2.795] near [0.47  0.647 0.967] +- 0.027 | displacement near [0.516 0.751 1.161]
+t100.flow 509 coefficient 0.724 +- 0.053
+t1000.flow 644 coefficient 0.994 +- 0.04
+t10000.flow 170 coefficient 0.989 +- 0.053
+tc.flow 608 coefficient 0.156 +- 0.074
+u2000_0.flow 296 coefficient 1.032 +- 0.057
+u2000_1.flow 306 coefficient 0.566 +- 0.091
+u2000_10.flow 301 coefficient 0.986 +- 0.083
+u2000_3.flow 284 coefficient 0.636 +- 0.091
+u2000_30.flow 284 coefficient 0.924 +- 0.06

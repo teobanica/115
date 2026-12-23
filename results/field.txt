@@ -1,0 +1,7 @@
+Seed base 44123. Characteristic function of the real first coordinate at 1.
+Limiting prediction (Sobol quadrature) 0.376287
+8192 independent field samples per N.
+    N  median norm  mean cosine  standard error
+  100  2.75547     0.39290      0.00694
+ 1000  2.81159     0.38503      0.00692
+10000  2.85163     0.37203      0.00698

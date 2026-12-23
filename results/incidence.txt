@@ -1,0 +1,3 @@
+largest error in the 2 formulas 6.4e-14
+tangent light cones, dimension: number of solutions {2: 100} smallest relative singular value 7.3e-03
+light cones through 2 points, dimension: number of solutions {2: 100} smallest relative singular value 2.1e-03

@@ -1,0 +1,6 @@
+N 3 near the charges [8, 8] points on lines, zeros [(2, 12), (2, 12)] pairs [(12, 108)] triples []
+different zeros 148 expected 148 Z_N+I_N 148
+N 4 near the charges [16, 16, 16] points on lines, zeros [(2, 24), (2, 24), (2, 24)] pairs [(12, 216), (12, 216), (12, 216)] triples [(8, 216)]
+different zeros 984 expected 984 Z_N+I_N 984
+N 5 near the charges [32, 32, 32, 32] points on lines, zeros [(2, 48), (2, 48), (2, 48), (2, 48)] pairs [(12, 432), (12, 432), (12, 432), (12, 432), (12, 432), (12, 432)] triples [(8, 432), (8, 432), (8, 432), (8, 432)]
+different zeros 4640 expected 4640 Z_N+I_N 4640

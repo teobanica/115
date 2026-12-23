@@ -1,0 +1,17 @@
+flow: x(1/2)-x(0) [ 0.08 +0.049j -0.064+0.035j  0.035-0.044j] x(1)-x(0) [ 0.275+0.186j -0.206+0.135j  0.11 -0.169j] lengths 0.13133094254011 0.4595698897026006
+100 clouds 180 zeros 900 t 1/2 mean [ 0.056+0.049j -0.059+0.047j  0.018-0.056j] error [0.013 0.014 0.012] error of the real parts [0.01  0.012 0.01 ] of the imaginary parts [0.008 0.008 0.007] spread rms 0.581 median 0.446
+100 clouds 180 zeros 900 t 1 mean [ 0.207+0.215j -0.173+0.161j  0.052-0.206j] error [0.028 0.03  0.026] error of the real parts [0.023 0.024 0.022] of the imaginary parts [0.017 0.017 0.015] spread rms 1.229 median 0.854
+   changes of closest cone, median 6.0
+1000 clouds 36 zeros 180 t 1/2 mean [ 0.056+0.052j -0.043+0.036j  0.023-0.049j] error [0.017 0.018 0.017] error of the real parts [0.015 0.017 0.013] of the imaginary parts [0.009 0.009 0.011] spread rms 0.367 median 0.292
+1000 clouds 36 zeros 180 t 1 mean [ 0.225+0.189j -0.165+0.127j  0.079-0.2j  ] error [0.032 0.032 0.032] error of the real parts [0.027 0.027 0.025] of the imaginary parts [0.017 0.018 0.021] spread rms 0.666 median 0.536
+   changes of closest cone, median 20.0
+10000 clouds 20 zeros 80 t 1/2 mean [ 0.073+0.059j -0.064+0.045j  0.029-0.039j] error [0.013 0.015 0.013] error of the real parts [0.012 0.01  0.008] of the imaginary parts [0.006 0.011 0.01 ] spread rms 0.208 median 0.189
+10000 clouds 20 zeros 80 t 1 mean [ 0.255+0.196j -0.216+0.15j   0.096-0.165j] error [0.023 0.026 0.024] error of the real parts [0.02  0.02  0.017] of the imaginary parts [0.011 0.018 0.018] spread rms 0.396 median 0.343
+   changes of closest cone, median 64.5
+flow: x(1/2)-x(0) [ 0.12 +0.019j  0.018+0.089j -0.078+0.053j] x(1)-x(0) [ 0.423+0.064j  0.08 +0.319j -0.258+0.192j] lengths 0.17827769354133266 0.6283834838196718
+1000 clouds 40 zeros 160 t 1/2 mean [ 0.093+0.023j  0.025+0.074j -0.087+0.048j] error [0.024 0.019 0.025] error of the real parts [0.02  0.014 0.022] of the imaginary parts [0.014 0.013 0.013] spread rms 0.460 median 0.358
+1000 clouds 40 zeros 160 t 1 mean [ 0.367+0.1j    0.072+0.312j -0.279+0.183j] error [0.048 0.042 0.045] error of the real parts [0.04  0.033 0.039] of the imaginary parts [0.027 0.026 0.024] spread rms 0.928 median 0.749
+   changes of closest cone, median 19.0
+10000 clouds 8 zeros 32 t 1/2 mean [ 0.108-0.01j   0.046+0.091j -0.054+0.07j ] error [0.034 0.029 0.028] error of the real parts [0.033 0.021 0.02 ] of the imaginary parts [0.014 0.023 0.023] spread rms 0.275 median 0.244
+10000 clouds 8 zeros 32 t 1 mean [ 0.397+0.018j  0.101+0.315j -0.184+0.204j] error [0.065 0.04  0.043] error of the real parts [0.067 0.025 0.029] of the imaginary parts [0.018 0.034 0.036] spread rms 0.471 median 0.345
+   changes of closest cone, median 60.0

@@ -1,0 +1,28 @@
+c 0.1 zeros 498 passages 525 failed 0 label changes without exchange 3 | still with the triple at 1/4,1/2,3/4,1: [0.968 0.938 0.908 0.873] +- 0.015
+c 0.3 zeros 498 passages 1508 failed 0 label changes without exchange 5 | still with the triple at 1/4,1/2,3/4,1: [0.908 0.843 0.771 0.701] +- 0.021
+c 1.0 zeros 498 passages 4982 failed 0 label changes without exchange 12 | still with the triple at 1/4,1/2,3/4,1: [0.725 0.59  0.494 0.408] +- 0.022
+c 3.0 zeros 498 passages 14498 failed 0 label changes without exchange 15 | still with the triple at 1/4,1/2,3/4,1: [0.474 0.323 0.235 0.177] +- 0.017
+c 0.1 zeros 499 passages 501 failed 0 label changes without exchange 1 | still with the triple at 1/4,1/2,3/4,1: [0.96  0.938 0.9   0.878] +- 0.015
+c 0.3 zeros 499 passages 1495 failed 0 label changes without exchange 2 | still with the triple at 1/4,1/2,3/4,1: [0.9   0.84  0.766 0.721] +- 0.02
+c 1.0 zeros 499 passages 4915 failed 0 label changes without exchange 8 | still with the triple at 1/4,1/2,3/4,1: [0.758 0.611 0.511 0.453] +- 0.022
+c 3.0 zeros 499 passages 14863 failed 0 label changes without exchange 15 | still with the triple at 1/4,1/2,3/4,1: [0.485 0.305 0.21  0.178] +- 0.017
+c 0.1 zeros 498 passages 547 failed 0 label changes without exchange 2 | still with the triple at 1/4,1/2,3/4,1: [0.97  0.932 0.89  0.861] +- 0.015
+c 0.3 zeros 498 passages 1576 failed 0 label changes without exchange 2 | still with the triple at 1/4,1/2,3/4,1: [0.912 0.819 0.753 0.715] +- 0.02
+c 1.0 zeros 498 passages 5262 failed 0 label changes without exchange 4 | still with the triple at 1/4,1/2,3/4,1: [0.705 0.546 0.438 0.382] +- 0.022
+c 3.0 zeros 498 passages 15754 failed 0 label changes without exchange 8 | still with the triple at 1/4,1/2,3/4,1: [0.462 0.273 0.177 0.141] +- 0.016
+c 0.1 zeros 499 passages 532 failed 0 label changes without exchange 0 | still with the triple at 1/4,1/2,3/4,1: [0.968 0.926 0.91  0.886] +- 0.014
+c 0.3 zeros 499 passages 1522 failed 0 label changes without exchange 3 | still with the triple at 1/4,1/2,3/4,1: [0.91  0.818 0.762 0.713] +- 0.02
+c 1.0 zeros 499 passages 5102 failed 0 label changes without exchange 11 | still with the triple at 1/4,1/2,3/4,1: [0.721 0.561 0.481 0.403] +- 0.022
+c 3.0 zeros 499 passages 15215 failed 0 label changes without exchange 12 | still with the triple at 1/4,1/2,3/4,1: [0.457 0.285 0.212 0.162] +- 0.017
+c 0.1 zeros 499 passages 452 failed 0 label changes without exchange 2 | still with the triple at 1/4,1/2,3/4,1: [0.952 0.928 0.91  0.888] +- 0.014
+c 0.3 zeros 499 passages 1354 failed 0 label changes without exchange 4 | still with the triple at 1/4,1/2,3/4,1: [0.888 0.818 0.772 0.731] +- 0.02
+c 1.0 zeros 499 passages 4704 failed 0 label changes without exchange 12 | still with the triple at 1/4,1/2,3/4,1: [0.739 0.591 0.493 0.429] +- 0.022
+c 3.0 zeros 499 passages 14443 failed 0 label changes without exchange 16 | still with the triple at 1/4,1/2,3/4,1: [0.497 0.329 0.242 0.188] +- 0.018
+c 0.1 zeros 499 passages 517 failed 0 label changes without exchange 2 | still with the triple at 1/4,1/2,3/4,1: [0.97  0.928 0.896 0.876] +- 0.015
+c 0.3 zeros 499 passages 1484 failed 0 label changes without exchange 7 | still with the triple at 1/4,1/2,3/4,1: [0.9   0.804 0.762 0.731] +- 0.02
+c 1.0 zeros 499 passages 5120 failed 0 label changes without exchange 8 | still with the triple at 1/4,1/2,3/4,1: [0.707 0.545 0.469 0.419] +- 0.022
+c 3.0 zeros 499 passages 15198 failed 0 label changes without exchange 17 | still with the triple at 1/4,1/2,3/4,1: [0.457 0.305 0.224 0.196] +- 0.018
+c 0.1 zeros 498 passages 529 failed 0 label changes without exchange 3 | still with the triple at 1/4,1/2,3/4,1: [0.966 0.93  0.912 0.89 ] +- 0.014
+c 0.3 zeros 498 passages 1624 failed 0 label changes without exchange 7 | still with the triple at 1/4,1/2,3/4,1: [0.873 0.795 0.741 0.697] +- 0.021
+c 1.0 zeros 498 passages 5198 failed 0 label changes without exchange 11 | still with the triple at 1/4,1/2,3/4,1: [0.677 0.52  0.444 0.4  ] +- 0.022
+c 3.0 zeros 498 passages 15450 failed 0 label changes without exchange 14 | still with the triple at 1/4,1/2,3/4,1: [0.428 0.275 0.209 0.173] +- 0.017

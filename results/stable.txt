@@ -1,0 +1,3 @@
+N 100 quantiles 1/4 1/2 3/4: [1.81 2.74 4.54] tail at u=20,50,100: [np.float64(1.7), np.float64(1.6), np.float64(1.6)] mean of e^{i phase}, e^{2i phase} [-0.-0.j -0.+0.j]
+N 1000 quantiles 1/4 1/2 3/4: [1.89 2.8  4.61] tail at u=20,50,100: [np.float64(1.7), np.float64(1.7), np.float64(1.5)] mean of e^{i phase}, e^{2i phase} [ 0.-0.j   -0.-0.01j]
+N 10000 quantiles 1/4 1/2 3/4: [1.93 2.85 4.69] tail at u=20,50,100: [np.float64(1.6), np.float64(1.6), np.float64(1.5)] mean of e^{i phase}, e^{2i phase} [ 0.02-0.01j -0.01-0.j  ]

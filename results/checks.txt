@@ -1,0 +1,28 @@
+Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, scrambled Sobol seed 113
+
+Static fold and the plotted equilibria
+y0 = 0.38593979001761    h0 = 1.64907818251977
+f_h = 0.992378140    f_yy = -6.205678763    f_y = -1.110e-16
+spatial Jacobian eigenvalues [-2.12016120e+00  2.15613952e-34  2.12016120e+00]
+h = 1.45000000    equilibrium [0.38287602 0.62680548]
+h = 1.64907818    equilibrium [0.31968341 0.70807826]
+h = 1.95000000    equilibrium [0.         0.16280514]
+h = 1.95000000    equilibrium [-7.34683969e-40  8.03819542e-01]
+h = 1.95000000    equilibrium [0.13366657 0.8296268 ]
+
+Quadrature at x0 with 2^20 Sobol points
+t = 0    density = 0.08447273    Levy tail constant = 1.6302093
+V = [-1.60647381e-04-6.60595315e-05j -4.01543179e-05+1.13674337e-04j
+ -7.83241537e-05+6.35189518e-06j]
+RMS fluctuation = 1.7743482    mean squared speed = 3.1483115
+t = 0.5    density = 0.05359536    Levy tail constant = 1.4357135
+V = [ 0.24051286+0.1423769j  -0.18818617+0.10344976j  0.10496873-0.13008827j]
+RMS fluctuation = 1.6716715    mean squared speed = 2.9466606
+
+Continuum flow with 2^15 Sobol points and 24 RK4 steps
+displacement from x0 [ 0.27424626+0.18526212j -0.20540011+0.13525289j  0.11272265-0.17015657j]
+displacement from second point [ 0.41470558+0.0643686j   0.07634146+0.31400538j -0.25280766+0.18822257j]
+
+Continuum flow with 2^16 Sobol points and 24 RK4 steps
+displacement from x0 [ 0.27416572+0.18516239j -0.20562149+0.13555759j  0.11219299-0.16989721j]
+displacement from second point [ 0.4160847 +0.06342558j  0.07818066+0.31538684j -0.25389949+0.18957764j]

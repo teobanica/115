@@ -1,0 +1,1909 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Loss of memory in the dynamic Maxwell problem}
+\author{Lynx 2.2, Opus 5.6 and Codex 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We follow the complex zeros of the electric field of $N$ charges in uniform motion, for $N$ large. As currents, their curves converge to the average intersection of $3$ random light cones. Does a typical zero keep following the same triple? For comparable charges it does not, for times with a random imaginary shift. Every limit of the paths has the one-time laws and the mean velocity of the random triple, with strictly smaller dispersion. If one of the charges has size $M$, much larger than $N^{3/4}$, then the memory is kept for $M$ much larger than $N^{3/2}$, while for $M$ much smaller the shifted paths follow the flow of the mean velocity field. For $M$ of order $N^{3/2}$ the limit is a random flight, in compact regions, with the light cones exchanged one by one. We also obtain a stable law of index $4/3$ for the field, and at least $\kappa N^{4/3}$ births and as many deaths of pairs of real equilibria, with high probability, on a fixed time interval.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take $N$ point charges in $\mathbb R^3$, each moving with its own constant velocity. Where does their electric field vanish? For charges at rest this is the Maxwell problem. See Gabrielov, Novikov and Shapiro \cite{GNS} for background, and Arathoon, Ball and Kvalheim \cite{ABK} and Enciso and Peralta-Salas \cite{EPS} for recent progress. As the charges move, the equilibria appear and disappear in pairs.
+
+To follow a pair past its disappearance we allow complex positions. There is a second choice to make. Each distance involves a square root whose continuation can change its sign. We therefore count the zeros over all choices of signs, identifying simultaneous reversal. At a general time, for generic positions and velocities, the number is
+\[
+ Z_N=2^{N-2}(N-1)\big(9(N-2)^2+4\big)
+\]
+by \cite{FL}. Varying time gives an algebraic curve $\Gamma_N$ in complex spacetime, with the choices of roots retained. For generic data this curve is irreducible, with a known number of meetings \cite{OL}.
+
+Suppose now that $N$ is large. At a fixed time the law of a uniformly chosen zero approaches that of a uniformly chosen common point of the light cones of $3$ independent charges. There are $8$ such points for a general triple. If one charge dominates sufficiently, a typical zero even follows a common point of the \emph{same} triple over a whole interval \cite{OL}. What happens for comparable charges? Does a zero remember its triple?
+
+More snapshots need not answer this question. Imagine exchanging the labels of nearby zeros at many times. Every picture, even with velocity arrows, stays the same. Yet a path traced by a single label can change altogether. Here the paths are prescribed by analytic continuation.
+
+Take units with $c=1$. The pairs $p=(a,\beta)$ of initial position and velocity are independent with a common law $\rho$ having a bounded density on a bounded open set $\Omega$, bounded below by a positive constant on each compact subset, and $|\beta|<b<1$. The charges $q_i$ are prescribed independently of these pairs. Write
+\[
+ z_p=x-a-t\beta,\qquad L_p=(1-|\beta|^2)z_p\cdot z_p+(\beta\cdot z_p)^2,\qquad
+ \Phi=\int\log|L_p|\,d\rho(p).
+\]
+The product is bilinear. The field we continue is
+\[
+ E(x,t)=\sum_{j=1}^N q_j(1-|\beta_j|^2)\frac{z_{p_j}}{r_j^3},\qquad r_j^2=L_{p_j}.
+\] The light cone $L_p=0$ is the locus where the retarded and advanced times coincide. Denote by $U$ the points outside $\mathbb R^4$ on at least one such cone with $p\in\Omega$. Let $H$ be the complex Hessian of $\Phi$ with conjugated derivatives in the rows, and $H_x$ its spatial block.
+
+\begin{introthm}
+If $\log(\max_i|q_i|/\min_i|q_i|)=o(N)$, then almost surely $[\Gamma_N]/Z_N$ converges as a current to the mean current of the intersections of $3$ independent light cones divided by $8$. The limiting mean velocity $V$ and covariance $C$ are given by
+\[
+ H_x V=-(\Phi_{\bar x_k t})_{k=1}^3,\qquad
+ C=\frac{\det H}{\det H_x}H_x^{-1}
+\]
+almost everywhere on $U$, in the sense of averages against tests in position and complex time.
+\end{introthm}
+
+Thus the zeros and the intersections of triples have the same limiting first and second velocity moments. We next take a limit of paths \emph{before} computing velocities. Choose a compact real interval $J$ of positive length, and translate it by $iu$, with $u$ uniform in $(-\delta,\delta)$, for a fixed $\delta>0$. Choose a zero uniformly at the left endpoint and follow it. We use the same rule for a common point of $3$ random cones. To measure a velocity at a point, sample the time uniformly on $J$ as well and condition on the observed position and time. This gives the normalized occupation measure.
+
+\begin{introthm}
+Suppose $1/K\le |q_i|\le K$ with $K$ fixed. For almost every realization of the data the laws of the shifted paths are tight in $C(J,\mathbb C^4)$. Every subsequential limit has absolutely continuous paths, the same one-time laws as the common point of a random triple, and mean velocity $V$. Its velocity covariance is strictly smaller than $C$ in every complex direction, almost everywhere for the occupation measure.
+\end{introthm}
+
+This rules out the random-triple path law. A part of the velocity dispersion disappears when we pass to the limit of the paths. Does all of it disappear? If so, the limiting paths satisfy $\dot x=V(x,t)$. We conjecture this, also for real time. Figure \ref{fig1} shows an experiment, in real time, with zeros starting close to the same point.
+
+\begin{figure}[htb]\centering\begin{tikzpicture}[scale=.955]
+\draw[brown] (0.00,0) rectangle (7.02,5.20);
+\draw[brown] (1.17,0)--(1.17,-.1) node[below] {\small $-0.5$};
+\draw[brown] (2.47,0)--(2.47,-.1) node[below] {\small $0$};
+\draw[brown] (3.77,0)--(3.77,-.1) node[below] {\small $0.5$};
+\draw[brown] (5.07,0)--(5.07,-.1) node[below] {\small $1$};
+\draw[brown] (6.37,0)--(6.37,-.1) node[below] {\small $1.5$};
+\draw[brown] (0.00,1.17)--(-0.10,1.17) node[left] {\small $0$};
+\draw[brown] (0.00,2.47)--(-0.10,2.47) node[left] {\small $0.5$};
+\draw[brown] (0.00,3.77)--(-0.10,3.77) node[left] {\small $1$};
+\draw[brown] (0.00,5.07)--(-0.10,5.07) node[left] {\small $1.5$};
+\fill[blue] (3.08,2.57) circle (.05);
+\fill[blue] (3.56,2.87) circle (.05);
+\fill[blue] (4.22,2.93) circle (.05);
+\fill[blue] (3.45,1.02) circle (.05);
+\fill[blue] (2.23,2.24) circle (.05);
+\fill[blue] (2.89,1.31) circle (.05);
+\fill[blue] (1.95,1.68) circle (.05);
+\fill[blue] (4.20,2.48) circle (.05);
+\fill[blue] (2.79,2.90) circle (.05);
+\fill[blue] (2.17,2.40) circle (.05);
+\fill[blue] (6.22,3.17) circle (.05);
+\fill[blue] (2.64,3.06) circle (.05);
+\fill[blue] (3.67,2.93) circle (.05);
+\fill[blue] (3.71,2.20) circle (.05);
+\fill[blue] (3.47,2.70) circle (.05);
+\fill[blue] (2.83,2.00) circle (.05);
+\fill[blue] (2.85,4.30) circle (.05);
+\fill[blue] (2.36,3.55) circle (.05);
+\fill[blue] (1.62,2.02) circle (.05);
+\fill[blue] (1.12,3.81) circle (.05);
+\fill[blue] (4.87,3.10) circle (.05);
+\fill[blue] (2.89,4.15) circle (.05);
+\fill[blue] (5.65,1.79) circle (.05);
+\fill[blue] (4.78,3.23) circle (.05);
+\fill[blue] (4.68,3.97) circle (.05);
+\fill[blue] (4.39,4.13) circle (.05);
+\fill[blue] (3.85,2.52) circle (.05);
+\fill[blue] (2.35,2.50) circle (.05);
+\fill[blue] (5.88,1.77) circle (.05);
+\fill[blue] (2.91,2.76) circle (.05);
+\fill[blue] (3.21,2.59) circle (.05);
+\fill[blue] (4.36,3.13) circle (.05);
+\fill[blue] (4.19,4.52) circle (.05);
+\fill[blue] (2.26,1.85) circle (.05);
+\fill[blue] (3.73,1.97) circle (.05);
+\fill[blue] (6.28,3.49) circle (.05);
+\fill[blue] (3.21,2.42) circle (.05);
+\fill[blue] (5.50,3.11) circle (.05);
+\fill[blue] (4.48,1.90) circle (.05);
+\fill[blue] (4.85,2.63) circle (.05);
+\fill[blue] (2.99,3.83) circle (.05);
+\fill[blue] (4.76,2.79) circle (.05);
+\fill[blue] (3.56,3.97) circle (.05);
+\fill[blue] (3.17,2.55) circle (.05);
+\fill[blue] (2.64,2.49) circle (.05);
+\fill[blue] (4.45,2.32) circle (.05);
+\fill[blue] (3.55,3.05) circle (.05);
+\fill[blue] (5.13,2.27) circle (.05);
+\fill[blue] (3.29,4.33) circle (.05);
+\fill[blue] (4.61,3.48) circle (.05);
+\fill[blue] (4.07,2.59) circle (.05);
+\fill[blue] (3.21,2.54) circle (.05);
+\fill[blue] (3.44,2.04) circle (.05);
+\fill[blue] (5.34,1.82) circle (.05);
+\fill[blue] (4.90,4.07) circle (.05);
+\fill[blue] (3.24,2.71) circle (.05);
+\fill[blue] (2.59,3.00) circle (.05);
+\fill[blue] (2.60,3.41) circle (.05);
+\fill[blue] (3.81,3.98) circle (.05);
+\fill[blue] (3.93,2.19) circle (.05);
+\fill[blue] (3.42,3.21) circle (.05);
+\fill[blue] (3.73,3.42) circle (.05);
+\fill[blue] (2.88,1.77) circle (.05);
+\fill[blue] (3.19,2.99) circle (.05);
+\fill[blue] (3.28,2.78) circle (.05);
+\fill[blue] (3.81,4.75) circle (.05);
+\fill[blue] (2.79,2.66) circle (.05);
+\fill[blue] (3.22,2.72) circle (.05);
+\fill[blue] (2.93,2.93) circle (.05);
+\draw[brown,very thick,->] (3.25,2.47)--(3.26,2.47)--(3.28,2.49)--(3.32,2.51)--(3.39,2.55)--(3.46,2.60)--(3.54,2.65)--(3.63,2.72)--(3.73,2.79)--(3.84,2.87)--(3.96,2.95);
+\node at (1.00,4.80) {$N=100$};
+% 69 of 80 in the window
+\draw[brown] (7.90,0) rectangle (14.92,5.20);
+\draw[brown] (9.07,0)--(9.07,-.1) node[below] {\small $-0.5$};
+\draw[brown] (10.37,0)--(10.37,-.1) node[below] {\small $0$};
+\draw[brown] (11.67,0)--(11.67,-.1) node[below] {\small $0.5$};
+\draw[brown] (12.97,0)--(12.97,-.1) node[below] {\small $1$};
+\draw[brown] (14.27,0)--(14.27,-.1) node[below] {\small $1.5$};
+\draw[brown] (7.90,1.17)--(7.80,1.17) node[left] {\small $0$};
+\draw[brown] (7.90,2.47)--(7.80,2.47) node[left] {\small $0.5$};
+\draw[brown] (7.90,3.77)--(7.80,3.77) node[left] {\small $1$};
+\draw[brown] (7.90,5.07)--(7.80,5.07) node[left] {\small $1.5$};
+\fill[magenta] (11.94,2.78) circle (.05);
+\fill[magenta] (12.69,2.63) circle (.05);
+\fill[magenta] (11.85,2.70) circle (.05);
+\fill[magenta] (11.80,3.03) circle (.05);
+\fill[magenta] (11.30,3.14) circle (.05);
+\fill[magenta] (11.84,2.86) circle (.05);
+\fill[magenta] (11.67,2.72) circle (.05);
+\fill[magenta] (12.48,2.98) circle (.05);
+\fill[magenta] (11.74,2.94) circle (.05);
+\fill[magenta] (12.18,3.20) circle (.05);
+\fill[magenta] (12.37,3.32) circle (.05);
+\fill[magenta] (12.06,2.87) circle (.05);
+\fill[magenta] (12.09,3.30) circle (.05);
+\fill[magenta] (11.59,2.80) circle (.05);
+\fill[magenta] (11.42,3.15) circle (.05);
+\fill[magenta] (11.69,2.36) circle (.05);
+\fill[magenta] (11.55,3.01) circle (.05);
+\fill[magenta] (12.32,3.18) circle (.05);
+\fill[magenta] (12.04,3.06) circle (.05);
+\fill[magenta] (11.41,2.63) circle (.05);
+\fill[magenta] (11.31,2.71) circle (.05);
+\fill[magenta] (11.67,3.19) circle (.05);
+\fill[magenta] (11.38,2.69) circle (.05);
+\fill[magenta] (11.53,2.97) circle (.05);
+\fill[magenta] (12.15,2.37) circle (.05);
+\fill[magenta] (11.61,3.27) circle (.05);
+\fill[magenta] (11.57,2.73) circle (.05);
+\fill[magenta] (11.79,2.96) circle (.05);
+\fill[magenta] (12.35,2.78) circle (.05);
+\fill[magenta] (11.69,2.82) circle (.05);
+\fill[magenta] (12.75,3.32) circle (.05);
+\fill[magenta] (11.56,3.06) circle (.05);
+\fill[magenta] (11.75,2.82) circle (.05);
+\fill[magenta] (12.65,3.29) circle (.05);
+\fill[magenta] (11.53,3.27) circle (.05);
+\fill[magenta] (12.06,3.12) circle (.05);
+\fill[magenta] (11.17,3.08) circle (.05);
+\fill[magenta] (12.75,2.91) circle (.05);
+\fill[magenta] (11.43,3.71) circle (.05);
+\fill[magenta] (11.59,3.25) circle (.05);
+\fill[magenta] (12.32,2.88) circle (.05);
+\fill[magenta] (12.14,3.13) circle (.05);
+\fill[magenta] (12.97,2.89) circle (.05);
+\fill[magenta] (11.39,2.71) circle (.05);
+\fill[magenta] (11.70,2.66) circle (.05);
+\fill[magenta] (12.14,2.94) circle (.05);
+\fill[magenta] (12.03,4.19) circle (.05);
+\fill[magenta] (11.94,2.68) circle (.05);
+\fill[magenta] (10.62,2.53) circle (.05);
+\fill[magenta] (11.43,3.43) circle (.05);
+\fill[magenta] (11.33,3.73) circle (.05);
+\fill[magenta] (11.94,2.56) circle (.05);
+\fill[magenta] (12.64,3.27) circle (.05);
+\fill[magenta] (11.92,2.95) circle (.05);
+\fill[magenta] (12.26,3.02) circle (.05);
+\fill[magenta] (11.48,2.93) circle (.05);
+\fill[magenta] (11.24,3.05) circle (.05);
+\fill[magenta] (12.86,3.18) circle (.05);
+\fill[magenta] (11.69,2.91) circle (.05);
+\fill[magenta] (11.19,2.70) circle (.05);
+\fill[magenta] (11.85,3.37) circle (.05);
+\fill[magenta] (11.76,2.76) circle (.05);
+\fill[magenta] (12.15,3.25) circle (.05);
+\fill[magenta] (11.23,3.07) circle (.05);
+\fill[magenta] (11.35,3.04) circle (.05);
+\fill[magenta] (12.22,2.76) circle (.05);
+\fill[magenta] (11.54,2.92) circle (.05);
+\fill[magenta] (11.35,3.49) circle (.05);
+\fill[magenta] (11.78,2.79) circle (.05);
+\fill[magenta] (11.60,2.49) circle (.05);
+\fill[magenta] (11.99,2.93) circle (.05);
+\fill[magenta] (12.08,2.96) circle (.05);
+\fill[magenta] (11.89,3.46) circle (.05);
+\fill[magenta] (11.34,3.04) circle (.05);
+\fill[magenta] (11.86,2.79) circle (.05);
+\fill[magenta] (11.13,2.34) circle (.05);
+\fill[magenta] (11.96,2.87) circle (.05);
+\fill[magenta] (11.65,2.85) circle (.05);
+\fill[magenta] (11.09,2.51) circle (.05);
+\fill[magenta] (11.39,3.22) circle (.05);
+\draw[brown,very thick,->] (11.15,2.47)--(11.16,2.47)--(11.18,2.49)--(11.22,2.51)--(11.29,2.55)--(11.36,2.60)--(11.44,2.65)--(11.53,2.72)--(11.63,2.79)--(11.74,2.87)--(11.86,2.95);
+\node at (8.90,4.80) {$N=10000$};
+% 80 of 80 in the window
+\end{tikzpicture}\caption{First coordinate at time $1$ for $80$ selected zeros. The windows show $69$ on the left and all $80$ on the right. The arrow follows $\dot x=V(x,t)$ from the initial center.}\label{fig1}\end{figure}
+
+We can prove the conjecture in an intermediate case, where one of the charges is larger than the others. Then the light cones come to a zero one after the other. The ordinary charges are now random, with a common symmetric law and $1/K\le|q_i|\le K$, the density of $\rho$ extended by $0$ is continuous at almost every point, and we average the probabilities over the data.
+
+\begin{introthm}
+Suppose that one charge has the size $M$, with $M/N^{3/4}\to\infty$. If $M/N^{3/2}\to\infty$ then, with probability tending to $1$, a uniform zero follows a common point of the light cones of the same $3$ charges on a given real interval of positive length. If $M/N^{3/2}\to0$ then this probability tends to $0$, and every limit of the shifted paths satisfies $\dot x=V(x,t)$ at almost all times.
+\end{introthm}
+
+For $M=(N/c)^{3/2}$ with $c$ fixed the limiting probability to keep the triple is strictly between $0$ and $1$, and the path of the zero converges to a random flight, until its exit from a compact subset of $\mathbb C^3-\mathbb R^3$. The light cones are exchanged according to an algebraic function, which for $2$ close light cones lives on the Fermat cubic $X^3+Y^3=1$. The $4$ triples among $4$ light cones play the same role in it, and this symmetry gives the averaging of the velocities in the last case.
+
+How many cones influence a zero at once, for comparable charges? The smallest $|L_p|$ have scale $N^{-1/2}$ at a point of $U$. For the next $2$ theorems take independent charges of common symmetric law with $1/K\le|q_i|\le K$, independent of the positions and velocities.
+
+\begin{introthm}
+For these symmetric charges, at almost every $w=(x,t)\in U$ the rescaled field $N^{-3/4}E(w)$ converges in law to a circularly symmetric stable vector of index $4/3$. With principal roots, the local fields $N^{-3/4}E(w+N^{-1/2}(\xi,\tau))$ converge in finite-dimensional distributions to an explicit sum over a Poisson process of light cones.
+\end{introthm}
+
+At a given point we can have $2$ different limiting laws, even for a density which is continuous in $\Omega$. Finally we count the births and deaths of pairs of real equilibria, as simple folds.
+
+\begin{introthm}
+For symmetric random charges as above, fix a compact real interval $J$ of positive length. With probability at least $1-\exp(-cN^{1/3})$ there are at least $\kappa N$ simple real equilibria at every time in $J$, and at least $\kappa|I|N^{4/3}$ births and as many deaths in every subinterval $I\subset J$ of length at least $C_0N^{-1/3}$. Here $c,\kappa,C_0>0$ are independent of $N$, for $N$ sufficiently large.
+\end{introthm}
+
+In real space the separation of neighboring charges gives the scale $N^{-1/3}$. In complex space distance to a cone of real codimension $2$ gives the scale $N^{-1/2}$.
+
+For random polynomials undergoing the heat flow, Hall and Ho \cite{HH} conjectured a law of motion for the zeros. Hall, Ho, Jalowy and Kabluchko \cite{HHJK} proved a transport result for the limiting distribution in a large class of examples. For transport to random zeros by a gradient flow see Nazarov, Sodin and Volberg \cite{NSV}.
+
+The paper is organized as follows. In Sections 1 and 2 we study the light cones and the curves of the zeros, and in Section 3 the mean velocity field. Section 4 is about the loss of memory, and Section 5 about the field near a point. In Sections 6 and 7 we study the exchange of the light cones, and the case of one large charge. Section 8 contains the experiments, Section 9 is about births and deaths, and Section 10 about the flow at infinity, with open questions.
+
+\section{Light cones through a point}
+
+For a charge in uniform motion, the retarded and advanced times are the $2$ roots in $s$ of
+\[
+ (t-s)^2=(x-a-s\beta)\cdot(x-a-s\beta).
+\]
+We take $c=1$ and use the bilinear product on $\mathbb C^3$. Write $p=(a,\beta)$, with $a,\beta\in\mathbb R^3$ and $|\beta|<1$, and put $z_p=x-a-t\beta$. The discriminant of the equation in $s$ is $4L_p(x,t)$, where
+\[
+ L_p(x,t)=Q_\beta(z_p),\qquad
+ Q_\beta(z)=(1-\beta^2)z\cdot z+(\beta\cdot z)^2=z\cdot M_\beta z.
+\]
+Here $\beta^2=|\beta|^2$. The form is positive definite on $\mathbb R^3$, with determinant $(1-\beta^2)^2$. We call $L_p=0$ the light cone of $p$.
+
+For $N$ charges we use the indices $i=1,\ldots,N$ in place of $p_i=(a_i,\beta_i)$. With $\mu_i=q_i(1-\beta_i^2)$ their electric field is
+\[
+ E(x,t)=\sum_{i=1}^N\mu_i\frac{z_i}{r_i^3},\qquad r_i^2=L_i(x,t).
+\]
+A choice of the signs of the $r_i$, modulo a common sign, is called a sheet. A complex zero is a point with $E=0$ on a specified sheet, with all $r_i\ne0$. At real points the sheets correspond to the $2^{N-1}$ choices of signs of the charges up to a common sign.
+
+The derivative of $L_p$ has the $4$ entries $G_p=(g_p,-g_p\cdot\beta)$, with $g_p=2M_\beta z_p$. Thus a common point of $3$ light cones, with the $g_{p_j}$ independent, moves with the velocity $v$ determined by
+\[
+ g_{p_j}\cdot(v-\beta_j)=0,\qquad j=1,2,3.
+\]
+We want to know which triples pass through a given point, and with what weights.
+
+Let $\rho$ be a probability law on a bounded open set $\Omega\subset\mathbb R^3\times\{\beta:|\beta|<b\}$, with $b<1$. We use the same letter for a bounded Borel density, positive and bounded below on compact subsets of $\Omega$, extended by $0$ outside. Fix $(x,t)\in\mathbb C^4-\mathbb R^4$ and put $e={\rm Im}\,x-({\rm Im}\,t)\beta$. Write $z_p=X+ie$. For a given $\beta$ with $e\ne0$, the equation $L_p=0$ means
+\[
+ Q_\beta(X)=Q_\beta(e),\qquad X\cdot M_\beta e=0 .
+\]
+So $Y=M_\beta^{1/2}X$ runs over the circle of radius $R=|M_\beta^{1/2}e|$ in the plane orthogonal to $M_\beta^{1/2}e$. The position is $a={\rm Re}\,x-({\rm Re}\,t)\beta-X$. With $\varphi$ the angle on the circle, put
+\[
+ \int f\,dm_{x,t}=\int_{|\beta|<b}d\beta\int_0^{2\pi}
+ f(p)\rho(p)\,\frac{d\varphi}{4(1-\beta^2)R}.
+\]
+This is the coarea formula for $\delta(L_p(x,t))\,d\rho(p)$ with the Dirac measure on $\mathbb C$. Indeed the change from $X$ to $Y$ has determinant $1-\beta^2$. The imaginary part of $L_p$ fixes the coordinate along $M_\beta^{1/2}e$, giving the factor $1/(2R)$, and the real part fixes the squared radius, giving $1/2$.
+
+There is at most one $\beta$ with $e=0$ and we omit it. The integral of $1/R$ in $\beta$ is locally bounded off $\mathbb R^4$, since $R\ge\sqrt{1-b^2}|e|$ and $1/|e|$ is locally integrable in $3$ dimensions. The same bound applies at any level $L_p=\lambda$. Only the plane and the radius change, and the circle can be empty. In particular
+\[
+ P\big(|L_p(x,t)|\le h\big)\le C h^2
+\]
+uniformly on compact subsets of $\mathbb C^4-\mathbb R^4$. Changing the density on a null set can change $m_{x,t}$ at a prescribed point. We use a fixed representative throughout and interpret density and conditional probability identities almost everywhere.
+
+\begin{defn}
+Let $U$ be the set of points of $\mathbb C^4-\mathbb R^4$ lying on the light cone of at least one $p\in\Omega$.
+\end{defn}
+
+This set is open. Indeed at any such point we can take $e\ne0$, since if $e=0$ we can perturb $\beta$ and use a point of the resulting small circle. The derivative in $a$ then has real rank $2$.
+
+We compactify $\mathbb C^4$ by $P^4$, with coordinates $P=[k:T:X]$ and $(x,t)=(X,T)/k$. Thus $L_p(P)=Q_\beta(X-ka-T\beta)$. Denote by $\omega$ the Fubini-Study form of integral $1$ on a line and set $dd^c=(i/\pi)\partial\bar\partial$. We use the potentials
+\[
+ \widehat\Phi(P)=\int\log\frac{|L_p(P)|}{\|P\|^2}\,d\rho(p),\qquad
+ \Phi(x,t)=\int\log|L_p(x,t)|\,d\rho(p).
+\]
+The average $\mathcal T$ of the currents of integration over the light cones is $2\omega+dd^c\widehat\Phi$ on $P^4$ and $dd^c\Phi$ in the affine chart.
+
+\begin{lem}\label{potential}
+The function $\widehat\Phi$ is continuous on $P^4$. Off $\mathbb R^4$ in the affine chart the complex Hessian of $\Phi$ is locally bounded and satisfies
+\[
+ \Phi_{w_j\bar w_k}=\frac\pi2\int G_{p,j}\bar G_{p,k}\,dm_{x,t}(p),\qquad w=(x,t),
+\]
+almost everywhere. On compact subsets of $U$ we have $\mathcal T\ge c\,\omega$ for some $c>0$. At each point of $U$ the laws of $z_p,g_p,G_p$ under $m_{x,t}$ give zero mass to proper complex linear subspaces of their respective spaces.
+\end{lem}
+
+\begin{proof}
+For $\|P\|=1$ the polynomial $L_p(P)$ in $p$ never vanishes identically. For $k\ne0$ vary $a$ at $\beta=0$. For $k=0$ we have
+\[
+ L_p(P)=X\cdot X-2T\beta\cdot X-\beta^2X\cdot X+(\beta\cdot X)^2+T^2\beta^2.
+\]
+Vanishing of the first $2$ homogeneous parts forces $X\cdot X=0$ and $TX=0$, and the quadratic part then forces $X=T=0$.
+
+Consequently $\rho\{p:|L_p(P)|<u\}\le C u^\alpha$ uniformly for some $\alpha>0$. Indeed at every pair $(P,p)$ one real directional derivative in $p$, possibly of order $0$, of the real or imaginary part is bounded away from $0$ on a neighborhood. Use a finite cover with $p$ in a closed box containing $\Omega$, and integrate on lines. A derivative of order $d\ge1$ bounded away from $0$ gives length $O(u^{1/d})$ by divided differences at $d+1$ separated points of the sublevel set. This bound gives uniform integrability of the logarithms and continuity by truncation.
+
+The Hessian formula follows by averaging the divisor identity $\partial_w\partial_{\bar w}\log|w|=(\pi/2)\delta_0$ in one complex variable and applying the circle formula. The vertices have zero divisor measure. The bound on the mass of $m_{x,t}$ gives local boundedness.
+
+Finally, if $G_p\cdot(v,s)=0$ on a set of positive $m_{x,t}$-measure, then for a positive measure set of velocities we have
+\[
+ M_\beta(X+ie)\cdot(v-s\beta)=0
+\]
+on a set of angles of positive length, hence on the entire circle. Using $X$ and $-X$ shows that $M_\beta(v-s\beta)$ is orthogonal to $e$ and to the plane of the $X$'s. Thus $v=s\beta$ for a positive measure set of $\beta$, giving $v=s=0$. Taking $s=0$ proves the assertion for $g_p$, and omitting $M_\beta$ proves it for $z_p$. At each point of $U$ choose $4$ independent $G_p$ on regular circles. A smooth density supported near the chosen parameters and bounded above by $\rho$ gives a smooth positive definite contribution there, by the rank condition in $a$. A finite covering gives the uniform lower bound.
+\end{proof}
+
+For $3$ generic parameters let $\Sigma=\Sigma(p_1,p_2,p_3)$ be the curve of common points of their light cones in $P^4$. By \cite{OL} it is smooth of genus $5$ and degree $8$, and for all but finitely many $t$ it has $8$ distinct finite points at time $t$ with independent $g_{p_j}$. A real point would require the $3$ charges to coincide, which generic paths never do.
+
+\begin{lem}\label{triples}
+For independent $p_1,p_2,p_3$ of law $\rho$, the current $\mathcal T^3$ is the average of the currents of integration on $\Sigma(p_1,p_2,p_3)$. Its trace measure gives full mass to $U$.
+\end{lem}
+
+\begin{proof}
+The continuous potentials define all the products in question. On a fixed proper intersection $S$ of the first cones, the expected absolute value of the next normalized logarithm is bounded uniformly in the point. Thus we can integrate first over $S$ or first over the new parameter. Applying the divisor formula on $S$ gives the average intersection current $\mathcal T\wedge[S]$. Iterating, as in \cite{GL,OL}, gives the assertion. The finite points of $\Sigma$ belong to $U$ almost surely and its intersection with infinity is finite.
+\end{proof}
+
+At a fixed time $t$, let $\Lambda_t$ be the law of a uniformly chosen common point of $3$ independent light cones. For every fixed $t$ these $8$ points are almost surely simple and finite, since $a_i\to a_i+t\beta_i$ is a translation in the complexified data. Restricting the same argument to the time hyperplane gives $\Lambda_t=\mathcal T^3|_t/8$. Write $\Lambda=\Lambda_t(dx)\,d^2t$, with Lebesgue measure $d^2t$ on $\mathbb C$.
+
+\begin{prop}\label{density}
+Put $m=m_{x,t}$, $A_{kl}=\int\bar g_{p,k}g_{p,l}\,dm(p)$ and let $G$ have rows $g_{p_j}$. At any fixed $t$ the density of $\Lambda_t$ is
+\[
+ \frac18\int |\det G|^2\,dm(p_1)\,dm(p_2)\,dm(p_3)=\frac34\det A
+\]
+for almost every $x$ with $(x,t)\in U$. For $\Lambda_t$-almost every $x$ the conditional law of the $3$ parameters has density proportional to $|\det G|^2$ with respect to $m^{\otimes3}$.
+\end{prop}
+
+\begin{proof}
+In a neighborhood of a simple common point the $3$ functions $L_{p_j}$ are complex coordinates in $x$ with real Jacobian $|\det G|^2$. Integrating the counting measure of the common points against any bounded test of both $x$ and the parameters, and using coarea first in $x$ and then in the parameters, gives the first integral and the conditional law. The rank conditions in the parameters hold since each $g_{p_j}$ is nonzero and the real and imaginary parts of $z_{p_j}$ are independent. Expanding the $2$ determinants and integrating gives $3!\det A$, the formula of Andr\'eief.
+\end{proof}
+
+\section{The curves of the zeros}
+
+At a fixed time we can count zeros by intersecting their curves with a hyperplane. This tells us where the points are. To see the directions in which they move we shall tilt the hyperplane.
+
+Let $p_1,p_2,\ldots$ be independent with law $\rho$. For each $N\ge2$ prescribe nonzero real charges, allowing equal magnitudes, and assume
+\[
+ K_N=\frac{\max_{i\le N}|q_i|}{\min_{i\le N}|q_i|},\qquad \log K_N=o(N).
+\]
+We retain the sheets by adjoining $[y_1:\ldots:y_N]=[1/r_1:\ldots:1/r_N]$ to each zero. Let $\Gamma_N$ denote the normalization of the closure of these zeros in $P^4\times P^{N-1}$, and $[\Gamma_N]$ its current of integration pushed forward to $P^4$. At a general time the number of zeros is, by \cite{FL},
+\[
+ Z_N=2^{N-2}(N-1)\big(9(N-2)^2+4\big).
+\]
+
+\begin{thm}\label{curves}
+With the above assumptions, almost surely
+\[
+ \frac1{Z_N}[\Gamma_N]\to\frac18\mathcal T^3
+\]
+weakly on $P^4$ as $N\to\infty$. The limit is the average of the curves of $3$ independent light cones divided by the number of their points at a general time.
+\end{thm}
+
+For a fixed time the corresponding result is in \cite{OL}. Here we take the hyperplanes
+\[
+ H=H_{l,s}=\{t=l(x)+s\},
+\]
+where $l$ is a complex linear form on $\mathbb C^3$ and $s\in\mathbb C$. We use the same letter for their closures. We first give a count which also explains why equal charges cause no difficulty. Genericity in the proof refers to the complement of a proper algebraic set, with the charge vector fixed.
+
+\begin{lem}\label{slices}
+For any prescribed nonzero charges and generic positions and velocities, $\Gamma_N$ has no component at constant time. A generic $H$ cuts out
+\[
+ D_N=Z_N+I_N=2^{N-2}(N-1)\big(9(N-1)^2+1\big),\qquad
+ I_N=3\cdot2^{N-1}(N-1)(3N-5)
+\]
+simple genuine zeros, counted with their sheets.
+\end{lem}
+
+\begin{proof}
+First fix generic velocities and let the positions at one time vary in $\mathbb C^{3N}$. The incidence variety of positions and genuine zeros is smooth of dimension $3N$, since the derivative of one summand in its position is an invertible matrix. Up to a nonzero factor it is
+\[
+ 1-3z_i(M_{\beta_i}z_i)^t/Q_{\beta_i}(z_i).
+\]
+This variety is irreducible by the force coordinates of \cite{OL}. Indeed with $f_i=\mu_i z_i/r_i^3$ we have $\sum f_i=0$ and $r_i^4=\mu_i^2/Q_{\beta_i}(f_i)$. The cover before dividing by the common sign is connected, since a loop around a general zero of one denominator changes only the corresponding fourth root. For $N=2$ the $2$ conics are distinct for generic velocities, so the same argument applies.
+
+The critical set of projection to the positions has dimension at most $3N-1$ by the general time count. Each positive dimensional fiber contributes at least one dimension to it. Hence the positions admitting such fibers form a set of dimension at most $3N-2$, missed by a general translate of the line of direction $(\beta_i)_i$. This proves the assertion about constant time. The same invertible derivative gives smoothness at genuine zeros for generic positions, also on a generic $H$, by generic smoothness. We use complex parameters here, and the resulting open conditions hold for generic real data by Zariski density.
+
+We count directly on $H$, with $n=N-1$. In $P^3\times P^n$ use $[k:X]$ and $[y]$, and put $T=l(X)+sk$, $Z_i=X-ka_i-T\beta_i$, $w_i=\mu_i y_i^3$. The equations are
+\[
+ y_1^2L_1=\ldots=y_N^2L_N=\gamma,\qquad
+ \sum_i w_i Z_i=0,\qquad L_i=Q_{\beta_i}(Z_i).
+\]
+Here $\gamma$ denotes the common value. The solutions with $k\gamma\ne0$ are the genuine zeros.
+
+\emph{The affine part with $\gamma=0$.} For each index with $y_i\ne0$ we must have $L_i=0$. At fixed $x$ the $z_i$ vary independently with the $a_i$. The conditions for $4$ cones cost $4$ dimensions. With $2$ or $3$ active indices the required dependence of the vectors again gives codimension at least $4$. Indeed $2$ nonzero proportional vectors on distinct null cones must have a common direction in a finite set, and $3$ generic vectors, one on each cone, are independent. If one vector vanishes this alone costs $3$ dimensions. Since $x$ has dimension $3$, only the $N$ single indices remain. These give $Z_i=0$, $y=e_i$. Each has multiplicity $2^n$. In the chart $y_i=k=1$ the vector equation solves for $z_i$ to order $3$ in the other $y_j$, since $1-\beta_i\otimes l$ is invertible. Thus $L_i$ vanishes to order at least $6$ and the remaining equations have leading terms $L_j(x_0)y_j^2$, with $L_j(x_0)\ne0$.
+
+\emph{Infinity with $T\ne0$.} At $k=0$, $T=1$ these are precisely the projective equilibrium equations for the velocities in \cite{OL}, in the chart with first coordinate $1$. For any given nonzero charges and generic velocities the solutions are finite, including the $N$ extra vertices at $\gamma=0$, by the hyperbolic count and its proof there. A generic $l$ avoids all of them since we also need $l(X)=1$.
+
+\emph{Infinity with $T=0$.} Now $[X]$ runs over the line $l(X)=0$. This line avoids all pairwise intersections of the conics $Q_{\beta_i}(X)=0$. Since $\sum w_i=0$, we must have $\gamma\ne0$. The equalities among the $y_i^2 Q_{\beta_i}(X)$ define a finite cover of the line away from the conics. On no component can $\sum w_i$ vanish identically, since near a zero of $Q_{\beta_1}$ we have $[y]\to[e_1]$. Thus we have finitely many solutions. Their number on $P^1\times P^n$, with multiplicity, is the coefficient of $hY^n$ in
+\[
+ (2h+2Y)^n\,3Y,
+\]
+namely $3n2^n$, with $h,Y$ the hyperplane classes.
+
+These multiplicities are the same in the full system. Indeed $B=\sum w_i\beta_i$ cannot be parallel to $X$, since this would give a projective hyperbolic equilibrium $[0:X]$, excluded for fixed charges by \cite{OL}. For generic positions $C=\sum w_i a_i$ is independent of $B$ modulo $X$ at each of the finitely many solutions. Thus the vector equation
+\[
+ \Big(\sum w_i\Big)X-kC-TB=0
+\]
+is locally equivalent to $k=T=\sum w_i=0$.
+
+We have accounted for all components. With $h,Y$ now the classes on $P^3\times P^n$, the total count is the coefficient of $h^3Y^n$ in $(2h+2Y)^n(h+3Y)^3$. Subtracting the $N2^n$ vertex contributions and the $3n2^n$ at infinity gives
+\[
+ 2^n\left(5n+27\binom n2+27\binom n3\right)=D_N .
+\]
+This also recovers the generic count of \cite{OL} without a genericity assumption on the charges.
+\end{proof}
+
+We now multiply the last charge by a parameter $\eta$, so that the original problem corresponds to $\eta=1$. The proof will compare this value with large positive values of $\eta$.
+
+\begin{lem}\label{dominant}
+For generic data and generic $H$, the $D_N$ zeros on $H$ have the following limits as $\eta\to\infty$.
+\begin{enumerate}
+\item For each $i<N$, $2^N$ zeros converge to the point of $H$ on the path of charge $i$.
+\item For each $i<N$, $3\cdot2^{N-2}$ converge to each of the $2$ further points on its light cone at which $z_i,z_N$ are proportional.
+\item For each pair $i,j<N$, $9\cdot2^{N-3}$ converge to each of the $12$ points on their light cones at which $z_i,z_j,z_N$ are dependent.
+\item For each triple $i,j,k<N$, $27\cdot2^{N-4}$ converge to each of the $8$ common points of their light cones.
+\end{enumerate}
+All the zeros are simple for $|\eta|$ sufficiently large.
+\end{lem}
+
+\begin{proof}
+We first verify the list of points. A charge trajectory meets $H$ once and a general triple of cones meets $H$ in $8$ simple points by Section 1. For a single active cone away from its vertex put $d(t)=a_i-a_N+t(\beta_i-\beta_N)$. We need $z_i=\lambda d(t)$ and $Q_{\beta_i}(d(t))=0$. This quadratic has $2$ simple roots, and at each of them the equation of $H$ fixes $\lambda$ uniquely and transversely.
+
+For a pair the equations have degrees $2,2,3$ on $H$, the third being $\det(z_i,z_j,z_N)=0$. At infinity with $T=0$ the line of the tilt misses the intersection of the first $2$ conics. With $T=1$ the determinant puts $X$ in the plane of the $3$ velocities. On this plane the first $2$ equations cut out pairs of lines through $\beta_i$ and $\beta_j$ respectively. No line is shared, since the real direction $\beta_i-\beta_j$ is not isotropic. The finite set of points left over is avoided by $l(X)=1$ for generic $l$.
+
+In the affine part the $2$ active vectors are independent by the same count as in Lemma \ref{slices}. The first $2$ equations are then independent in $a_i,a_j$, and the third has a nonzero derivative in $a_N$. Generic smoothness and B\'ezout's theorem give $12$ simple points. The same independent variations of the positions exclude any additional cone, a zero coefficient in the dependence on the active vectors, or dependence of the $3$ active vectors in the triple case. Each extra condition cuts down the dimension by at least one.
+
+Write $S$ for the active indices at a limit point $x_0$. Divide the field by $\mu_N m_N$ with $m_N=\max_{i<N}|\mu_i/\mu_N|$, and write $c_i=\mu_i/(\mu_Nm_N)$ for $i<N$, $\eta'=\eta/m_N$. Fix the sign of $r_N$ near $x_0$, and choose the other inactive signs in $2^{N-1-|S|}$ ways.
+
+Outside the vertices set $\delta=\eta'^{-1/3}$ and $r_i=\delta\rho_i$ for $i\in S$. The equations become
+\[
+ L_i(x)=\delta^2\rho_i^2\quad(i\in S),\qquad
+ \frac{z_N}{r_N^3}+\sum_{i\in S}c_i\frac{z_i}{\rho_i^3}
+ +\delta^3\sum_{j<N,\,j\notin S}c_j\frac{z_j}{r_j^3}=0 .
+\]
+At $\delta=0$, write $-z_N/r_N^3=\sum_{i\in S}\gamma_i z_i$ at $x_0$. Then $\rho_i^3=c_i/\gamma_i$ gives $3^{|S|}$ choices. The derivative in the $\rho_i$ spans exactly the space generated by the active vectors. Modulo that space the linearized vector equation is the derivative of the condition that $z_N$ be in their span. Together with the differentials of the active cones this forces the variation in $x$ to vanish, by simplicity of the limit point. The variations in the $\rho_i$ then vanish too.
+
+At a vertex put $\varepsilon=\eta'^{-1/2}$, $z_i=\varepsilon u$, $r_i=\varepsilon r$. At $\varepsilon=0$ the equations after division by $\eta'$ give
+\[
+ u=-\frac{r^3 z_N}{c_i r_N^3},\qquad Q_{\beta_i}(u)=r^2,\qquad
+ r^4=\frac{c_i^2r_N^6}{Q_{\beta_i}(z_N)} .
+\]
+The denominator is nonzero generically. This gives $4$ simple solutions. The implicit function theorem now gives all the zeros listed, distinct on their sheets. Their sum is $D_N$. The count of Lemma \ref{slices} holds for all but finitely many $\eta$, since its open conditions hold at $1$.
+\end{proof}
+
+The script \texttt{slices.py} constructs all the zeros on a random complex hyperplane, starting from these limit points. For $N=3,4,5$ it finds $148,984,4640$ different zeros, in agreement with $D_N$. As $N$ grows, all but a fraction $O(1/N)$ of the zeros come from triples. We need some control over the size of the parameter for which this description applies.
+
+\begin{lem}\label{quantitative}
+For almost every $(l,s)$ there are constants $B,B'>0$ such that almost surely the following holds for all large $N$. Put $b_N=B'(\log K_N+\log N)$. For $\eta'=\eta/m_N\ge e^{b_N}$ the $D_N$ branches constructed in Lemma \ref{dominant} are within $N^{-2}$ of their limit points, and
+\[
+ \|x\|\le N^B,\qquad |L_j|\ge N^{-B}\quad(j\notin S),\qquad
+ \big|\log|L_i|\big|\le B(b_N+\log\eta')\quad(i\in S)
+\]
+at the zeros corresponding to $S$.
+\end{lem}
+
+\begin{proof}
+Keep track of $(1+\|x_0\|)^{-1}$, the inactive $|L_j(x_0)|$, the separations of distinct limit points with the same $S$, and the numbers $|Q_{\beta_i}(z_N)|$ at vertices. For the other points include the volume of the active vectors, the absolute coefficients in the expansion of $-z_N$ in these vectors, and the absolute determinant of the derivative in the variables $x,\gamma_i$ of the system
+\[
+ L_i=0\quad(i\in S),\qquad z_N+\sum_{i\in S}\gamma_i z_i=0 .
+\]
+All these quantities are generically nonzero by the preceding proof. Each involves at most $5$ parameters $p_i$. For almost every fixed tilt and intercept, their squares satisfy finitely many types of polynomial equations $\sum_k h_k(p)u^k=0$ with $h_0$ a nonzero polynomial. This follows by elimination, since the solutions are isolated and algebraic, including their conjugates for real data. If $0<u\le v\le1$, then $|h_0(p)|\le Cv$. Thus the sublevel estimate of Lemma \ref{potential} gives probability $O(v^\alpha)$ for some $\alpha>0$. There are $O(N^5)$ choices. The Borel-Cantelli lemma bounds all the quantities below by $N^{-C}$ eventually, for $C$ large.
+
+We have $(1-b^2)/K_N\le|c_i|\le1$. In the rescaled systems the solutions at parameter $0$, the reciprocals of the rescaled distances and the inverse Jacobians are therefore bounded by powers of $NK_N$. Indeed away from the vertices the changes from $\gamma_i$ to the rescaled distances use only $r_N^3$ and cube roots of nonzero ratios. At a vertex use the fourth power equation and the inverse of $1-\beta_i\otimes l$, whose determinant is also bounded below in absolute value by the same polynomial estimate. The derivatives through order $2$ satisfy power bounds on balls of inverse power radius, uniformly in the signs, since each sum has at most $N$ terms. Applying the contraction mapping theorem after multiplication by the inverse derivative gives displacement $O((NK_N)^C|\delta|)$, or $O((NK_N)^C|\varepsilon|)$ at the vertices, for parameters smaller than a sufficiently large inverse power. Increasing $B'$ proves the assertions, using $L_i=r_i^2$ for the active indices.
+\end{proof}
+
+We now compare the tilted sections at large $\eta$ and at $\eta=1$.
+
+\begin{prop}\label{onslices}
+For almost every $(l,s)$, almost surely the points of $\Gamma_N$ on $H_{l,s}$, each with mass $1/Z_N$, converge weakly to the law $\Lambda^H$ of a uniformly chosen common point on $H$ of $3$ independent light cones. This is the restriction of $\mathcal T^3/8$ to $H$.
+\end{prop}
+
+\begin{proof}
+Fix a generic $H$ and use the deformation of Lemma \ref{dominant}. Let $\mathcal C$ be the normalization of the closure in $H\times P^{N-1}\times P^1$ of the genuine zeros over general $\eta$. Thus we keep just the components dominating the parameter. Denote the maps to $P^1$ and to $H$ by $\pi_1,\pi_2$. The first has degree $D_N$. Its fiber over $1$ contains the $D_N$ simple genuine zeros by the implicit function theorem, and hence consists of precisely these points. Let $\nu_\eta$ be the image by $\pi_2$ of the complete fiber at $\eta$, counted with multiplicity and divided by $Z_N$.
+
+Let $\theta_N$ be uniform on $[e^{2b_N},2e^{2b_N}]$, increasing $B'$ if necessary so that $\eta/m_N\ge e^{b_N}$ there. Write $\bar\nu_N=\int\nu_\eta\,d\theta_N(\eta)$. By Lemma \ref{quantitative} and the strong law for averages over triples,
+\[
+ \bar\nu_N\longrightarrow\Lambda^H
+\]
+almost surely. Indeed the triples have equal weights and the total remaining mass tends to $0$. The identification of $\Lambda^H$ follows by restricting the argument of Lemma \ref{triples} to $H$.
+
+\emph{The logarithms.} Put $\lambda_i(P)=\log(|L_i(P)|/\|P\|^2)$ and $\Phi_N=N^{-1}\sum_i\lambda_i$. Almost surely, for all large $N$ we have
+\[
+ \Phi_N\le\widehat\Phi+C\sqrt{(\log N)/N}\quad\text{on }P^4,
+ \qquad
+ |\Phi_N-\widehat\Phi|\le e_N\quad\text{on the support of }\bar\nu_N,
+\]
+where $e_N=C(\sqrt{(\log N)/N}+b_N/N)$. To see this, truncate below at $-B''\log N$. By the sublevel estimate in Lemma \ref{potential} the change in expectation is $O(N^{-2})$ for $B''$ large, and the second moments are uniformly bounded. The truncated functions have Lipschitz constants bounded by a power of $N$. A net of polynomial size, Bernstein's inequality and the Borel-Cantelli lemma give a uniform error $O(\sqrt{(\log N)/N})$ for the truncated averages. This proves the upper bound. On the indicated support truncation changes at most $3$ terms, each of size $O(b_N)$, by Lemma \ref{quantitative}.
+
+\emph{The degree.} Write $A_N=\int_{\mathcal C}\pi_2^*\omega$, the degree of the pulled back hyperplane bundle. A general plane in $H$ cuts the nonconstant images in simple points over good parameter values. These intersections are isolated simple solutions of the plane equation and the system of Lemma \ref{slices}, with the last coefficient multiplied by $\eta$. Homogenizing the $3$ vector equations in $\eta$ gives, with $h,Y,d$ the classes on $P^3\times P^{N-1}\times P^1$,
+\[
+ \begin{split}
+ A_N&\le\int h(2h+2Y)^{N-1}(h+3Y+d)^3\\
+ &=3\cdot2^{N-1}\left(9\binom{N-1}2+6(N-1)+1\right)=O(Z_N/N).
+ \end{split}
+\]
+Indeed these isolated solutions persist under a generic perturbation of the equations, to which the multihomogeneous count applies.
+
+\emph{The poles.} Each $L_i$, pulled back as a section on $\mathcal C$, can vanish only over $0$ or $\infty$. Otherwise $\gamma=0$ in the cleared system of Lemma \ref{slices}. The exclusions of multiple active indices in the affine chart are independent of the nonzero coefficients. At $k=T=0$ there is no such solution, and for $k=0$, $T=1$ we can absorb each nonzero coefficient in $y_i^3$ by rescaling $y_i$, since $\gamma=0$. Thus the excluded points there are independent of the coefficients too. A lone affine vertex cannot be approached by genuine zeros at a finite nonzero parameter. Its summand has norm at least $c|z_i|^{-2}$, whereas all others remain bounded.
+
+\emph{Comparison.} Write $[a,b]$ for the chordal distance on $P^1$, normalized to be at most $1$, and put
+\[
+ \phi=C_0b_N-\log[\pi_1,1]+\int\log[\pi_1,\eta]\,d\theta_N(\eta).
+\]
+For $C_0$ large this is positive. Indeed rescaling the interval to $[1,2]$ bounds the last integral below by $-O(b_N)$ uniformly. We have $\phi=O(b_N)$ over $0,\infty$ and $dd^c\phi=\pi_1^*(\theta_N-\delta_1)$. Now $\mathcal T_N=2\omega+dd^c\Phi_N$ is the empirical average of the cone divisors. Its pullback has mass $2A_N$, supported over $0,\infty$. Thus
+\[
+ \frac1{Z_N}\int_{\mathcal C}\phi\,\pi_2^*\mathcal T_N=O(b_N/N).
+\]
+Integration by parts as in \cite{GL} gives
+\[
+ \frac1{Z_N}\int_{\mathcal C}\phi\,\pi_2^*(\mathcal T-\mathcal T_N)
+ =\int(\widehat\Phi-\Phi_N)\,d(\bar\nu_N-\nu_1)\le C e_N .
+\]
+Here the logarithmic poles are disjoint, and the continuous potential can be treated by truncating the logarithm at the fiber over $1$ and passing to the limit. The inequality uses the two-sided estimate for $\bar\nu_N$ and only the upper bound for $\nu_1$.
+
+Take a smooth real function $\psi$ on $H$ with compact support in $U$. By Lemma \ref{potential} we have $\pm dd^c\psi\le C_\psi\mathcal T|_H$, also after pullback since the potentials are continuous. Therefore
+\[
+ \left|\int\psi\,d(\bar\nu_N-\nu_1)\right|
+ \le\frac{C_\psi}{Z_N}\int_{\mathcal C}\phi\,\pi_2^*\mathcal T
+ =O(e_N)\to0.
+\]
+Since $U\cap H$ has full $\Lambda^H$-measure and $\nu_1(H)=D_N/Z_N\to1$, this proves weak convergence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{curves}]
+Write $h_l=t-l(x)$. The Hermitian forms $|dh_l|^2$ for $l$ in any open set span all Hermitian forms on $\mathbb C^4$, by independence of the monomials $1,l_j,\bar l_j,l_j\bar l_k$. By Fubini's theorem we can choose $16$ such forms giving a basis, with Proposition \ref{onslices} valid almost surely for almost every $s$ for each of them. Thus it suffices in the affine chart to test against forms $\psi\,(i/2)dh_l\wedge d\bar h_l$ with $\psi$ smooth of compact support. The area formula gives
+\[
+ \frac1{Z_N}\int_{\Gamma_N}\psi\,\frac i2dh_l\wedge d\bar h_l
+ =\int_{\mathbb C}\frac1{Z_N}\sum_{\Gamma_N\cap H_{l,s}}\psi\,d^2s.
+\]
+The integrand is supported on a fixed compact set and bounded by $\|\psi\|_\infty D_N/Z_N$ almost everywhere. Dominated convergence and the same formula on the triple curves give the required limit. The projective masses are $D_N/Z_N\to1$ and $8/8=1$. Since the limiting current has no mass at infinity, positivity gives convergence on $P^4$.
+\end{proof}
+
+\section{The mean velocity field}
+
+How much can we learn about the motion of the zeros from their curves? At a regular point over the time axis we have $dx_k=v_k\,dt$, where $v=\dot x$. Thus the $3$ forms
+\[
+ \frac i2dt\wedge d\bar t,\qquad
+ \frac i2dx_k\wedge d\bar t,\qquad
+ \frac i2dx_k\wedge d\bar x_l
+\]
+give us, on integration along the curve, the number of zeros and the first $2$ moments of their velocities, averaged over complex time.
+
+Fix $(x,t)\in U$, and use $m=m_{x,t}$ and $A$ from Section 1. A point moving with velocity $W$ stays to first order on the cone of $p$ when $g_p\cdot(W-\beta)=0$. Let us fit all these equations at once. Since $A$ is positive definite, the function
+\[
+ W\to\int|g_p\cdot(W-\beta)|^2\,dm(p),\qquad W\in\mathbb C^3,
+\]
+has a unique minimizer $V=V(x,t)$. With $\sigma=\sigma(x,t)$ denoting the minimum, we have
+\[
+ AV=\int\bar g_p\,(g_p\cdot\beta)\,dm(p),\qquad
+ \sigma=\int|g_p\cdot(V-\beta)|^2\,dm(p).
+\]
+We have $\sigma>0$, since otherwise $(V,1)$ would annihilate all the $G_p$ in the support of $m$, contrary to Lemma \ref{potential}.
+
+\begin{thm}\label{moments}
+Under the assumptions of Theorem \ref{curves}, almost surely
+\[
+ \frac1{Z_N}\int_{\mathbb C}\sum_x\psi(x,t)
+ \begin{pmatrix}1\\v_k\\v_k\bar v_l\end{pmatrix}d^2t
+ \ \longrightarrow\
+ \int\psi\begin{pmatrix}1\\V_k\\V_k\bar V_l+\sigma(A^{-1})_{kl}\end{pmatrix}d\Lambda
+\]
+for every continuous $\psi$ with compact support in $U$, where the sum runs over the zeros at time $t$. For the common points of $3$ light cones, the conditional mean velocity and covariance matrix are $V$ and $\sigma A^{-1}$, respectively, for $\Lambda$-almost every $(x,t)$.
+\end{thm}
+
+\begin{proof}
+By Theorem \ref{curves} and the formulas above, it suffices to compute the moments for the common points. By Proposition \ref{density} we must weight $dm(p_1)\,dm(p_2)\,dm(p_3)$ by $|\det G|^2$, where $G$ has rows $g_{p_j}$. Even before weighting, the singular matrices form a null set. Indeed we can choose the rows successively, since by Lemma \ref{potential} any fixed proper subspace has zero row measure.
+
+Put $c_j=g_{p_j}\cdot(\beta_j-V)$. Differentiating the $3$ cone equations gives $G(v-V)=c$. If $G^{(k)}$ is obtained by replacing column $k$ of $G$ by $c$, Cramer's rule gives
+\[
+ \det G\,(v-V)_k=\det G^{(k)}.
+\]
+We therefore integrate $\overline{\det G}\,\det G^{(k)}$ and $\overline{\det G^{(l)}}\,\det G^{(k)}$ against the product measure. By Andr\'eief's identity each integral is $3!$ times the determinant of the matrix of pairwise integrals. The normal equations give
+\[
+ \int\bar g_{p,j}\,\big(g_p\cdot(\beta-V)\big)\,dm=0,\qquad j=1,2,3.
+\]
+Thus the first determinant has a zero column. In the second one we replace row $l$ and column $k$ of $A$ by zeros, except for the entry $(l,k)$ which becomes $\sigma$. Expansion along this row gives $\sigma\det A\,(A^{-1})_{kl}$. Dividing the integrals by $3!\det A$ gives the result.
+\end{proof}
+
+There is an interpolation formula behind this computation. In $L^2(m)$ project $p\to g_p\cdot\beta$ onto the span of the $3$ functions $p\to g_{p,k}$. The coefficients are $V_k$. Interpolate the same function at the $3$ sampled points instead, and the coefficients are $v_k$. In an orthonormal basis the covariance becomes $\sigma I$. This is the complex form of the Ermakov-Zolotukhin interpolation identity \cite{EZ}. See Gautier, Bardenet and Valko \cite{GBV} and Kassel and L\'evy \cite{KL}. Here the sampling weight comes directly from the intersection of the cones.
+
+We can also recover the mean and the dispersion from the potential.
+
+\begin{prop}\label{hessian}
+Let $H$ and $H_x$ be the complex Hessians of $\Phi$ in spacetime and in space, with the conjugated derivative indexing the row. Almost everywhere on $U$ we have
+\[
+ H_x=\frac\pi2 A,\qquad
+ \sum_l\Phi_{\bar x_kx_l}V_l+\Phi_{\bar x_kt}=0,\qquad
+ \frac{\det H}{\det H_x}=\frac\pi2\sigma.
+\]
+For real $t$ the measures $\Lambda_t$ satisfy the continuity equation
+\[
+ \frac d{dt}\int f\,d\Lambda_t
+ =2\,{\rm Re}\int\sum_k f_{x_k}V_k\,d\Lambda_t
+\]
+in distributions in $t$, for every smooth real $f$ with compact support in $\mathbb C^3-\mathbb R^3$.
+\end{prop}
+
+\begin{proof}
+By Lemma \ref{potential} the quadratic form of $H$ on $(W,1)$ is $\frac\pi2\int|g_p\cdot(W-\beta)|^2\,dm$. Its quadratic part gives $H_x$, its minimum is attained at $V$, and its minimum value is the Schur complement of $H_x$ in $H$. This proves the first formulas.
+
+For real times apply the change of variables of Proposition \ref{density} at each fixed $t$. The same determinant calculation gives the conditional moments for $\Lambda_t$-almost every $x$. Along a common point the derivative of $f$ is $2\,{\rm Re}\sum_k f_{x_k}v_k$. We can integrate by parts in $t$ after summing over the $8$ branches. At an exceptional time the finite branches match with their multiplicities, and $f$ vanishes near infinity. Averaging this identity is legitimate since the second moment times the density is locally bounded. Indeed $|V|^2\det A$ is bounded locally by $V^*AV$ times the norm of the cofactor matrix, and $V^*AV\le\int |g_p\cdot\beta|^2\,dm$. The other term involves only $\sigma$ and the cofactors of $A$.
+\end{proof}
+
+Where $V$ is smooth this gives transport by the flow of $\dot x=V(x,t)$, locally along its characteristics. The equation for $V$ makes $(V,1)$ orthogonal to the spatial directions for $H$. For related constructions see Moser \cite{Mos}, Semmes \cite{Sem} and Donaldson \cite{Do}. There is also a geometric interpretation of $\sigma$. The current $\mathcal T^4$ counts, on average, the $16$ common points of $4$ random light cones. Applying the same determinant computation in spacetime gives its density $4!\,\sigma\det A$ on $U$. Thus the ratio of this density to that of $\Lambda$ is $32\sigma$. For generic data the curve $\Gamma_N$ passes through the common points of every $4$ of its light cones, by \cite{OL}.
+
+When $\rho$ is invariant under $\beta\to-\beta$, the contributions to the mean cancel at $t=0$, and $V(x,0)=0$ almost everywhere. The dispersion remains positive. Take independent positions and velocities, uniform in the balls of radii $1$ and $0.9$, respectively, and put
+\[
+ x^0=(0.3+0.5i,\,-0.2+0.3i,\,0.1-0.4i).
+\]
+The root mean square deviation $\sqrt{\sigma\,{\rm tr}(A^{-1})}$ at $x^0$ is about $1.77$ at time $0$ and $1.67$ at time $\frac12$. The script \texttt{identities.py} confirms the formulas of Theorem \ref{moments} at this point, by averages over $3000000$ random triples. Direct integration on the incidence circles with \texttt{checks.py} gives $1.77435$ and $1.67167$.
+
+How often does a common point move very fast? A small determinant can give a large velocity by Cramer's rule. The same determinant enters the probability of sampling the triple. To see the combined effect we need the distribution of nearly dependent rows.
+
+\begin{thm}\label{velocitytail}
+At a real time $t$ and a point $(x,t)\in U$, use the triple law of Proposition \ref{density} with the version of the density fixed in Section 1. Then the velocity $v$ of the common point satisfies
+\[
+ \lim_{u\to\infty}u^4 P(|v|>u)=c(x,t),\qquad 0<c(x,t)<\infty.
+\]
+In particular, for $p>0$ the moment $E(|v|^p)$ is finite exactly when $p<4$.
+\end{thm}
+
+\begin{proof}
+Rotate the real axes so that ${\rm Im}\,x=E e_3$ with $E>0$. Write $\beta=(b,a)$ with $b\in\mathbb R^2$, using $a$ for the last velocity coordinate in this proof only. Put
+\[
+ B=1-|b|^2,\qquad P=b/\sqrt B,\qquad s=a/\sqrt B,\qquad q=sP.
+\]
+The real part of $M_\beta z_p$ is perpendicular to $e_3$. Its imaginary part is $E(ab,B)$. Using $M_\beta^{-1}=(I-\beta\beta^t)/(1-|\beta|^2)$ in $Q_\beta(z_p)=0$, we obtain
+\[
+ \frac{g_p}{2EB}=(h,i),\quad h=rn+iq,\quad n\in S^1,\quad
+ r^2=\frac{1-s^2}{1-(n\cdot b)^2}
+ =\frac{(1-s^2)(s^2+|q|^2)}{s^2+|q|^2-(n\cdot q)^2}.
+\]
+The last expression is used for $s\ne0$. All variables are bounded, $B$ and $1-s^2$ are bounded below by positive constants, and the angular change from the incidence circle to $n$ has bounded Jacobian in both directions by uniform ellipticity. Thus $(2EB)^2dm$ has bounded density in $(P,s,n)$, bounded below on compact patches inside $\Omega$.
+
+We first show that the image of this measure in $h\in\mathbb C^2$ has a density in $L^{3/2}$. On each of the $2$ branches $s>0$ and $s<0$ the map is one-to-one, since at fixed $q,n$ the expression for $r^2$ decreases strictly with $s^2$. Put $R=1+|P|^2$ and $S=R-(n\cdot P)^2$. Changing $P$ to $q$ first and differentiating at fixed $q,n$ gives the absolute Jacobian
+\[
+ J=|s|^2r\,|\partial_s r|_{q,n}=|s|\left(\frac{s^2R}{S}+\frac{(1-s^2)(n\cdot P)^2}{S^2}\right)
+ \asymp |s|\big(s^2+(n\cdot P)^2\big).
+\]
+Consequently the integral of the $3/2$ power of each image density is bounded by a constant times $\int J^{-1/2}\,dP\,ds\,dn$ on a bounded set. In the variables $s$ and $d=n\cdot P$, the singularity is $|s|^{-1/2}(s^2+d^2)^{-1/2}$, which is integrable in polar coordinates.
+
+Fix a branch for each of the $3$ rows, denote their image densities by $f_j$, and write $h_j=(w_j,y_j)$. Let $D$ be the determinant with rows $(h_j,i)$, and $C$ the vector of Cramer numerators with right hand sides $(h_j,i)\cdot\beta_j$. The latter are smooth on the chosen branches, and $|C|$ is bounded. The contribution to the tail, before division by $3!\det A$, is
+\[
+ I_u=\int |D|^2\,{\bf1}_{\{u|D|<|C|\}}\,\prod_{j=1}^3 \big(f_j(h_j)\,d^4h_j\big) .
+\]
+Indeed the row factors $2EB$ were already included in the measures.
+
+For fixed $w_1,w_2,w_3$ the determinant is $i\sum_{\rm cyc}(w_2-w_1)y_3$. Put $F_j(w)=\|f_j(w,\cdot)\|_{3/2}$. By Young's convolution inequality on $\mathbb C$, the density of $D$ under the product of the $3$ measures in $y_j$ is bounded by
+\[
+ \prod_j F_j(w_j)\prod_{i<j}|w_i-w_j|^{-2/3}.
+\]
+Indeed multiplication of $y$ by $\lambda$ multiplies the $L^{3/2}$ norm of its density by $|\lambda|^{-2/3}$. The second product is at most the arithmetic mean of the $3$ expressions $|w_i-w_j|^{-1}|w_i-w_k|^{-1}$ with distinct indices. For $K(w)=1/|w|$, each resulting integral is bounded by
+\[
+ \int F_i(K*F_j)(K*F_k)\le C_0\prod_j\|F_j\|_{3/2}
+ =C_0\prod_j\|f_j\|_{3/2}
+\]
+by H\"older's inequality and the Hardy-Littlewood-Sobolev bound from $L^{3/2}(\mathbb R^2)$ to $L^6(\mathbb R^2)$. Integrating $|D|^2$ over a disk of radius $\sup|C|/u$ gives a uniform bound for $u^4 I_u$ by a constant times this product of norms.
+
+This bound also gives existence of the limit. By multilinearity we can approximate each density in $L^{3/2}$ by smooth functions compactly supported inside its branch, with an error uniform in $u$ after multiplication by $u^4$. For smooth densities fix distinct $w_j$ and change $y_3$ to $D'=uD$. Then
+\[
+ u^4|D|^2\,d^2y_3=|D'|^2\,|w_2-w_1|^{-2}\,d^2D' .
+\]
+For fixed $y_1,y_2,D'$, the new $y_3$ tends to the value giving $D=0$. Within the supports the indicator tends to that of a disk in $D'$, except on its boundary. Dominated convergence applies first in $y_1,y_2,D'$ by compact support, then in the $w_j$ by the integrable bound above. This proves convergence on each branch.
+
+It remains to show that some nearly dependent triples give large velocities. Work in a small open patch of rows inside $\Omega$ with $s\ne0$, keeping $n,q$ fixed and varying $s$. The points $h=rn+iq$ run along a line. The imaginary part of the corresponding right hand side is
+\[
+ {\rm Im}\big((h,i)\cdot\beta\big)=sgn(s)\,W,\qquad
+ W=\sqrt{s^2+|q|^2}.
+\]
+It cannot be affine in $r$ on any interval. Indeed $W^4+(r^2-1-|q|^2)W^2-r^2(n\cdot q)^2=0$, so an affine expression of slope $a_0$ would give $a_0^4+a_0^2=0$, whereas $W$ varies. We can therefore choose $3$ distinct rows on this line for which the equations are inconsistent. The matrix has rank $2$, so $D=0$ and $C\ne0$. Varying one row transversally makes $D$ a complex coordinate. On a smaller neighborhood the densities and $|C|$ are bounded below. For small fixed $c>0$ the annulus $c/u<|D|<2c/u$ in this coordinate contributes at least a positive constant times $u^{-4}$ for all large $u$, as desired.
+\end{proof}
+
+This is about the velocities of the common points. Theorem \ref{moments} alone gives no such estimate for the velocities of individual zeros at finite $N$. For another fourth-power tail, in a different model of moving zeros, see Prosen \cite{Prosen}.
+
+For a numerical check we integrated directly over triples in \texttt{velocitycheck.py}, with $8$ independent scramblings of $2^{18}$ Sobol points. At $x^0$ and times $0,1/2$ this gives root mean square deviations $1.775,1.670$. For $u=8,16,32$ the values of $u^4P(|v|>u)$ were $8.11,8.94,9.16$ and $7.36,8.25,8.30$, respectively. At $u=32$ the estimated standard errors across scramblings are about $0.36$ in both cases.
+
+\section{Loss of memory}
+
+We follow one zero. Fix $J=[t_1,t_2]$ with $t_1<t_2$, choose $u$ uniformly in $(-\delta,\delta)$ for a fixed $\delta>0$, and choose a zero uniformly on the fiber at $t_1+iu$. Almost every horizontal segment misses the exceptional values of the time projection. Continuing our zero gives a random path
+\[
+ Y_N(s)=(x_N(s),s+iu),\qquad s\in J.
+\]
+We use the same convention for a uniform point of the intersection of $3$ independent light cones, writing $Y_\Sigma=(x_\Sigma,s+iu)$. Put $S=J+i(-\delta,\delta)$ and $d\lambda=(2\delta)^{-1}1_S(t)\,d\Lambda$. Thus $\lambda$ has mass $|J|$. We also use $E$ for expectation when it precedes a random variable.
+
+There are $2$ ways of choosing the path. We can draw a new sample of the charges every time, or we can fix one realization of the data for all $N$ and randomize only the height $u$ and the initial zero. We will obtain the same strict inequality in both cases. We first settle the compactness question.
+
+\begin{prop}\label{tight}
+Under the assumptions of Theorem \ref{curves}, for almost every realization of the data the laws of $Y_N$ are tight in $C(J,\mathbb C^4)$. Every limit $Y=(x,s+iu)$ has paths in $H^1$ almost surely and satisfies
+\[
+ E\int_J \psi(Y(s))\,ds=\int\psi\,d\lambda
+\]
+for bounded continuous $\psi$. These conclusions also hold when averaging over the data.
+\end{prop}
+
+\begin{proof}
+A coordinate $X_j$ of a point on the normalization of $\Gamma_N$ is a meromorphic function. Its degree, summed over the components where it is nonconstant, is at most $D_N=Z_N+I_N$, since its level sets are cut out by hyperplanes. Consider the weight and its primitive
+\[
+ w(r)=\frac{1}{(1+r^2)\log^2(e+r^2)},\qquad
+ H(r)=\int_0^r\sqrt{w(a)}\,da.
+\]
+The $2$ facts we need are that $\int_{\mathbb C}w(|z|)\,d^2z<\infty$ and that $H(r)\to\infty$. Indeed the corresponding integrands at infinity are of orders $1/(r\log^2 r)$ and $1/(r\log r)$.
+
+At each regular time continuation permutes the uniform measure on the fiber. Change variables first by the time projection, then by $X_j$, on the components dominating time. The holomorphic area formula gives
+\[
+\begin{aligned}
+ E_{u,\mathrm{zero}}\int_J w(|x_{N,j}|)|\dot x_{N,j}|^2\,ds
+ &=\frac{1}{2\delta Z_N}\int_{t^{-1}(S)}w(|X_j|)\,\frac i2\,dX_j\wedge d\bar X_j\\
+ &\le\frac{D_N}{2\delta Z_N}\int_{\mathbb C}w(|z|)\,d^2z .
+\end{aligned}
+\]
+A constant coordinate contributes zero. The bound is uniform in $N$.
+
+Choose $s_0$ independently and uniformly on $J$. By Theorem \ref{curves} the occupation measures converge against compactly supported tests, since the boundary of the strip has zero limiting mass for the time projection. The limiting mass is $|J|$, so the laws of $x_N(s_0)$ are tight. On the other hand
+\[
+ \sup_{s\in J}H(|x_{N,j}(s)|)
+ \le H(|x_{N,j}(s_0)|)+
+ \left(|J|\int_J w(|x_{N,j}|)|\dot x_{N,j}|^2\,ds\right)^{1/2}.
+\]
+Thus the supremum norms are tight as well. On any fixed ball the weight has a strictly positive minimum. With arbitrarily high probability the paths therefore lie in a bounded ball of $H^1$, compact in $C(J,\mathbb C^4)$ when taken closed in $H^1$. This proves tightness and the assertion about the limit paths. The occupation identity follows by convergence in law. The proof with expectation over the data is identical, using bounded convergence for the occupation measures.
+\end{proof}
+
+The law of $Y(s)$ is in fact the law of $Y_\Sigma(s)$ for every $s\in J$. Test the occupation identity with functions of $Re\,t$ times a function of the point, and use continuity in $s$. Thus even all the one-time distributions taken together leave the question of memory open.
+
+We recall the bounded differences inequality of McDiarmid \cite{McD}. We will use it $2$ times, with quite different estimates for the effect of replacing one charge.
+
+\begin{lem}\label{differences}
+Let $F$ be a bounded function of independent variables. If replacing variable $j$ changes $F$ by at most $d_j$, then
+\[
+ P(F\le E F-r)\le \exp\left(-\frac{2r^2}{\sum_j d_j^2}\right)
+\]
+for $r>0$ and $\sum_j d_j^2>0$.
+\end{lem}
+
+\begin{proof}
+Reveal the variables successively and take differences of the conditional expectations. Given the past, the next difference has mean zero and lies in an interval of length $d_j$. The logarithm of its conditional moment generating function at $a$ is at most $a^2d_j^2/8$, since its second derivative is a variance under exponential tilting and is at most $d_j^2/4$. Iterate and apply the exponential Markov inequality with $a=-4r/\sum_jd_j^2$.
+\end{proof}
+
+From now on $1/K\le |q_j|\le K$, with $K$ fixed. Each array of magnitudes is prescribed, or sampled independently of the $p_j$ and then held fixed. The almost sure assertion is for each such array. The following computation explains the role of the number $5$. For $4$ nearby cones we have a simple zero moving at constant velocity. A fifth cone can bend its path in any prescribed projection.
+
+\begin{lem}\label{five}
+Fix $w_0=(x_0,t_0)\in U$ and a complex unit vector $b_0$. There are neighborhoods $B$ of $w_0$ and $P$ of $b_0$, and constants $\tau_0,c,C>0$, with the following property. Put $h_N=\tau_0/\sqrt N$. Mark a zero at $(x,t)$ if it continues along $[t,t+h_N]$ with speed at most $C$ and
+\[
+ |b^*(v(t+h_N)-v(t))|\ge c\qquad(b\in P).
+\]
+Almost surely, for every continuous $\psi\ge0$ supported compactly in $B$,
+\[
+ \liminf_N\frac1{Z_N}\int_{\mathbb C}\sum_{x\ {\rm marked}}\psi(x,t)\,d^2t
+ \ \ge\ c\int_B\psi(w)\,dw ,
+\]
+where $dw$ denotes Lebesgue measure on $\mathbb C^4$. The same lower bound holds in expectation.
+\end{lem}
+
+\begin{proof}
+\emph{The local equations.} At $w_0$ choose $4$ regular incident parameters $p_j$ in $\Omega$ such that the $G_{p_j}$ are independent and every $3$ of the $g_j$, and of the $z_j$, are independent. Indeed the arc argument in Lemma \ref{potential} applies also to $z_j$ without $M_{\beta_j}$. On an open connected incidence patch none of these analytic determinants vanishes identically. Given nonzero coefficients $\mu_j$, consider
+\[
+ \sum_{j=1}^5\mu_j\frac{z_j}{\rho_j^3}=0,\qquad
+ \rho_j^2=\lambda_j+g_j\cdot(\xi-\tau\beta_j).
+\]
+We will choose the fifth parameter, the offsets $\lambda_j$ and the square roots. The coefficients in this model are $\mu_j=q_j(1-\beta_j^2)$ at the chosen parameters.
+
+We begin with the first $4$ terms. We have $\sum_{j=1}^4c_jz_j=0$ and $\sum_{j=1}^4C_jg_j=0$ with nonzero numbers $c_j$, respectively $C_j$, unique up to a factor. The equation for $4$ terms means that $\rho_j^3$ is proportional to $\mu_j/c_j$. Choose the cubic roots and put $\kappa_j=(\mu_j/c_j)^{2/3}$. We have $\sum_jC_j\kappa_j\ne0$ for a good choice, since another cubic root of $\mu_1/c_1$ multiplies $\kappa_1$ by a cubic root of $1$ different from $1$. This means that the $4\times4$ matrix with rows $(g_j,\kappa_j)$ is invertible. Put $\lambda_j=\kappa_j$, for $j\le4$. The linear equations
+\[
+ \lambda_j+g_j\cdot(\xi-\tau\beta_j)=r\kappa_j,\qquad j=1,\ldots,4,
+\]
+have a unique solution $(\xi,r)=(\xi(\tau),r(\tau))$, which is affine in $\tau$, with $\xi(0)=0$ and $r(0)=1$. The zero therefore has constant velocity. We have $\dot r\ne0$, because otherwise $g_j\cdot(\dot\xi-\beta_j)=0$ for all $j\le4$, and $(\dot\xi,1)$ would be orthogonal to the $G_{p_j}$. The derivative in $\xi$ of the sum of the first $4$ terms, along this solution, is
+\[
+ r^{-5/2}D_0,\qquad D_0=-\frac32\sum_{j=1}^4\frac{c_j}{\kappa_j}\,z_j\otimes g_j .
+\]
+If $D_0\eta=0$ then $g_j\cdot\eta/\kappa_j$ does not depend on $j$, by the uniqueness of the relation of the $z_j$. So $(\eta,-w)$ is in the kernel of the matrix above, for some $w$, and $\eta=0$. Thus $D_0$ is invertible.
+
+Choose a fifth regular parameter with $b_0^*D_0^{-1}z_5\ne0$, again by the arc argument. For $\lambda_5$ large and positive the implicit function theorem gives the perturbed solution
+\[
+ \xi(\tau)-\lambda_5^{-3/2}r(\tau)^{5/2}\mu_5D_0^{-1}z_5
+ +O(\lambda_5^{-5/2})
+\]
+with the same expansion after $2$ differentiations, on a smaller disc about $0$. Here we take the positive branch at leading order. Since $(r^{5/2})''(0)=15\dot r^2/4$, its acceleration has nonzero projection on $b_0$ for large fixed $\lambda_5$. These conclusions persist for nearby parameters, nearby offsets and a sufficiently small holomorphic perturbation on a fixed neighborhood of the solution.
+
+Absorb the signs of the charges into the roots. A finite cover of $[1/K,K]^5$ now gives finitely many choices of these open sets. In each model the projected acceleration is close to a fixed nonzero number on a short interval. Thus we can take a common $\tau_0>0$, a common neighborhood $P$ of $b_0$ and common bounds for the speed and its projected change. We take disjoint parameter patches for the $5$ roles in each model.
+
+\emph{The other charges.} At a center $w=(x',t')$ in a small ball $B$ about $w_0$ use the coordinates
+\[
+ x=x'+N^{-1/2}\xi,\qquad t=t'+N^{-1/2}\tau,\qquad
+ \lambda_j=\sqrt N L_j(w).
+\]
+On bounded sets $\sqrt N L_j(x,t)=\lambda_j+g_j\cdot(\xi-\tau\beta_j)+O(N^{-1/2})$, with $g_j$ evaluated at $w$. Thus the $5$ selected terms of $N^{-3/4}E$ give a small perturbation of the model on the chosen neighborhood. The velocities $dx/dt$ and $d\xi/d\tau$ are equal.
+
+For large fixed $R$ require exactly $5$ indices with $|\lambda_j|\le R$. In increasing order of their labels, require their parameters and offsets to be in the prescribed patches of the first model covering their magnitudes. Write $A_N(w)$ for this event. At each chosen parameter the map $p\to L_p(w_0)$ has real rank $2$ in $a$. By local coordinates and the lower density bound each prescribed patch has probability at least $c_1/N$, uniformly on a smaller $B$. The circle formula of Section 1 gives $P(|L_p(w)|\le h)\le C_1h^2$. Consequently
+\[
+ P(A_N(w))\ge \binom N5(c_1/N)^5(1-C_R/N)^{N-5}\ge c_R>0 .
+\]
+This estimate is uniform for prescribed magnitudes. Fix the selected labels and their data, conditional on this event. The other draws are independent, each restricted to $|\lambda_j|>R$, with density increased by a factor at most $(1-C_R/N)^{-1}$. In particular, putting
+\[
+ T_N(w)=N^{-3/2}\sum_{|\lambda_j|>R}|L_j(w)|^{-3},
+\]
+we have $E(T_N\mid A_N,\text{ selected data})\le C_2/R$. Indeed the integral of $|L|^{-3}$ over $|L|>R/\sqrt N$ is $O(\sqrt N/R)$ by summing dyadic annuli.
+
+On a fixed ball in $(\xi,\tau)$ containing the model, the remaining square roots are holomorphic and $|L_j(x,t)|\ge|L_j(w)|/2$ for large $R$. Fix the $5$ compatible signs up to simultaneous reversal, leaving a fraction $1/16$ of all sheets. On these sheets the other signs are independent and fair. Their mean squared contribution to the scaled field is at most $C_3T_N(w)$ at every point of the ball. Integrating on the ball and using the holomorphic mean value and Cauchy estimates bounds the mean squared supremum norm on a smaller ball by $C_4T_N(w)$. The same holds for the first derivatives.
+
+Choose $\eta>0$ small enough that $T_N\le\eta$ gives a sufficiently small perturbation on at least half the compatible sheets. Put
+\[
+ B_N(w)=1_{A_N(w)}\max(1-T_N(w)/\eta,0).
+\]
+Choosing $R$ large and then $N$ large gives $E B_N(w)\ge c_R/2$. This order of conditioning is useful since $c_R$ itself can be very small.
+
+\emph{A single realization.} We claim that $F_N=\int_B\psi(w)B_N(w)\,dw$ changes by at most $C_{\psi,R}/N$ when one parameter is replaced. This time we integrate in the center, keeping the charge fixed. Uniformly in $p$,
+\[
+ \mathrm{vol}\{w\in B:|L_p(w)|\le h\}\le C_B h^2,\qquad 0<h<1 .
+\]
+Indeed at fixed $t$ change variables to $y=M_\beta^{1/2}(x-a-t\beta)$. On a unit annulus $y\to y\cdot y$ is a submersion. On an annulus of radius $r$ the volume bound is $C r^6\min(1,h^2/r^4)$. Sum over dyadic radii and integrate in $t$.
+
+Where either the old or the new charge lies in $|\lambda|\le R$, the exceptional volume is therefore $O_R(N^{-1})$. Elsewhere the selected indices and model do not change. By the Lipschitz cutoff the remaining effect is bounded, for each of the $2$ charges, by a constant times
+\[
+ N^{-3/2}\int_{B\cap\{|L_p|>R/\sqrt N\}}|L_p|^{-3}\,dw=O_R(N^{-1}).
+\]
+Lemma \ref{differences} gives summable lower deviation probabilities for every fixed deviation. Almost surely $\liminf F_N\ge(c_R/2)\int_B\psi$. Take a countable dense family of tests and use $0\le B_N\le1$ to obtain this simultaneously for all the tests in the statement.
+
+\emph{Counting the paths.} Wherever $B_N>0$ we have at least $2^{N-1}/32$ marked zeros within spatial distance $C/\sqrt N$ of $x'$ at time $t'$. The signs in this count are local choices of branches, which are distinct on the normalization modulo common reversal. At fixed time one such zero can serve centers of volume at most $C'N^{-3}$ in $\mathbb C^3$. Integration over the centers therefore gives
+\[
+ \frac{2^{N-1}}{32}F_N
+ \le C'N^{-3}\int \sum_{x\ {\rm marked}}
+ \big(\psi(x,t)+\omega_\psi(C/\sqrt N)\big)\,d^2t ,
+\]
+where the times on the right can be restricted to the bounded projection of $B$ and $\omega_\psi$ is a modulus of continuity of the zero extension. Since $Z_N$ is of order $2^{N-1}N^3$, this proves the assertion, decreasing $c$ if necessary. The expectation version follows as well.
+\end{proof}
+
+We can now compare what is seen on the curves before passage to the limit with what remains on the limiting paths. For a path law as above, conditioning the velocity on $Y=w$ means sampling $s$ uniformly on $J$, independently of the path, and conditioning on $Y(s)=w$. The law of this observation is $\lambda/|J|$.
+
+\begin{thm}\label{memory}
+For $1/K\le |q_j|\le K$ the shifted path laws are tight. For almost every realization of the data, every subsequential limit $Y$ has $H^1$ paths and the one-time laws of $Y_\Sigma$. Given $Y=w$, its velocity has mean $V(w)$ and covariance $C_Y(w)$ satisfying
+\[
+ 0\le C_Y(w)\le \sigma(w)A(w)^{-1}-c_L I
+\]
+for $\lambda$-almost every $w$ in each compact $L\subset U\cap\{t\in S^\circ\}$, with $c_L>0$ independent of the limit. The same assertions hold for limits obtained by averaging over the data.
+\end{thm}
+
+\begin{proof}
+Proposition \ref{tight} gives the first assertions. Fix a real continuous $\chi$ supported compactly in $U$ at interior times of $S$. Use the $L^2$ norm on the product of the probability space and $J$. By Theorem \ref{moments}, for every unit vector $b$,
+\[
+ \|\chi(Y_N)b^*\dot x_N\|_2^2\ \longrightarrow\
+ \int\chi^2\big(|b^*V|^2+\sigma b^*A^{-1}b\big)\,d\lambda.
+\]
+The corresponding first moments tend to $\int\chi V\,d\lambda$. For the averaged laws, bounded convergence applies since the mass on a compact set of the normalized current is bounded by a constant times $D_N/Z_N$.
+
+Use the Skorokhod representation theorem to realize the convergence along the subsequence almost surely and uniformly in $s$. We claim that
+\[
+ \chi(Y_N)\dot x_N\rightharpoonup\chi(Y)\dot x\qquad\text{in }L^2.
+\]
+Indeed on the event $\sup_N\|x_N\|_\infty\le m$ the unweighted velocities restricted to this event are bounded in $L^2$ by the weighted estimate in Proposition \ref{tight}. Test against a bounded random variable times a smooth function compactly supported in the interior of $J$. Integration by parts and bounded convergence identify the weak limit there as $\dot x$. Multiplying by $\chi(Y_N)$ preserves the asserted weak convergence with the limiting multiplier, by dominated convergence on the test functions. These events increase to a set of full probability and the localized norms are bounded, proving the claim. It gives the conditional mean by testing, and the upper bound without $c_L$ by weak lower semicontinuity.
+
+For the strict bound take $\chi$ supported also in a ball $B$ of Lemma \ref{five}, and $b\in P$. Extend $f_N=\chi(Y_N)b^*\dot x_N$ and its weak limit $f$ by zero outside $J$. Write $T_h$ for translation in $s$. Translation continuity for $f$ gives
+\[
+ \lim_N\|f_N\|_2^2-\|f\|_2^2
+ =\lim_N\|f_N-f\|_2^2
+ \ge\frac14\liminf_N\|T_{h_N}f_N-f_N\|_2^2 .
+\]
+On a marked segment starting in the support of $\chi$ the modulus of the translated difference is at least
+\[
+ c|\chi(Y_N(s))|-C\omega_\chi((1+C)h_N).
+\]
+Continuation preserves the uniform law on each fiber. Integrating the squared positive part, using the lemma with $\psi=\chi^2$, shows that the energy defect is at least $c'\int_B\chi^2\,dw$ for some $c'>0$. Since $\lambda$ has bounded density there, we obtain
+\[
+ \int\chi^2 b^*(\sigma A^{-1}-C_Y)b\,d\lambda
+ \ \ge\ c''\int\chi^2\,d\lambda.
+\]
+Use a countable cover by these neighborhoods in point and direction, and a countable dense set of directions in each patch. By testing and continuity of a quadratic form in $b$, the matrix bound holds almost everywhere. A finite subcover of $L$ times the unit sphere gives the stated uniform constant.
+\end{proof}
+
+In particular the law of $Y_\Sigma$ is excluded. For real continuous $\chi$ compactly supported in $U$ at interior times of $S$, the kinetic energy missing in the limit is
+\[
+ E\int_J \chi(Y_\Sigma)^2|\dot x_\Sigma|^2\,ds
+ -E\int_J\chi(Y)^2|\dot x|^2\,ds
+ =\int \chi^2\,Tr(\sigma A^{-1}-C_Y)\,d\lambda .
+\]
+If a limit follows an equation $\dot x=W(x,t)$ then $W=V$ almost everywhere for $\lambda$. The converse question is whether $C_Y$ vanishes. The theorem leaves room for a positive residual covariance. In Section 7 we prove that it vanishes in the presence of a large charge, of a suitable size. It also leaves open what happens at height $u=0$, since the area estimate used in the compactness argument has a factor $1/\delta$.
+
+\section{The field near a complex point}
+
+At a real point inside a cloud of charges the closest charges are typically at distance $N^{-1/3}$. Their fields are of order $N^{2/3}$. This is the scale of the Holtsmark law, of index $3/2$. For the classical law and related models see Chandrasekhar \cite{Ch}, Chavanis \cite{Cha} and Nota, Simonella and Vel\'azquez \cite{NSV2}. A point at positive distance from the cloud gives instead the usual square root scale for independent symmetric charges.
+
+In complex space a small value of $L_p$ replaces a small distance to a charge. Its probability is quadratic in the radius, and the singularity has exponent $3/2$. We will see the quotient $2/(3/2)=4/3$ in the law of the field. We also obtain a joint limit at points a distance of order $N^{-1/2}$ apart.
+
+Let $w=(x,t)\in U$. For $h>0$ put
+\[
+ \int f\,dM_h=h^{-2}\int f(p,L_p(w)/h)\,d\rho(p).
+\]
+We say that the density has the required trace at $w$ if $M_h$ converges to $m_{x,t}(dp)\,d^2\lambda$ against continuous functions compactly supported in $(p,\lambda)$ as $h\downarrow0$. This condition uses the representative fixed in Section 1.
+
+\begin{lem}\label{trace}
+The trace condition holds if the density extended by zero is continuous at almost every regular point of $L_p(w)=0$ for the coarea measure of Section $1$ with the density factor omitted. For a bounded measurable density it holds, for each fixed $t$ and $Im\,x$, at almost every $Re\,x$ with $(x,t)\in U$.
+\end{lem}
+
+\begin{proof}
+Fix $\beta$ with $R>0$ in the circle formula. At level $\theta=L_p(w)$ the axial coordinate of $Y$ along $M_\beta^{1/2}e/R$ is $v=Im\,\theta/(2R)$, and the perpendicular radius is
+\[
+ r=\sqrt{R^2+Re\,\theta-v^2}.
+\]
+An empty circle contributes zero. Substitute $\theta=h\lambda$. For fixed $\beta,\varphi,\lambda$ the point $p$ tends to the point on the incidence circle. The factor $h^2$ cancels and the bound $C/R$ is integrable in $\beta$. This proves the first assertion by dominated convergence.
+
+For the second assertion fix also the angular direction. Varying $(r,v)$ makes $a$ run in a plane, with the origin of the coordinates translated by $Re\,x$. For almost every translation the point at $(R,0)$ is a Lebesgue point of the restriction of $a\to\rho(a,\beta)$ to this plane, with the specified value there. This follows by slicing parallel to the plane and applying the differentiation theorem in dimension $2$. The change from $\theta$ to $(r,v)$ has nonsingular derivative at $0$. Thus the difference of the densities at $h\lambda$ and at $0$ tends to zero in $L^1$ on bounded sets of $\lambda$. Fubini's theorem in $Re\,x,\beta,\varphi$ and the same integrable bound finish the proof.
+\end{proof}
+
+Independently of the $p_j$, let the $q_j$ be independent with common symmetric law $\gamma$ and $1/K\le |q_j|\le K$. In this section we use the principal square root at each observation. The law at one point is unchanged by any choice of signs independent of the $q_j$. For several points we must specify how their signs are related.
+
+\begin{thm}\label{stable}
+Assume the trace condition at $w=(x,t)\in U$. Then $N^{-3/4}E(w)$ converges in law to a symmetric stable vector of index $4/3$ on $\mathbb C^3$, invariant under multiplication by every complex number of modulus $1$. Its L\'evy measure $\nu$ is the image of
+\[
+ m_{x,t}(dp)\,d^2\lambda\,d\gamma(q)
+ \quad\text{by}\quad
+ (p,\lambda,q)\to q(1-\beta^2)z_p\lambda^{-3/2},
+\]
+with $z_p=x-a-t\beta$.
+\end{thm}
+
+\begin{proof}
+For one summand $X=q(1-\beta^2)z_pL_p(w)^{-3/2}$ use $h=N^{-1/2}$. The trace condition gives vague convergence of $N$ times the law of $N^{-3/4}X$ off zero to $\nu$. Indeed away from zero only bounded $\lambda=L_p(w)/h$ contribute, and the discontinuity set of the power has planar measure zero. Section 1 gives $P(|X|>u)\le C u^{-4/3}$. Thus the contribution from infinity is uniformly small, and at the other end
+\[
+ N E\left(|N^{-3/4}X|^2\,1_{\{|N^{-3/4}X|\le\varepsilon\}}\right)
+ \le C\varepsilon^{2/3}
+\]
+by integrating the tail. For any real linear form $l$, symmetry now gives
+\[
+ \big(E\cos(l(N^{-3/4}X))\big)^N
+ \ \longrightarrow\ 
+ \exp\left(-\int(1-\cos(l(y)))\,d\nu(y)\right).
+\]
+Changing the radius of $\lambda$ gives $\nu(uB)=u^{-4/3}\nu(B)$ for $u>0$, hence stability, see Samorodnitsky and Taqqu \cite{ST}. Modulo $\pi$ the argument of $\lambda^{-3/2}$ runs $3$ times around the circle of length $\pi$. The independent sign restores the uniform angle modulo $2\pi$. The complex lines generated by the $z_p$ span $\mathbb C^3$ by the arc argument, so the law is nondegenerate.
+\end{proof}
+
+For the uniform balls of Section 3, at $(x^0,0)$ the boundary of the velocity ball has measure zero and $|a|^2-1$ is a nontrivial analytic function on the incidence circles with their velocity parameters. Indeed at $\beta=0$ it varies with the angle. Thus Lemma \ref{trace} applies. With $|q|$ uniform on $[1/2,2]$, integration in $\lambda$ gives
+\[
+ \nu\{|y|>1\}=\pi\int |q(1-\beta^2)z_p|^{4/3}\,dm_{x^0,0}(p)\,d\gamma(q)
+ \simeq 1.6302 .
+\]
+This numerical value comes from \texttt{checks.py}. In the simulations of \texttt{stable.py} the medians of $N^{-3/4}|E|$ for $N=100,1000,10000$ are $2.74,2.80,2.85$, and $u^{4/3}P(N^{-3/4}|E|>u)$ is between $1.5$ and $1.7$ for $u=20,50$.
+
+We can test the limit without estimating a tail. Take the real part of the first component and write $c_1=\nu\{|Re\,y_1|>1\}$. By circular symmetry this equals the integral above with $|z_p|$ replaced by $|z_{p,1}|$, multiplied by the mean of $|\cos\theta|^{4/3}$ for a uniform angle. With $\alpha=4/3$ the characteristic function of this projection at argument $1$ is
+\[
+ \exp\left(-c_1\alpha\int_0^\infty\frac{1-\cos s}{s^{1+\alpha}}\,ds\right)
+ =\exp\left(-\frac{\pi c_1}{2\Gamma(\alpha)\sin(\pi\alpha/2)}\right)
+ \simeq 0.3763 .
+\]
+Indeed use the Laplace integral for $s^{-1-\alpha}$ and then the beta integral. In \texttt{field.py}, with $8192$ independent samples at each size, the empirical cosine means are $0.3929,0.3850,0.3720$ for $N=100,1000,10000$ respectively, with standard errors about $0.007$. The corresponding median norms are $2.755,2.812,2.852$.
+
+Why include a trace condition for a single point? Even continuity of the density throughout its open domain can fail to suffice.
+
+\begin{prop}\label{failure}
+There is a bounded density, continuous and bounded below by a positive constant on its bounded open domain, for which $N^{-3/4}E(w)$ has $2$ different subsequential limits at a prescribed $w\in U$, with charges $\pm1$ of equal probabilities.
+\end{prop}
+
+\begin{proof}
+Take $w=(ir e_3,0)$ with $0<r<1/2$. Near $p_\pm=(\pm r e_1,0)$ use product coordinates $(y,\theta)$ with $y\in\mathbb R^4$ and $\theta=L_p(w)\in\mathbb C$. Both parameters are regular, since the real and imaginary parts of the derivative in $a$ are independent. In disjoint small product boxes $B_\pm$ with $|\theta|<e^{-2}$ take
+\[
+ \Omega=B_+\cup(B_-\cap\{\theta\ne0\}),\qquad
+ \rho(p)=c\begin{cases}
+ 1 & p\in B_+,\\
+ 2+\sin(\log\log(1/|\theta|)) & p\in B_-,\ \theta\ne0 ,
+ \end{cases}
+\]
+where $c$ normalizes the integral. The first box ensures $w\in U$. In the second one put $\theta=\lambda/\sqrt N$. For each $\lambda\ne0$ the argument of the sine is $\log\log\sqrt N+o(1)$. Choose integers along which its sine tends respectively to $1$ and $-1$.
+
+The Jacobian is smooth and positive. Dominated convergence on bounded $\lambda$ sets, followed by the same tail estimates as in Theorem \ref{stable}, gives the $2$ L\'evy measures
+\[
+ c(\nu_++3\nu_-),\qquad c(\nu_++\nu_-),
+\]
+where $\nu_\pm$ are computed with unit density on the full boxes. Since $\nu_-\ne0$, the limiting laws differ.
+\end{proof}
+
+We next look at several points close to $w$. Use a Poisson process of triples $(p_j,\lambda_j,q_j)$ of intensity $m_{x,t}(dp)\,d^2\lambda\,d\gamma(q)$. Evaluate $g_j,z_j$ at $w$.
+
+\begin{thm}\label{localfield}
+Under the assumptions of Theorem \ref{stable}, the fields $N^{-3/4}E(w+N^{-1/2}(\xi,\tau))$ converge in finite-dimensional distributions to
+\[
+ F(\xi,\tau)=\sum_j q_j(1-\beta_j^2)z_j
+ \big(\lambda_j+g_j\cdot(\xi-\tau\beta_j)\big)^{-3/2},
+\]
+using principal square roots throughout and summing in order of increasing $|\lambda_j|$.
+\end{thm}
+
+\begin{proof}
+First restrict to $|\lambda|\le R$, using $\lambda=\sqrt N L_p(w)$ for the finite sample. The marked points there converge to the indicated Poisson process. Indeed the Laplace functional at $f\ge0$ continuous of compact support is
+\[
+ \left(1-\frac1N\int(1-e^{-f})\,dM_{N^{-1/2}}\,d\gamma\right)^N,
+\]
+which has the required limit. For each of finitely many observations the scaled denominator before taking the power is
+\[
+ \sqrt N L_p(w+N^{-1/2}(\xi,\tau))
+ =\lambda+g_p\cdot(\xi-\tau\beta)+O(N^{-1/2}).
+\]
+The shifted cuts have zero intensity and the numerators converge, so the truncated sums converge jointly in law.
+
+For $R$ larger than twice the maximum shift plus $2$, all remaining denominators have modulus at least $|\lambda|/2$. The expected squared norm of the tail at each observation is bounded by $C/R$ uniformly in $N$, by symmetry and the annulus estimate of Lemma \ref{five}. In the Poisson case the same estimate follows by integrating $|\lambda|^{-3}$. Independent centered increments give almost sure convergence of the tails as well, by the square integrable martingale convergence theorem. Sending $R$ to infinity proves the result.
+\end{proof}
+
+The finite-dimensional law of this local field is stationary under translations of $(\xi,\tau)$, by translating each $\lambda$ by the corresponding linear form. The change of cutoff has vanishing mean square effect by the tail estimate. A statement about zeros followed by analytic continuation would require more. Principal roots can jump across a cut, and a zero selected at random samples the surrounding cones with a bias. We would need an invariant law as seen from such a zero, with control of its continuation. We regard a positive finite density of the local zeros and the averaging of their velocities as conjectural.
+
+Over a time of order $1$ we see order $\sqrt N$ units of the local time. If the motion averages out completely, the only candidate velocity suggested by Section 4 is $V$. Real times require a convention at the meetings of zeros. Start uniformly on the complex fiber and continue along increasing real time, bypassing each exceptional value by an arbitrarily small upper semicircle. Shrinking the bypasses gives continuous paths in projective space, with the branches paired in this order.
+
+\begin{conj}\label{flow}
+For $1/K\le|q_i|\le K$, on a compact real interval $J$ and for smooth data densities, the path of a uniform zero converges in law to the solution of
+\[
+ \dot x=V(x,t),\qquad law(x(t_1))=\Lambda_{t_1},
+\]
+locally up to exit from $U$, where the flow is uniquely defined.
+\end{conj}
+
+If correlations of the centered velocity decay on the scale $N^{-1/2}$ with an integrable profile, then the time integral should have variance of order $N^{-1/2}$, giving a fluctuation of order $N^{-1/4}$. This additional prediction needs more than ergodicity.
+
+The zeros of a local field with infinitely many light cones are difficult to follow. In the next $2$ sections we look at a situation where the light cones come one by one, and there the averaging can be proved.
+
+\section{The exchange of light cones}
+
+What does a zero do when a new light cone comes? We can answer this if one of the charges is large. Such a charge fixes the scale at which the other light cones are felt, and the visits of the new light cones are then separated in time. In this section we study one exchange. In the next one we use this for giving the exact condition for the memory to be lost, and we prove that $C_Y=0$ in a range of sizes of the large charge.
+
+We have $N-1$ ordinary charges $q_i$, as in the previous section, and one more charge $\pm M$, with parameter $p_0$, independent and with the same law. We assume that the density $\rho$, extended by $0$, is continuous at almost every point. The size $M=M_N$ satisfies $M/N^{3/4}\to\infty$, and we put $\varepsilon=M^{-2/3}$, so that $N\varepsilon^2\to0$. All probabilities are averaged over the data. The signs of the roots are considered up to a common sign, and we fix this by prescribing the root of the large charge.
+
+Let $x_S(t)$ be a common point of the light cones of a triple $S=(p_1,p_2,p_3)$ of ordinary charges, with velocity $v$. The field of the large charge at this point, divided by $M$, is a vector $e=\pm(1-\beta_0^2)z_0L_0^{-3/2}$, and we write
+\[
+ -e=\sum_{j=1}^3\gamma_jz_j .
+\]
+For generic data $\det G\ne0$ and the $\gamma_j$ are nonzero. Put $r_j=\varepsilon^{1/2}\rho_j$. Since $M\varepsilon^{3/2}=1$, the field of the $3$ charges balances that of the large one when $\rho_j^3=\mu_j/\gamma_j$. For each of the $27$ choices of $\rho=(\rho_1,\rho_2,\rho_3)$, and of the signs of the other roots, there is a zero at distance $O(\varepsilon)$ from $x_S(t)$, if the other light cones are at larger distances, and if the field of the other ordinary charges, divided by $M$, is small in a neighborhood of this size. For large $N$ this is the case for typical signs. We say that such a zero is attached to $S$, and we call $(S,x_S(t),\rho)$ its state.
+
+Suppose now that the light cone of a fourth charge $p_4$ comes close to $x_S(t)$, and write $L_4(x_S(t),t)=\varepsilon\lambda$. In a time of order $\varepsilon$ the number $\lambda$ moves on a line of $\mathbb C$, with the velocity $\omega/\varepsilon$, where $\omega=g_4\cdot(v-\beta_4)$. With the coefficients in
+\[
+ z_4=\sum_{j=1}^3c_jz_j,\qquad g_4=\sum_{j=1}^3C_jg_j
+\]
+the motion of the zero is given by an equation with one unknown.
+
+\begin{prop}\label{exchange}
+During this passage, the zeros of the limiting field are given by $\rho_j^3=\mu_j/(\gamma_j-c_jy)$ for $j\le3$, and $\rho_4^3=\mu_4/y$, where $y$ is a solution of
+\begin{equation}\label{exeq}
+ \rho_4^2-C_1\rho_1^2-C_2\rho_2^2-C_3\rho_3^2=\lambda .
+\end{equation}
+A zero is nondegenerate precisely when the derivative of the left side with respect to $y$ is nonzero.
+\end{prop}
+
+\begin{proof}
+With $x=x_S(t)+\varepsilon\xi$ and $L_j=\varepsilon\rho_j^2$ we have $\rho_j^2=g_j\cdot\xi$ for $j\le3$ and $\rho_4^2=\lambda+g_4\cdot\xi$, up to $O(\varepsilon)$. This gives (\ref{exeq}), and conversely (\ref{exeq}) determines $\xi$. The field divided by $M$ is $e+\sum_{j\le4}\mu_jz_j\rho_j^{-3}$. With $y=\mu_4\rho_4^{-3}$ it vanishes when $\mu_j\rho_j^{-3}=\gamma_j-c_jy$. A vector in the kernel of the derivative of the field in $\xi$ changes the $4$ numbers $\mu_j\rho_j^{-3}$ according to a variation of $y$, in a way which is compatible with the linear relation (\ref{exeq}). If the variation of $y$ is $0$ then $\xi$ does not vary either.
+\end{proof}
+
+The points $(y,1/\rho_1,\ldots,1/\rho_4)$ form an algebraic curve. For generic data it is a cover of the line of the $y$, given by the cubic roots of $4$ linear functions with different zeros, so it is irreducible. The left side $h$ of (\ref{exeq}) is a rational function on this curve. Its poles are the points with $y=0$, where the cone $4$ is far away and the zero is attached to $S$, and the points with $y=\gamma_j/c_j$. At these the cone $j$ is far away, and the zero is attached to the triple $S_j$ in which $4$ has replaced $j$. There are $4\cdot27=108$ poles, one for each state of the $4$ triples. All of them are double, for the $2$ signs of the infinite root. So for large $|\lambda|$ the equation $h=\lambda$ has $216$ solutions, each one close to a pole. When $\lambda$ comes from infinity and goes to infinity on its line, the zero moves on the curve from a point with $y=0$ to one of the poles. If this is a point with $y=\gamma_j/c_j$ then the light cone $j$ has been exchanged. So the outgoing state is given by the continuation of an algebraic function along a line. If the line is far from $0$, nothing happens.
+
+\begin{lem}\label{impact}
+Let $R_0=K_0\sum_{j\le3}\big(|C_j||\mu_j/\gamma_j|^{2/3}+|\mu_4c_j/\gamma_j|^{2/3}\big)$, with $K_0$ a large absolute constant. If the distance of $0$ to the line of $\lambda$ is larger than $R_0$, then the zero is attached to $S$ after the passage, with the same $\rho$.
+\end{lem}
+
+\begin{proof}
+For $|y|\le\frac12\min_j|\gamma_j/c_j|$ the branches of the $\rho_j$, $j\le3$, which are given at $y=0$, are holomorphic, and $|\sum C_j\rho_j^2|\le2\sum|C_j||\mu_j/\gamma_j|^{2/3}$. In the variable $1/\rho_4$ the equation has then, for $|\lambda|\ge R_0$, exactly $2$ solutions in the corresponding disc, by Rouch\'e's theorem. They are simple, and they are holomorphic functions of $\lambda^{1/2}$. So the zero remains in this disc along the line.
+\end{proof}
+
+The $4$ triples play in fact the same role. We could start with a state of $S_k$, and consider $k$ as the visitor. Let $G_k,\omega_k,\lambda_k$ be the corresponding quantities, with $G_4=G$, $\omega_4=\omega$, $\lambda_4=\lambda$. We denote by $b$ the signed distance of $0$ to the line of $\lambda$, and by $b_k$ the one for $\lambda_k$.
+
+\begin{prop}\label{balance}
+We have $\lambda_k=-\lambda/C_k$ for $k\le3$, and
+\[
+ |\det G_k|^2\,|\omega_k|\,|db_k|=|\det G|^2\,|\omega|\,|db| .
+\]
+Suppose that different critical values of $h$ are on different lines of direction $\omega$. Then a set of solutions close to the poles, which is preserved by the passages along almost all the lines of this direction, is empty or contains all the $216$ solutions.
+\end{prop}
+
+\begin{proof}
+With $C_4=-1$ we have $\sum_{j\le4}C_jg_j=0$ and $h=-\sum_{j\le4}C_j\rho_j^2$. If we solve for $g_k$ in place of $g_4$, the equation (\ref{exeq}) is divided by $-C_k$, and the line is the same. Thus $\lambda_k=-\lambda/C_k$, $\omega_k=-\omega/C_k$ and $|db_k|=|db|/|C_k|$. Also $|\det G_k|=|C_k||\det G|$, by replacing the row $g_k$ by $g_4$.
+
+For a line which avoids the critical values, the continuation gives a bijection $\sigma_b$ between the $216$ solutions at its $2$ ends. It is constant in the intervals of $b$ which are bounded by the lines through the critical values. If $b,b'$ are in neighboring intervals, then $\sigma_{b'}^{-1}\sigma_b$ is the continuation along a loop around one critical value. These loops generate the fundamental group of the complement of the critical values. This group acts transitively on the solutions, since the curve is irreducible. Finally a set which is preserved by all the $\sigma_b$ is preserved by all these permutations, because it is finite and the $\sigma_b$ are bijective.
+\end{proof}
+
+We will see in Lemma \ref{rate} that this condition holds for almost all quadruples. So for these the exchanges connect all the $108$ states with one another. We verified this in \texttt{quadruples.py}, for $8$ random quadruples and $40$ parallel lines.
+
+We look now at the simplest example of an exchange. For $p_4\to p_1$ the vectors $c$ and $C$ tend to $(1,0,0)$, and in the limit (\ref{exeq}) is an equation for the light cones $1$ and $4$ only. Put $y=\gamma_1X^3$, and let $\kappa_1$ be the value of $\rho_1^2$ before the passage. If $|q_4|=|q_1|$ the equation becomes
+\begin{equation}\label{cubic}
+ h=\frac1{X^2}-\frac1{Y^2}=\frac\lambda{\kappa_1},\qquad X^3+Y^3=1,
+\end{equation}
+where $Y=1$ and $X=0$ is the state before the passage. So $2$ light cones are exchanged on the cubic curve of Fermat. With $\nu=e^{2\pi i/3}$, the poles of $h$ are the points $P_j$ with $(X,Y)=(0,\nu^j)$ and the points $Q_j$ with $(X,Y)=(\nu^j,0)$. The light cone is exchanged if we go from $P_0$ to one of the $Q_j$. How often does this happen? For a line $h=e^{i\theta}(s+id)$ we choose one of the $2$ solutions close to $P_0$ at $s=-\infty$ with probability $\frac12$, we integrate the probability of an exchange over $d\in\mathbb R$, and we average over $\theta$.
+
+\begin{figure}[htb]\centering\begin{tikzpicture}[scale=.8]
+\draw[brown,->] (-4.3,0)--(4.5,0);\draw[brown,->] (0,-3.6)--(0,3.7);
+\draw[brown,dashed] (0,0) circle (1.3094);\draw[brown,dashed] (0,0) circle (2.9201);
+\draw[blue,thick] (1.134,0.655)--(-2.529,1.460);
+\fill[blue] (1.134,0.655) circle (.07);
+\fill[blue] (0.000,1.309) circle (.07);
+\fill[blue] (-1.134,0.655) circle (.07);
+\fill[blue] (-1.134,-0.655) circle (.07);
+\fill[blue] (-0.000,-1.309) circle (.07);
+\fill[blue] (1.134,-0.655) circle (.07);
+\fill[blue] (2.529,1.460) circle (.07);
+\fill[blue] (0.000,2.920) circle (.07);
+\fill[blue] (-2.529,1.460) circle (.07);
+\fill[blue] (-2.529,-1.460) circle (.07);
+\fill[blue] (-0.000,-2.920) circle (.07);
+\fill[blue] (2.529,-1.460) circle (.07);
+\fill[blue] (0,0) circle (.07);
+\draw[brown,thick,->] (2.08,-3.19)--(0.87,3.71);
+\draw[magenta,thick,->] (-0.87,-3.71)--(-2.08,3.19);
+\draw[brown,thick,->] (-2.74,-4.04)--(-3.96,2.86);
+\end{tikzpicture}\caption{The critical values of $X^{-2}-Y^{-2}$ on the cubic $X^3+Y^3=1$ (blue). A zero which starts close to $P_0$, with $X\simeq h^{-1/2}$, exchanges its light cone when $h$ follows the magenta line, and keeps it for the $2$ other lines. The blue segment has length $\sqrt{h_1^2+h_1h_2+h_2^2}$.}\label{fighex}\end{figure}
+
+\begin{thm}\label{width}
+The nonzero finite critical values of $h$ are the vertices of $2$ regular hexagons with center $0$, of radii $h_1=(2\sin\frac\pi5)^{5/3}$ and $h_2=(2\sin\frac{2\pi}5)^{5/3}$. The average length of the set of the lines with an exchange is
+\[
+ \frac2\pi\sqrt{h_1^2+h_1h_2+h_2^2}=2.38754\ldots
+\]
+Thus it is $\frac2\pi$ times the distance between $2$ vertices of different hexagons which are seen from $0$ under the angle $\frac{2\pi}3$.
+\end{thm}
+
+\begin{proof}
+\emph{The critical values.} At a finite critical point $(Y/X)^5=-1$, and $Y/X=-1$ is excluded. This gives $12$ points, which are simple, and we compute their values with $h=is$ below. The points at infinity have the value $0$.
+
+\emph{Reduction.} The map $(X,Y)\to(\nu X,\nu Y)$ multiplies $h$ by $\nu$, so we can average over the $6$ solutions which start close to the $P_j$. Let $F(\theta,d)$ be the number of those which end close to the $Q_j$. For any line the number of the solutions which go from the $Q_j$ to the $P_j$ is the same, since the continuation is bijective. The exchange of $X$ and $Y$ changes the sign of $h$. So $F$ is invariant under rotations of the line by $\frac\pi3$, under complex conjugation, and under the change of its orientation. Therefore it is enough to consider $d>0$ and $0<\theta<\frac\pi6$, and the average length is
+\[
+ \frac1{2\pi}\cdot\frac16\cdot2\cdot12\int_0^{\pi/6}\!\!\int_0^\infty F(\theta,d)\,\mathrm dd\,d\theta .
+\]
+
+\emph{The transpositions.} We deform the line into a large arc on the side which does not contain $0$, and loops around the critical values between the line and the arc. They are on the $3$ half lines from $0$ with the angles $\frac\pi6,\frac\pi2,\frac{5\pi}6$. Along the arc the solutions stay close to their poles. We denote by $P_j^\pm$ the solutions with $X\simeq\pm h^{-1/2}$, and by $Q_j^\pm$ those with $Y\simeq\pm ih^{-1/2}$, with the branch of the root given by $0<\arg h<\pi$ near the $3$ half lines. We join the critical values with the arc along the half lines. We claim that the monodromy is given by the transpositions
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|}
+\hline
+angle&$\pi/6$&$\pi/2$&$5\pi/6$\\
+\hline
+radius $h_1$&$(P_1^-\,Q_1^+)$&$(P_0^+\,Q_0^+)$&$(P_2^+\,Q_2^-)$\\
+\hline
+radius $h_2$&$(P_2^+\,Q_0^-)$&$(P_2^-\,Q_1^-)$&$(P_0^-\,Q_1^+)$\\
+\hline
+\end{tabular}
+\end{center}
+
+For the second column put $h=is$, with $s>0$. The map $(X,Y)\to(\bar Y,\bar X)$ preserves the curve and $h=is$. On its fixed points $X=re^{i\varphi}$, $Y=\bar X$ we have
+\[
+ s=-2\sin(2\varphi)\,(2\cos(3\varphi))^{2/3},\qquad\cos(3\varphi)>0 .
+\]
+This is positive on the arcs $-\frac\pi6<\varphi<0$ and $\frac\pi2<\varphi<\frac{5\pi}6$, and it vanishes at their ends. On each arc there is one critical point, namely $\varphi=-\frac\pi{10}$ and $\varphi=\frac{7\pi}{10}$, with the values $s=h_1$ and $s=h_2$. So these are maxima, and for $s$ slightly larger the $2$ solutions which have met at the critical point are not fixed. The map exchanges them. Now let $s$ increase to infinity. With $u=X^3$ the map is $u\to1-\bar u$. When $u$ is real, the numbers $X^{-2}$ and $Y^{-2}$ have the same real part only for $u=\frac12$, and then $s>0$ gives $(X,Y)=2^{-1/3}(\nu,\nu^2)$ and $s=\sqrt3\,2^{2/3}$, which is between $h_1$ and $h_2$. The $2$ solutions which start at $s=h_1$ have ${\rm Im}\,u<0$, with $X\in\{-\frac\pi3<\arg<0\}$ and $Y\in\{0<\arg<\frac\pi3\}$. They cannot reach real values of $u$, since $\arg\nu=\frac{2\pi}3$, and they do not meet the critical point with $s=h_2$. The $2$ solutions which start at $s=h_2>\sqrt3\,2^{2/3}$ have ${\rm Im}\,u>0$ for all larger $s$, with $\nu^{-1}X\in\{0<\arg<\frac\pi3\}$ and $\nu^{-2}Y\in\{-\frac\pi3<\arg<0\}$. In both cases one of the $2$ solutions tends to $u=0$ and the other one to $u=1$. The arguments give the points $P_0^+,Q_0^+$ in the first case, and $P_2^-,Q_1^-$ in the second one. The other $2$ columns are obtained by applying the maps $(X,Y)\to(\nu^jY,\nu^jX)$, which multiply $h$ by $-\nu^j$. In particular the critical values are those in the statement.
+
+\emph{The integral.} The $6$ transpositions form the $4$ groups
+\[
+ \{(P_0^+\,Q_0^+)\},\quad\{(P_2^-\,Q_1^-)\},\quad\{(P_1^-\,Q_1^+),(P_0^-\,Q_1^+)\},\quad\{(P_2^+\,Q_0^-),(P_2^+\,Q_2^-)\},
+\]
+with disjoint supports. In the last $2$ groups the $2$ transpositions have one solution in common, so their product, in any order, is a cycle of length $3$ which sends exactly one of the points $P$ to a point $Q$. Hence $F$ is the number of the groups for which at least one of the critical values is on the side of the line which does not contain $0$. The distances of the critical values to the parallel line through $0$ are $h_1$ or $h_2$ times $\sin(\frac\pi6-\theta)$, $\cos\theta$, $\sin(\frac\pi6+\theta)$ in the $3$ columns. With $s_\pm=\sin(\frac\pi6\pm\theta)$ we obtain
+\[
+ \int_0^\infty F\,\mathrm dd=(h_1+h_2)\cos\theta+h_2\,s_++\max(h_1\,s_+,h_2\,s_-),
+\]
+because $\max(h_1\,s_-,h_2\,s_+)=h_2\,s_+$. The $2$ terms in the maximum are equal at the angle $\theta_0<\frac\pi6$ with $\tan\theta_0=(h_2-h_1)/(\sqrt3(h_1+h_2))$. Integrating, we find
+\[
+ \int_0^{\pi/6}\!\!\int_0^\infty F\,\mathrm dd\,d\theta=\frac{\sqrt3}2(h_1+h_2)\cos\theta_0+\frac12(h_2-h_1)\sin\theta_0=\sqrt{h_1^2+h_1h_2+h_2^2}.
+\]
+Multiplying by $\frac2\pi$ gives the result.
+\end{proof}
+
+The formula for $F$ was compared in \texttt{cubic.py} with the continuation of the $6$ solutions along $6000$ random lines, and there is no difference. In the plane of $\lambda$ the average length is multiplied by $|\kappa_1|$. If $|q_4|\ne|q_1|$ then we have $h=\alpha X^{-2}-Y^{-2}$, with $\alpha=|q_4/q_1|^{2/3}$. With $t=Y/X$ the finite critical points outside of the poles are given by $t^5=-\alpha^{-1}$, with $3$ choices of $X$ for each $t$. With $u=t^3$ we have there $h^3=\alpha^3(1+u)^5$. If $2$ of the $5$ numbers $(1+u)^5$ coincide, then the numbers $1+u$ are conjugate, with the arguments $\pm\frac\pi5$ or $\pm\frac{2\pi}5$, and we find $|q_4/q_1|=\phi^{\pm5/2}$, where $\phi$ is the golden ratio. In this case there are $12$ different nonzero critical values, and otherwise there are $15$. At the $3$ points at infinity $h$ has a double zero.
+
+\section{Memory with one large charge}
+
+We keep the assumptions of the previous section, and we want to follow a typical zero during a long series of exchanges. We first construct the limiting process, at a fixed point of spacetime. Its study rests on Proposition \ref{balance}. Then we show that the zeros follow this process.
+
+Let $w=(x,t)\in U$ and let the large charge be fixed. A state at $w$ is a triple of parameters $p_j$ with $L_{p_j}(w)=0$, with their charges and with one of the $27$ choices of $\rho$. For a state, and for the parameters $p,q$ and a sign of the root of a visitor, let $B\subset\mathbb R$ be the set of the $b$ for which the passage changes the state. We consider the Markov process $s(r)$, $r\ge0$, which jumps from a state to the outgoing state of a passage, with the rate
+\[
+ \frac12\sum_\pm|\omega|\,1_B(b)\,db\,dm(p)\,d\gamma(q),\qquad
+ \kappa'=\frac12\sum_\pm\int\!\!\int|\omega||B|\,dm(p)\,d\gamma(q).
+\]
+Here $\gamma$ is the law of the charges and $\kappa'$ is the total rate. By Proposition \ref{density} the law of a uniform triple at the point $w$, with a uniform $\rho$, is
+\[
+ \pi_w\ \sim\ |\det G|^2\prod_{j=1}^3dm(p_j)\,d\gamma(q_j)\times\{\hbox{uniform}\ \rho\},
+\]
+normalized to have mass $1$.
+
+We need $2$ facts about incidence, which show that a light cone does not come back. Let $\mathcal F_w$ be the manifold of the $p$ with $|\beta|<1$, $L_p(w)=0$ and $e_\beta={\rm Im}\,x-({\rm Im}\,t)\beta\ne0$. By Section 1 it has dimension $4$, with the coordinates $\beta$ and an angle.
+
+\begin{lem}\label{incidence}
+Let $w=(x,t)$ be a point of $\mathbb C^4-\mathbb R^4$.
+\begin{enumerate}
+\item For each $V\in\mathbb C^3$ the set of the $p\in\mathcal F_w$ with $g_p\cdot(V-\beta)=0$ has dimension at most $2$.
+\item Let $w'=(x',t')$, with $t\ne t'$ real and $x,x'\in\mathbb C^3-\mathbb R^3$. Then the set of the $p\in\mathcal F_w$ with $L_p(w')=0$ has dimension at most $2$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+We use the Lorentz product $\langle X,Y\rangle=X_0Y_0-\sum_{j=1}^3X_jY_j$. Put $u=(1,\beta)/\sqrt{1-\beta^2}$ and $X_\perp=X-\langle X,u\rangle u$, so that $\langle X_\perp,Y\rangle=\langle X,Y\rangle-\langle X,u\rangle\langle Y,u\rangle$. With $P=(t,x-a)$ we have
+\[
+ L_p(w)=-(1-\beta^2)\langle P_\perp,P_\perp\rangle,\qquad g_p\cdot(V-\beta)=-2(1-\beta^2)\langle P_\perp,(1,V)\rangle .
+\]
+Let $\eta\ne0$ be the imaginary part of $w$, as a vector $(t,x)$. Then $P_\perp=E+i\eta_\perp$ with $E$ real, and $L_p(w)=0$ means that $E$ is on the circle given by $\langle E,u\rangle=\langle E,\eta\rangle=0$ and $\langle E,E\rangle=\langle\eta_\perp,\eta\rangle$. Moreover $u$ and $E$ determine $p$. With $(1,V)=Y+iZ$ the equation in (1) becomes
+\[
+ \langle E,Y\rangle=\langle\eta_\perp,Z\rangle,\qquad\langle E,Z\rangle=-\langle\eta_\perp,Y\rangle.
+\]
+In (2) let $\eta'$ be the imaginary part of $w'$, and $\Delta$ the real part of $w'-w$. Then we have to replace $E,\eta$ by $E+\Delta_\perp,\eta'$, and we obtain
+\[
+ \langle E,\eta'\rangle=-\langle\Delta_\perp,\eta'\rangle,\qquad2\langle E,\Delta\rangle=\langle\eta'_\perp,\eta'\rangle-\langle\eta_\perp,\eta\rangle-\langle\Delta_\perp,\Delta\rangle .
+\]
+For a given $u$ these are affine equations on a circle, with at most $2$ solutions, unless they hold on the whole circle. This requires that $Y,Z$, respectively $\eta',\Delta$, are in the plane of $u,\eta$, which gives a set of $u$ of dimension at most $1$. The only exception is the case $Z=0$ and $Y$ parallel to $\eta$, but then the second equation gives $\eta_\perp=0$, that is, $e_\beta=0$. So it is enough to show that the $u$ for which there is a solution do not contain an open set.
+
+We need a remark. If $X,Y$ are nonzero real vectors then $\langle X_\perp,Y\rangle$ does not vanish on an open set of $u$. Otherwise $\langle X,u\rangle\langle Y,u\rangle=\langle X,Y\rangle\langle u,u\rangle$ for all $u\in\mathbb R^4$, by homogeneity. The left side has rank at most $2$, so $\langle X,Y\rangle=0$, and then the left side is not $0$ everywhere.
+
+Suppose first that $\eta,Y,Z$, respectively $\eta,\eta',\Delta$, are linearly independent, and that there are solutions for $u$ in an open set. The linear equations determine $E$ as a rational function of $u$, which we extend to be homogeneous of degree $0$, with $X_\perp=X-\langle X,u\rangle u/\langle u,u\rangle$. All the equations remain valid. Let $u$ tend to a generic null vector $n$. Then $\langle u,u\rangle E$ has a limit $E_0$, with $\langle E_0,E_0\rangle=\langle E_0,n\rangle=0$, so $E_0$ is a multiple of $n$. Since $\langle E_0,\eta\rangle=0$ we get $E_0=0$. But $\langle E_0,Y\rangle=-\langle\eta,n\rangle\langle Z,n\rangle\ne0$, respectively $\langle E_0,\eta'\rangle=\langle\Delta,n\rangle\langle\eta',n\rangle\ne0$, which is a contradiction.
+
+It remains to look at the dependent vectors. In (1), if $Z=0$ then $\langle\eta_\perp,Y\rangle=0$, and this contradicts the remark. If $Z\ne0$ then $Y,Z$ are independent, because their first coordinates are $1$ and $0$, and $\eta=\alpha Y+\alpha'Z$. From $\langle E,\eta\rangle=0$ we get $\langle\eta_\perp,\alpha Z-\alpha'Y\rangle=0$, and this contradicts the remark again. In (2) the first coordinates of $\eta,\eta'$ are $0$ and that of $\Delta$ is not. So $\eta'$ is a multiple of $\eta$, and $\langle E,\eta'\rangle=0$ gives $\langle\Delta_\perp,\eta'\rangle=0$, with the same contradiction.
+\end{proof}
+
+By the first assertion, with $V=v$, we have $\omega_p\ne0$ for almost all light cones through $w$. The script \texttt{incidence.py} verifies the formulas in this proof, and it finds the dimension $2$ at random solutions. Here is what we need about the rates and about the critical values.
+
+\begin{lem}\label{rate}
+For almost all $p_0$ and almost all $w\in U$ the following hold.
+\begin{enumerate}
+\item The mean of $\kappa'$ for the law $\pi_w$ is finite.
+\item For almost all quadruples with their charges, different critical values of $h$ are on different lines of direction $\omega$.
+\end{enumerate}
+For a real $t$ these assertions hold for almost all $x$ with $(x,t)\in U$.
+\end{lem}
+
+\begin{proof}
+(1) By Lemma \ref{impact} we have $\kappa'\le C\int|\omega|R_0\,dm$. On compact sets $|\omega|$ and the $|C_j|$ are at most $C/|\det G|$. Let $D_j$ be the determinant of $z_1,z_2,z_3$ with $z_j$ replaced by $e$. By Cramer's rule $|\gamma_j|^{-2/3}$ and $|c_j/\gamma_j|^{2/3}$ are at most $C|D_j|^{-2/3}$. Thus after multiplication by $|\det G|^2$ it is enough to bound the integral of $|D_1|^{-2/3}$. We have $|D_1|\ge c\,|z_0\cdot(z_2\times z_3)|$. For fixed $u\in\mathbb C^3$ the real or the imaginary part of $z_0\cdot u$ is an affine function of $a_0$ with gradient of length at least $|u|/\sqrt2$, so the average of $|z_0\cdot u|^{-2/3}$ over $a_0$ is at most $C|u|^{-2/3}$. It remains to bound the integral of $|z_2\times z_3|^{-2/3}$. Fix $z_2$ and the velocity of $p_3$. On the circle of Section 1 the vector $M^{1/2}_\beta z_3/R$ is $n_1\cos\varphi+n_2\sin\varphi+in_0$, with $n_0,n_1,n_2$ orthonormal. It is at distance less than $s$ from a given complex line only for $\varphi$ in a set of length $O(s)$, because the coefficient of $n_0$ is fixed. So the integral over $\varphi$ converges, and it is at most $C|e_\beta|^{-2/3}|z_2|^{-2/3}$. The integral of $|e_\beta|^{-5/3}$ over $\beta$ is finite, and the same argument applies to $z_2$.
+
+(2) If we multiply $e$ by $z\in\mathbb C$ then the $\gamma_j$ are multiplied by $z$, and the critical values of $h$ are multiplied by $z^{-2/3}$. The numbers $\omega,c_j,C_j$ do not change. So for a given direction of $e$ the assertion fails only for finitely many arguments of $z$ modulo $2\pi$, and we need that the argument of $e$ has a density, given its direction. For ${\rm Im}\,t\ne0$ this holds because $e$ has a density in $\mathbb C^3$. Indeed $e$ is a real analytic function of $(a_0,\beta_0)$, up to sign. At $\beta_0=0$ it is $z_0(z_0\cdot z_0)^{-3/2}$, up to terms of order $2$ in $\beta_0$, its derivative in $z_0$ is invertible when $z_0\cdot z_0\ne0$, and $dz_0=-da_0-t\,d\beta_0$ is arbitrary. For a real $t$ we fix $z_0$ and we vary $\beta_0$. Then
+\[
+ e=\pm(1-\beta_0^2)^{-1/2}\,(z_0\cdot z_0+\tau^2)^{-3/2}\,z_0,\qquad\tau=\frac{\beta_0\cdot z_0}{\sqrt{1-\beta_0^2}} .
+\]
+When ${\rm Re}\,z_0$ and ${\rm Im}\,z_0$ are independent, $\tau$ has a density in $\mathbb C$. So the argument of a nonconstant holomorphic function of $\tau$ has a density.
+\end{proof}
+
+With these properties the behavior of the process $s(r)$ follows from Proposition \ref{balance}.
+
+\begin{prop}\label{process}
+For almost all $p_0$ and almost all $w\in U$ the process $s(r)$ has finitely many jumps in bounded intervals, and $\pi_w$ is stationary and ergodic. In particular, for the initial law $\pi_w$,
+\[
+ \frac1K\int_0^Kv(s(r))\,dr\to V(w)
+\]
+in $L^2$ for $K\to\infty$. The probability of no exchange of a light cone up to the time $K$ tends to $0$.
+\end{prop}
+
+\begin{proof}
+\emph{The balance.} Let $f$ be a bounded function of the states. The integral of $f(s')-f(s)$ over $\pi_w(ds)$ and over the jumps $s\to s'$ is absolutely convergent by Lemma \ref{rate}. It is an integral over $4$ parameters with their charges, for the symmetric measure $\prod_{k\le4}dm(p_k)\,d\gamma(q_k)$, and we can average over the choice of the visitor. By the first assertion of Proposition \ref{balance}, the density is then the same for the $4$ choices, and we obtain a multiple of
+\[
+ \int\prod_{k\le4}dm(p_k)\,d\gamma(q_k)\,|\det G|^2\,|\omega|\int\sum\big(f(\sigma_b(g))-f(g)\big)\,db ,
+\]
+where the sum is over the $216$ solutions $g$ for large $|\lambda|$ at the beginning of the line, and $f(g)$ is the value of $f$ at the state of the corresponding pole. Since $\sigma_b$ is bijective, and each state appears $2$ times at both ends, the sum is $0$ for each $b$. So $\pi_w$ satisfies the equation of a stationary law.
+
+We stop the process when $\kappa'>n$. Its law at the time $r$, before the stopping, is at most $\pi_w$. Indeed the rates are bounded by $n$, and in the equation for $\pi_w$ on $\{\kappa'\le n\}$ we only omit the jumps which come from the states with $\kappa'>n$. So the mean number of the jumps up to the time $K$ and up to the stopping time is at most $K\int\kappa'\,d\pi_w$, uniformly in $n$. For $n\to\infty$ we see that the number of the jumps is finite, and that $\pi_w$ is stationary.
+
+\emph{Ergodicity.} Let $A$ be an invariant set of states. For almost all quadruples with their charges and almost all $b$, the passage from a state in $A$ leads to $A$, for all the $4$ choices of the visitor. By Lemma \ref{rate} (2) and Proposition \ref{balance} the $108$ states of the quadruple are all in $A$, or they are all in its complement. Hence $1_A$ does not depend on $\rho$, and for almost all $p_1,p_2,p_3,p_4$, with their charges, it takes the same value on $(p_1,p_2,p_3)$ and on $(p_4,p_2,p_3)$. So it does not depend on the first parameter, nor on the others, and $A$ or its complement is null. The mean of $v$ for the law $\pi_w$ is $V(w)$, and its variance is finite, by Theorem \ref{moments}. Now we can use the ergodic theorem.
+
+\emph{The exchanges.} Without exchange the triple is fixed and $\rho$ moves among $27$ values. If the probability of no exchange does not tend to $0$, then for a set of triples of positive measure there is a nonempty set of values of $\rho$ from which no exchange is possible, and which is preserved by the passages. This contradicts Proposition \ref{balance}, for almost every $p_4$.
+\end{proof}
+
+It remains to compare the zeros of the $N$ charges with this process. We say that a zero follows its triple on $J$ if $|x(t)-x_S(t)|\le d_N$ for all $t\in J$, where $d_N=(\varepsilon N^{-1/2})^{1/2}$. This distance tends to $0$, and it is much larger than $\varepsilon$. Here is the main result.
+
+\begin{thm}\label{threshold}
+Let $M/N^{3/4}\to\infty$, and let $J=[t_1,t_2]$ be an interval of real times, with $t_1<t_2$.
+\begin{enumerate}
+\item At any given time, real or complex, a uniformly chosen zero is attached to a triple, with probability tending to $1$. The limiting law of its state is that of a uniform triple, a uniform common point and a uniform $\rho$.
+\item If $NM^{-2/3}\to c\in[0,\infty]$ then the probability that a zero, chosen uniformly at the time $t_1$, follows its triple on $J$ converges to a number $P(c)$, with $P(0)=1$, $P(\infty)=0$ and $0<P(c)<1$ for $0<c<\infty$.
+\item If $NM^{-2/3}\to\infty$ then each limit $Y=(x,s+iu)$ of the shifted paths, as in Proposition \ref{tight}, satisfies $\dot x=V(Y)$ at almost all times.
+\end{enumerate}
+\end{thm}
+
+So in this range the memory is kept, with probability tending to $1$, exactly when $M$ is much larger than $N^{3/2}$. In the third case all the dispersion of the velocities disappears, that is, $C_Y=0$. If $\rho$ is smooth then $V$ is smooth on $U$, for ${\rm Im}\,t\ne0$, because in the formula of Section 1 we can integrate over $e_\beta$ instead of $\beta$, and the singularity is then at a fixed point. So $Y$ is given, up to its exit from $U$, by the flow of $V$ with the initial law $\Lambda_{t_1+iu}$, and the analog of Conjecture \ref{flow} holds for the shifted paths. In the second assertion the time is real, and we use the convention stated before this conjecture.
+
+The proof is similar to that for the Lorentz gas in the limit of Boltzmann and Grad, see Gallavotti \cite{Ga} and Spohn \cite{Sp}. The zero plays the role of the moving particle, and the light cones that of the scatterers. There is one more difficulty, since the zero feels also the light cones which it does not meet. We begin with the paths of the common points.
+
+\begin{lem}\label{arcs}
+Let $J$ be a compact interval of real times. For a random triple $S$, almost surely $x_S$ is a real analytic function of $t\in J$, and $\det G$, $\det(z_1,z_2,z_3)$, $L_0$ and the $\gamma_j$ do not vanish on $J$.
+\end{lem}
+
+\begin{proof}
+At finite times the common points are finite, since $3$ generic forms $Q_\beta$ have no common zero in $P^2$. By Theorem \ref{moments}, in its form at fixed real times used in Proposition \ref{hessian}, the mean of $\int_J|v|^2\chi(x_S)\,dt$ is finite for each continuous $\chi$ with compact support in $\mathbb C^3-\mathbb R^3$. If $\det G$ vanishes at a time $t^*\in J$, then the smooth curve $\Sigma$ is ramified over $t^*$, at a finite nonreal point. There $|v|^2\ge c|t-t^*|^{-1}$, and the integral is infinite. So this has probability $0$.
+
+For the other assertion let $e={\rm Im}\,x\ne0$. The real parts $X_j$ of the $z_j$, for $0\le j\le3$, are then functions on the set of the data at a fixed $w=(x,t)$, with $p_1,p_2,p_3\in\mathcal F_w$. For different $i,j,k$ we have $\det(z_i,z_j,z_k)=0$ if and only if $n=(X_j-X_i)\times(X_k-X_i)$ is $0$, or $X_i\cdot n=0$ and $e\cdot n=0$. This is a set of codimension $2$ in the space of the $X$'s. The map $p\to X_p$ on $\mathcal F_w$ is a submersion where $\beta\cdot z_p\ne0$, since on $\mathcal F_w$ the derivative of $L_p$ in $\beta$ is $\beta\cdot z_p$ times a multiple of $g_p$. The set where $\beta\cdot z_p=0$ has codimension $2$. Thus for a fixed $t$ the data for which one of these determinants vanishes have codimension $2$, and the same is true for $L_0=0$. With $1$ more parameter $t$ we obtain an analytic set of codimension $1$, which is null.
+\end{proof}
+
+Now we follow a zero during a time $T$, and we use the variable $r=N\varepsilon\cdot({\rm time})$. There are $2$ cases. In case (a) we have $N\varepsilon\to\infty$ and $T=K/(N\varepsilon)$, with $K$ fixed, so that $T\to0$. The times are $t+[0,T]$, with $t$ real or complex. The limiting process is the process $s(r)$, $r\le K$, at a random point $w$ of law $\Lambda_t$ and with the initial law $\pi_w$.
+
+In case (b) we have $N\varepsilon\to c$ with $0\le c<\infty$, and the times are in $J$. Here the limiting process is a \emph{random flight}, as for the Lorentz gas. Let $L$ be the set of the $x$ with $|x|\le m$ and $|{\rm Im}\,x|\ge1/m$, with $m$ so large that $\Lambda_{t_1}(L)>0$. The random flight in $L$ starts at the time $t_1$ with a uniform triple, a uniform common point $x$ and a uniform $\rho$, conditioned by $x\in L$. It follows the common point $x_S(t)$, and $\rho$ is continued along this path. The state jumps with $c$ times the rates of the previous process, at the point $(x_S(t),t)$. We stop it when $x$ leaves $L$. By avoiding a null set of values of $m$ we can suppose that almost surely the path, if it arrives at the boundary of $L$, leaves $L$ immediately.
+
+\begin{lem}\label{finite}
+Almost surely the random flight has finitely many jumps before it is stopped, and Lemma \ref{arcs} applies to all the arcs of its path.
+\end{lem}
+
+\begin{proof}
+Let $\Pi_t$ be the law of a uniform triple, a uniform common point at the time $t$ and a uniform $\rho$. So $\Pi_t$ is the law $\Lambda_t$ for the point $x$, and $\pi_w$ for the state, given $w=(x,t)$. When the triples are fixed the continuation transforms $\Pi_t$ into $\Pi_s$, and by the proof of Proposition \ref{process} the jumps preserve the law $\pi_w$ at each point. As in that proof, the law of the process at the time $t$, before it is stopped, is at most $\Lambda_{t_1}(L)^{-1}\Pi_t$, and the mean number of the jumps is at most
+\[
+ \frac c{\Lambda_{t_1}(L)}\int_J\int_L\int\kappa'\,d\pi_{(x,t)}\,d\Lambda_t(x)\,dt .
+\]
+The bounds in the proof of Lemma \ref{rate} (1) are uniform on $L$, after the average over $a_0$. So this is finite, and the number of the jumps is finite. The law of the state after a jump at the time $\tau$ has a density with respect to $\Pi_\tau$, so Lemma \ref{arcs} applies also to the next arc.
+\end{proof}
+
+We come now to the visits of the light cones. We fix $2$ numbers $\Lambda_0<R$. The light cone of $p$ \emph{visits} a path $X(t)$ when $|L_p(X(t),t)|<R\varepsilon$, and the visit is \emph{active} if the minimal distance is at most $\Lambda_0\varepsilon$. We want to compute the law of the active visits. The motion of the zero depends on all the charges, and we construct paths from finitely many charges, as follows.
+
+Fix $p_0$, an initial state, and $k$ different charges which are not in the initial triple, in a given order. We follow the common point $x_S$ until an active visit of the first light cone. At the time $\tau_1$ of its closest passage we compute the outgoing state from (\ref{exeq}), with the coefficients at this time, and with the line of direction $\omega$ at the signed distance $b_1$ from $0$. If the triple has changed, we continue with the common point of the new triple which is close to $x_S(\tau_1)$. Then we do the same with the second charge, and so on. We call the result a \emph{history}. It is a path $X$ with $k$ visits, at the times $\tau_1<\ldots<\tau_k$. In case (b) it ends when it leaves $L$. If there are several choices for the visits, then each choice gives a history. We say that a history is \emph{true} if there is no other active visit to $X$. Here we do not count the light cones of the triple, nor the departure of a light cone from the triple at the times $\tau_j$. There is at most one true history, because the first active visit is determined by the initial state, and then the next ones.
+
+For a state at the point $w$ we consider the numbers $(1+|w|)^{-1}$, the distance of $w$ to $\mathbb R^4$, and the absolute values of $\det G$, $\det(z_1,z_2,z_3)$, $L_0$ and the $\gamma_j$. The state is called regular if they are not $0$. For a visit we consider the absolute values of $\omega$, of the $c_j$ and of the $C_j$, the distances between the zeros of the $4$ linear functions of Section 6, and the distance of the line to the critical values. We say that a history is \emph{good} if the first numbers are larger than $\delta_0$ along the path $X$, if the second ones are larger than $\delta_1$ for all the visits, and if $k\le k_0$. Here $\delta_0,\delta_1>0$ and $k_0$ are given. So the states and the visits of the good histories are in compact sets. We avoid the countably many values of $\delta_0,\delta_1$ for which the minimum of these numbers, for the limiting process, is equal to $\delta_0$ or $\delta_1$ with a positive probability. We also suppose that $\Lambda_0$ is larger than the numbers $R_0$ of Lemma \ref{impact}, for the states of the good histories and for all the visitors. So the visits which are not active do not change the state.
+
+For a history the charges which are not in the list are independent of the path, and this is why we consider all the histories, and not only the true one. The only problem is then that the same light cone could visit $2$ different pieces of a path. The next lemma shows that this happens rarely, and gives the law of the true history.
+
+We describe a history by its initial state and by the coordinates $(\beta_j,\varphi_j,b_j,q_j,\sigma_j)$ and $r_j$, or $\tau_j$, of its visits. Here $\beta_j$ is the velocity of the visitor, $\varphi_j$ is its angle on the circle of Section 1, for the level $L_{p_j}=i\varepsilon b_j\,\omega_j/|\omega_j|$ at the time $\tau_j$, and $\sigma_j$ is the sign of the root. We use $r_j$ in case (a), and $\tau_j$ in case (b). For the limiting process the level is $0$. In this way we can compare the histories for different values of $N$, although for finite $N$ the light cones do not pass exactly through the path. All the assertions about total variation refer to these coordinates.
+
+\begin{lem}\label{visits}
+Consider the good histories with $k$ visits, in case (a) or (b).
+\begin{enumerate}
+\item The sum, over all the ordered lists of $k$ charges, of the laws of the histories converges in total variation to the product of the law of the initial state with the measure
+\[
+ \prod_{j=1}^k\tfrac12|\omega_j|\,db_j\,dm(p_j)\,d\gamma(q_j)\,dr_j,\qquad r_1<\ldots<r_k,
+\]
+where $m$ is taken at the points of the limiting path, and the $2$ signs are added. In case (b) we have $dr_j=c\,d\tau_j$.
+\item For these measures, the histories in which one of the light cones of the list, or of the initial triple, makes another visit, or in which $2$ visits overlap, have a mass tending to $0$.
+\item The probability that no other charge makes an active visit to $X$ converges to
+\[
+ \exp\Big(-2\Lambda_0\int\!\!\int|\omega_p|\,dm(p)\,dr\Big),
+\]
+where the integral is taken along the limiting path.
+\end{enumerate}
+So the law of the true good histories converges in total variation to the law of the limiting process, with its active visits, restricted to the good histories. The paths and the states converge in law.
+\end{lem}
+
+\begin{proof}
+\emph{The limiting measure.} Let $\mu$ be the product measure in (1), restricted to the good histories. For the limiting process, the law of the first $k$ active visits, and of no other active visit until the end, has the density
+\[
+ \exp\Big(-\int a\,dr\Big),\qquad a=2\Lambda_0\int|\omega_p|\,dm(p),
+\]
+with respect to $\mu$, because $a$ is the rate of the active visits. On the good histories this density is bounded below, so the $2$ measures have the same null sets. Now the law of the state of the limiting process at a given time is at most a multiple of $\Pi_t$, by Proposition \ref{process} in case (a), and by the proof of Lemma \ref{finite} in case (b). In particular $x$ has a density at each time. The next visitor comes with the rate $|\omega_p|\,dm(p)$. So by Proposition \ref{density}, if we forget the rest of the history, the $4$ parameters at a visit have a joint density with respect to $m_w^{\otimes4}$, given the point $w$ and the time. This holds also for $\mu$.
+
+(1) The charges are independent, and the path $X$ before the time $\tau_j$ does not depend on the charge $j$ of the list. The area swept in the plane of $L_{p_j}$ is $\varepsilon|\omega_j|\,db_j\,d\tau_j$, up to a factor tending to $1$. So by the formula of Section 1, $N$ times the law of $p_j$ has in our coordinates the density $|\omega_j|\,db_j\,dm(p_j)\,N\varepsilon\,d\tau_j$, up to a factor tending to $1$, with $\rho$ evaluated at a point which tends to a light cone through the limiting path. For $e_\beta\ne0$ the real and the imaginary part of $L_p$ have independent gradients in $x$. So by the coarea formula in $x$, for fixed $t$ and $p$, a null set of parameters $p$ is null for $m_{x,t}$, for almost all $x$. Since $\rho$ is bounded and continuous at almost every point, and since $x$ has a density at the visits, we have convergence almost everywhere, and in $L^1$ by dominated convergence. For the good histories the change of the triple and of the cubic roots is locally constant, and the outgoing state depends continuously on the coordinates. The minima in the definition of the good histories converge too. The number of the lists is asymptotic to $N^k$. This proves (1) by induction on $k$. For $c=0$ only $k=0$ remains in the limit.
+
+(2) We show first that for $\mu$ almost no light cone passes $2$ times through the limiting path. Consider a visit at the time $\tau$, at the point $w$.
+
+\emph{The visitor and the past.} We fix the path until the time $\tau$. It does not depend on the visitor, whose parameter $p$ has a density with respect to $m_w$, by the formula in (1). We claim that almost no $p\in\mathcal F_w$ passes also through an earlier point of the path.
+
+\emph{The light cones which leave, and the future.} Let $p$ be the visitor, if the triple does not change, or the light cone which leaves the triple. We fix $w,\tau$, the other $3$ parameters, the value of $\rho$ after the passage, and the coordinates of the next visits. Then the path after $\tau$ is fixed. By the first part of the proof, $p$ has still a density with respect to $m_w$. The dependence of the path on $p$ is only in the choice between the $27$ values of $\rho$. So it is enough to show that, for each of them, almost no $p\in\mathcal F_w$ passes also through a later point of the path.
+
+\emph{The $2$ claims.} In case (b) the time is real, and the path consists of finitely many analytic arcs in $\mathbb C^3-\mathbb R^3$. By Lemma \ref{incidence} (2) the $p\in\mathcal F_w$ which pass through a point of the path at the time $s\ne\tau$ form a set of dimension at most $2$. On compact arcs which do not contain $\tau$ the pairs $(p,s)$ form then an analytic set of dimension at most $3$. Its projection to $\mathcal F_w$ is null, since $\mathcal F_w$ has dimension $4$, and we need only countably many such arcs. In case (a) we use the variable $r$. The points of the path tend to $w$, and for a light cone with a visit at $r'$ we have in the limit
+\[
+ \frac{L_p}T=\frac1K\int_{r'}^rg_p\cdot(v-\beta)\,dr'' .
+\]
+The impact distance and the finitely many displacements of the path at the exchanges are $O(\varepsilon)$, and they disappear since $\varepsilon/T\to0$. So $p$ comes back at $r\ne r'$ if $g_p\cdot(V_r-\beta)=0$, where $V_r$ is the mean of the velocities $v$ of the path between $r'$ and $r$. By Lemma \ref{incidence} (1) this is a set of dimension at most $2$ for each $r$, and as before the union over $r$ is null.
+
+\emph{Finite $N$.} Suppose that some histories have converging coordinates, and that there are other visits of $p$ at times which do not tend to that of the first one, in the variable $r$ in case (a). Then we get a second passage of $p$ in the limit. Close to the first visit there is no other one. Indeed the visitor arrives with the velocity $\omega_p\ne0$ in the plane of $L_p$, and it leaves with the same velocity if the triple does not change. At an exchange, the light cone $j$ leaves with the velocity $-\omega_p/C_j(p)\ne0$, by Proposition \ref{balance}. So the indicator of the histories with another visit tends to $0$ almost everywhere, and by (1) and dominated convergence its integral tends to $0$. A visit takes a time $O(R\varepsilon)$, that is, $O(RN\varepsilon^2)$ in the variable $r$. So this holds for the overlapping visits, too.
+
+(3) Let $A_X$ be the set of the $p$ which make an active visit to $X$. Given the initial state and the data of the list, the other charges are independent with the law $\rho$. So the probability is $(1-\rho(A_X))^{N-4-k}$, and we compute the limit of $N\rho(A_X)$. We can omit the visits at the ends of the time interval, and those during a visit of the list, since they concern a set of $p$ of measure $O(R^2\varepsilon^2)$. For the $p$ with $|\omega_p|\ge\delta'$ the computation in (1), for one more charge and the given path $X$, gives the integral of the number of the visits, and $N$ times this integral converges to $2\Lambda_0\int\!\int|\omega_p|\,dm\,dr$ on the set $|\omega_p|\ge\delta'$. As in (2) the $p$ with several visits do not contribute.
+
+It remains to bound the measure of the $p$ which make a visit with $|\omega_p|<\delta'$. We use a grid of times of step $\varepsilon$. Let $m^0$ be the measure $m$ with $\rho$ replaced by its upper bound. Then $N$ times this measure is at most
+\[
+ CR^2N\varepsilon^2(1+T/\varepsilon)\Big(\sup m^0\{|\omega_p|\le2\delta'\}+o(1)\Big),
+\]
+with the supremum over the states of the good histories. The part of $m^0$ with $|e_\beta|<a$ has a mass $O(a^2)$, by the bound $C/|e_\beta|$ of Section 1. On the other part the supremum tends to $0$ for $\delta'\to0$, by compactness, because $\omega_p\ne0$ for almost all $p\in\mathcal F_w$. This gives the limit of $N\rho(A_X)$.
+
+Now the law of the true good histories is the sum over the lists in (1), multiplied by the probability in (3), up to the histories in (2). In the limit we obtain the density of the first $k$ active visits, and of no other active visit until the end, for a process with the active visits as jumps. This is the limiting process, since the other visits do not change the state.
+\end{proof}
+
+For one of the other charges let $A,B$ be the events of an active visit to $2$ different pieces of $X$. They have the probability $O(1/N)$, and by the proof of (3) we have $NP(A\cap B)\to0$. Hence $N(P(B|A^c)-P(B))\to0$. So the visits to a new piece of the path are not influenced, in the limit, by the condition that there were no other visits to the previous ones. Next we show that the zeros follow these histories.
+
+\begin{prop}\label{following}
+Choose a zero uniformly at the initial time, and in case (b) among those with $x\in L$. For every $\delta>0$ there is a constant $C_\delta$ such that, with probability at least $1-\delta$ for large $N$, there is a true history, and the zero remains at distance at most $C_\delta\varepsilon$ from its path. The process of the states of the true history converges in law to the limiting process, in the cases (a) and (b).
+\end{prop}
+
+\begin{proof}
+\emph{The initial state.} At a given time take a random label, that is, a uniform triple, one of its $8$ common points, one of the $27$ values of $\rho$ and random signs for the other roots. The probability that an ordinary light cone, not in the triple, is at distance $|L_p|<R\varepsilon$ from the common point is $O(R^2N\varepsilon^2)\to0$. The field of the ordinary charges with $|L_p|\ge R\varepsilon$, divided by $M$, has mean square $O(N\varepsilon^2/R)$, as below. So by the implicit function theorem the label gives a zero, with probability tending to $1$. For large $R$ exactly the $3$ light cones of the triple are at distance less than $R\varepsilon$ from this zero, so different labels give different zeros. The number of the labels divided by $Z_N$ is
+\[
+ \frac{8\binom{N-1}3\cdot27\cdot2^{N-4}}{Z_N}=\frac{9(N-2)(N-3)}{9(N-2)^2+4}\to1 .
+\]
+Hence we can couple a uniform label with a uniform zero, with probability of equality tending to $1$. The conditional law of the triple given its common point $w$ is that in Proposition \ref{density}.
+
+In case (b) we choose among the zeros in $L$, for given data. The fraction of the labels with common point in $L$ is an average over all the triples of a function bounded by $1$. Its variance is $O(1/N)$, so it converges to $\Lambda_{t_1}(L)$ in probability. The same holds for the fraction of the zeros in $L$, since $\Lambda_{t_1}(\partial L)=0$. So this choice is asymptotic to the law of a random label, conditioned by $x_S\in L$.
+
+\emph{The choice of the constants.} Let $\delta>0$. The limiting process has finitely many jumps and regular states, in case (b) by Lemma \ref{finite}. So we can choose $\delta_0$ such that, with probability at least $1-\delta$, the states satisfy the condition in the definition of the good histories. This gives a compact set of states. On this set the $c_j$ and $C_j$ of all the visitors are bounded, and $R_0$ is bounded. The attached zeros are uniformly nondegenerate there, so they persist if we add a field of size at most $\eta_0$ to that of the triple and of the large charge, divided by $M$. We choose $\Lambda_0$ larger than $R_0$, and such that a light cone at distance at least $\frac12\Lambda_0\varepsilon$ gives a field smaller than $\frac14\eta_0$. The rate of the active visits is now bounded. So we can choose $k_0$ and $\delta_1$ such that, with probability at least $1-2\delta$, the history of the limiting process is good. For the visits of the good histories the solutions of (\ref{exeq}) are uniformly nondegenerate, by Proposition \ref{exchange}. Hence they persist if we add a field of size at most $\eta\le\eta_0$, where $\eta$ depends only on the previous choices. Finally we choose $R$, depending on $\eta$, and then $N$. By Lemma \ref{visits}, for $N$ large, there is a true good history with probability at least $1-3\delta$, and its law is close to that of the limiting process. Since $\delta$ is arbitrary, this gives the convergence in law, when $N\to\infty$ for fixed constants, and then $\delta\to0$.
+
+\emph{The background.} We fix the initial state, the list of a good history $X$, and we suppose that $X$ is true. Then the other charges are independent, with the law $\rho$ conditioned by $p\notin A_X$, and $N\rho(A_X)$ is bounded. The signs of the products $q_pr_p^{-3}$, with the roots continued along $X$, are independent and fair. We cover $X$ by $O(k_0+T/(R\varepsilon))$ balls of radius $c_0R\varepsilon$ in spacetime. For each center $w_i$ let $F_i$ be the field of the other ordinary charges with $|L_p(w_i)|\ge R\varepsilon$, divided by $M$. Then
+\[
+ E|F_i(w_i)|^2\le CN\int_{|L|\ge R\varepsilon}\Big|\frac\varepsilon L\Big|^3d^2L\le\frac{C'N\varepsilon^2}R .
+\]
+The same bound holds for the mean of the maximum of $|F_i|^2$ on the ball, by holomorphy. So the probability that $|F_i|>\frac14\eta$ somewhere on one of the balls is at most
+\[
+ C\eta^{-2}\Big(\frac{N\varepsilon^2}R+\frac{N\varepsilon T}{R^2}\Big),
+\]
+and this is small for large $R$. The light cones of the list and of the triples, outside of their visits, contribute at most $C(k_0+3)R^{-3/2}\le\frac14\eta$.
+
+There are also the other light cones with $|L_p(w_i)|<R\varepsilon$. Their visits are not active, so each of them gives a field smaller than $\frac14\eta_0$. By using a grid of times of step $\varepsilon$ we see that $2$ of them make a visit at the same time with probability $O(R^4(1+T/\varepsilon)(N\varepsilon^2)^2)\to0$. The mean number of the other light cones which come during the active visits is $O(R^2N\varepsilon^2)\to0$.
+
+\emph{Conclusion.} So along $X$ the zero is a solution of a system which is a perturbation of the equations of Section 6, of size at most $\eta$ during the active visits, and at most $\eta_0$ at the other times. It is attached to the state of the history outside of the active visits, and during these visits it follows the solution of (\ref{exeq}). In both cases it is at distance at most $C\varepsilon$ from $X$, where $C$ depends on the compact sets and on $\Lambda_0$.
+\end{proof}
+
+We can now prove the main result, and we begin with the first exchange.
+
+\begin{proof}[Proof of Theorem \ref{threshold}]
+The first assertion was proved with the initial state.
+
+\emph{The second assertion, for $c<\infty$.} We use case (b), with $m$ so large that $x_S(t)\in L$ for all $t\in J$ with probability close to $1$. Before the first exchange the zero is at distance $O(\varepsilon)$ from $x_S$, and $\varepsilon/d_N=(N\varepsilon^2)^{1/4}\to0$. At an exchange of $j$ with $p$ the velocity changes by a nonzero vector $\Delta v=-(\omega_p/C_j(p))u_j$, where $g_i\cdot u_j=\delta_{ij}$ for the $3$ light cones $i$ of the triple, and $C_j(p)$ is the coefficient $C_j$ for the visitor $p$. After the time $Ad_N$, with a constant $A$, the distance of the history to $x_S$ is $Ad_N|\Delta v|(1+o(1))+O(\varepsilon)$, if there is no other exchange, and for large $A$ this is larger than $d_N$. In the variable $r$ this time is $AN\varepsilon d_N=A(N\varepsilon^2)^{3/4}\to0$. The times of the jumps have continuous laws in the limit, so with probability tending to $1$ there is no other jump in this interval, and its end is in $J$ if the first exchange is in $J$. Hence the limiting probability $P(c)$ is that of no exchange on $J$ for the limiting process. For $c=0$ it is $1$. For $c>0$ let $\kappa$ be the rate of the exchanges from a state, and let $S_t$ be the state which is obtained by continuation along $x_S$, without jumps, with the initial law $\Pi_{t_1}$. Then the law of $S_t$ is $\Pi_t$, and by the proof of Lemma \ref{finite} the integral of $\kappa'(S_t)$ over $J$ is almost surely finite. So $P(c)$ is not $0$. The probability that the first jump is an exchange, at a time in $J$, is
+\[
+ E\int_Jc\,\kappa(S_t)\exp\Big(-c\int_{t_1}^t\kappa'(S_s)\,ds\Big)dt .
+\]
+By Proposition \ref{balance}, for almost every triple the passages without exchange cannot preserve all the $27$ values of $\rho$. So $\kappa>0$ for at least one of them, the integral is positive, and $P(c)<1$.
+
+\emph{The second assertion, for $c=\infty$.} In case (a), with the initial time $t_1$, the probability of no exchange until $t_1+T$ is close to $0$ for large $K$, by Proposition \ref{process}. After the first exchange the zero leaves $x_S$, by the same argument, since $N\varepsilon d_N\to0$ also here. Thus $P(\infty)=0$.
+
+\emph{The third assertion.} For each time $t$ in the strip, and for the zero at the time $t$, Proposition \ref{following} gives
+\[
+ \frac{x_N(t+T)-x_N(t)}T=\frac1K\int_0^Kv(s_N(r))\,dr+O(\varepsilon/T),
+\]
+where $s_N$ is the process of the states, and $\varepsilon/T=N\varepsilon^2/K\to0$. By Proposition \ref{process} the right side is close to $V(w)$ in probability, for large $K$ and then large $N$. The function $V$ is locally bounded on $U$, and it is continuous at almost every point of $U$, by Lemma \ref{trace} and dominated convergence. Hence
+\[
+ \frac{x_N(t+T)-x_N(t)}T-V(x_N(t),t)\to0
+\]
+in probability on the set where $(x_N(t),t)$ is in a given compact subset of $U$, when $N\to\infty$ and then $K\to\infty$. We multiply this by $f(Y_N)\,\varphi(s)\,\chi(Y_N(s))$, and we integrate over $s$. Here $\chi$ is continuous with compact support in $U$, $\varphi$ is smooth with compact support in the interior of $J$, and $f$ is a bounded continuous function of the path, which vanishes when $\sup_s|x_N(s)|$ is larger than a constant. On the paths with $f\ne0$ the velocities are bounded in $L^2$, by the estimate in Proposition \ref{tight}, and so are the difference quotients. Hence the convergence holds in mean. Since $T\to0$ and the paths are uniformly equicontinuous, with probability close to $1$, we can replace the difference quotients by the velocities, which converge weakly as in the proof of Theorem \ref{memory}. The law of $Y$ at a random time has a density, so $\chi(Y_N)V(Y_N)$ converges to $\chi(Y)V(Y)$. We obtain
+\[
+ E\Big(f(Y)\int_J\varphi(s)\,\chi(Y)\,\big(\dot x-V(Y)\big)\,ds\Big)=0
+\]
+for all these $f,\varphi,\chi$. Therefore $\dot x=V(Y)$ at almost all times, since almost always $Y\in U$.
+\end{proof}
+
+What happens on the line $M=(N/c)^{3/2}$, after the first exchange? Here $L$ is given by $|x|\le m$ and $|{\rm Im}\,x|\ge1/m$, as before.
+
+\begin{thm}\label{flight}
+Let $NM^{-2/3}\to c$ with $0<c<\infty$. Then for almost all large $m$ the path of a zero, chosen uniformly among those in $L$ at the time $t_1$, and stopped when it leaves $L$, converges in law, uniformly on $J$, to the position of the random flight in $L$.
+\end{thm}
+
+\begin{proof}
+We use Proposition \ref{following} in case (b), for a set $L'$ given by a number $m'>m$. The zero is at distance $O(\varepsilon)$ from the path of the true history, and this path converges in law to that of the random flight in $L'$. The probability of $x(t_1)\in L$ converges to $\Lambda_{t_1}(L)/\Lambda_{t_1}(L')>0$, and $\Lambda_{t_1}(\partial L)=0$, so the convergence holds also under the condition $x(t_1)\in L$. For almost all $m$ the limiting path leaves $L$ immediately after its first arrival at the boundary, almost surely. Then the path stopped at its exit from $L$ is a continuous function of the path, almost everywhere for the limiting law, and this gives the assertion.
+\end{proof}
+
+\begin{figure}[htb]\centering\begin{tikzpicture}[scale=1]
+\fill[magenta!12] (0,0)--(8,0)--(8,2.4)--cycle;
+\fill[blue!8] (0,0)--(8,2.4)--(8,4.8)--cycle;
+\fill[brown!14] (0,0)--(8,4.8)--(0,4.8)--cycle;
+\draw[brown,->] (0,0)--(8.4,0) node[right] {$\log N$};
+\draw[brown,->] (0,0)--(0,5.1) node[above] {$\log M$};
+\draw[magenta,thick] (0,0)--(8,2.4) node[right] {$M=N^{3/4}$};
+\draw[blue,thick] (0,0)--(8,4.8) node[right] {$M=N^{3/2}$};
+\node at (6.2,.75) {flow of $V$ (conjecture)};
+\node at (5.6,2.55) [rotate=24] {flow of $V$};
+\node at (2.7,3.7) {common points of $3$ light cones};
+\end{tikzpicture}\caption{The behavior of a typical zero, for one charge of size $M$ among $N$ charges of size $1$. The $2$ regions above the lower line are those of Theorem \ref{threshold}, and the random flight of Theorem \ref{flight} is on the blue line.}\label{fig2}\end{figure}
+
+Above the magenta line in Figure \ref{fig2}, for $NM^{-2/3}\to\infty$, Proposition \ref{following} is about intervals of length $K/(N\varepsilon)$, with finitely many exchanges. This leads to the prediction that in a unit of time there are of order $NM^{-2/3}$ exchanges, and that there is an error of order $(NM^{-2/3})^{-1/2}=M^{1/3}N^{-1/2}$ in the third assertion of Theorem \ref{threshold}. For $M=N^{3/4}$ this is $N^{-1/4}$, as for comparable charges.
+
+\emph{Experiments.} The program \texttt{flight.py} simulates the process $s(r)$ at a fixed point. To test the role of Proposition \ref{balance} we take velocities in the union of $2$ disjoint balls, with centers $\pm(0.45,0.2,0)$ and radius $0.35$. The light cones through a point form then a set which is not connected. The positions are in the unit ball, and we take $x=x^0$ as in Section 3 and $t=0.5+0.1i$. Here is the root mean square distance between $V$ and the average of $v$ over the time $K$, for $200$ processes, in the unit of time for which the mass of $m$ is $1$. In the second line the $3$ initial velocities are in the first ball.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+$K$&$0$&$4$&$16$&$64$\\
+\hline
+initial law $\pi_w$&$1.40$&$0.65$&$0.35$&$0.19$\\
+\hline
+initial velocities in one ball&&$0.63$&$0.35$&$0.19$\\
+\hline
+\end{tabular}
+\end{center}
+For $K=64$ there are about $120$ exchanges, and the distance decreases like $K^{-1/2}$.
+
+To test the second assertion of Theorem \ref{threshold} we take $M=(N/c)^{3/2}$ for several values of $c$, with the laws of the charges as in the next section, and $J=[0,1]$. The program \texttt{exchange.c} chooses a uniform triple, a uniform common point, a uniform $\rho$ and random signs, continues this to a zero of the field of the $N$ charges, and follows it. At the times $\frac14,\frac12,\frac34,1$ it computes the $3$ numbers $\rho_j^3\gamma_j/\mu_j$ for the initial triple, and tests if they are at distance at most $\frac12$ from $1$. The trials in which the continuation fails, or in which the zero fails this test at the time $0$, are discarded. A zero can fail the test at a later time because it is in the middle of a visit. In this case the program follows it until it passes the test for the initial triple, or for the triple with the $3$ largest fields, and it looks which one it is. A zero for which this does not happen until the time $1.25$ is counted as detached. In the table, the first number is the fraction of the zeros which pass the test at the time $1$, and the second one is the fraction of those which are attached to the initial triple after the current visit. The program \texttt{limit.py} computes the probability of no exchange for the limiting process, as in Lemma \ref{visits}. It takes $3490$ random states. For each of them it finds, among $20000$ random light cones, those which visit the path of the common point, with $\varepsilon=c/20000$. The path is replaced by a polygon with $200$ sides.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+$c$&$0.1$&$0.3$&$1$&$3$\\
+\hline
+zeros for $N=100$&$0.862,\ 0.863$&$0.698,\ 0.701$&$0.432,\ 0.440$&$0.221,\ 0.235$\\
+\hline
+zeros for $N=1000$&$0.879,\ 0.879$&$0.715,\ 0.716$&$0.424,\ 0.426$&$0.194,\ 0.197$\\
+\hline
+limiting process&$0.879\pm0.006$&$0.716\pm0.008$&$0.413\pm0.008$&$0.174\pm0.006$\\
+\hline
+\end{tabular}
+\end{center}
+The standard errors for the zeros are at most $0.007$, and all these errors describe only the sampling. The integer counts are given by \texttt{summary.py}. The sizes of the large charge are between $6000$ and $10^6$ for $N=1000$, so the number $c=NM^{-2/3}$ decides if the memory is kept. For $N=1000$ the fractions after the visits agree with the limiting probabilities for $c=0.1$ and $c=0.3$, and they are slightly larger for $c=1$ and $c=3$. For $c=3$ and $N=4000$ we find $0.178\pm0.008$, from $2557$ zeros. The differences can come from the finite size, from numerical errors, and from the selection of the zeros. Indeed for $c=3$ and $N=100,1000,4000$ we discard $63\%$, $23\%$ and $8\%$ of the trials, and among the remaining zeros $25\%$, $3\%$ and $1\%$ are detached only because of our time limit. Also, a zero can come back to its triple after an exchange, while for the limiting process we stop at the first exchange.
+
+\begin{figure}[htb]\centering\begin{tikzpicture}[scale=1]
+\draw[brown] (0,0) rectangle (8,4);
+\draw[brown] (0,0)--(0,-.1) node[below] {\small $0$};
+\draw[brown] (2,0)--(2,-.1) node[below] {\small $\frac14$};
+\draw[brown] (4,0)--(4,-.1) node[below] {\small $\frac12$};
+\draw[brown] (6,0)--(6,-.1) node[below] {\small $\frac34$};
+\draw[brown] (8,0)--(8,-.1) node[below] {\small $1$};
+\draw[brown] (0,0.0)--(-.1,0.0) node[left] {\small $0$};
+\draw[brown] (0,2.0)--(-.1,2.0) node[left] {\small $0.5$};
+\draw[brown] (0,4.0)--(-.1,4.0) node[left] {\small $1$};
+\draw[blue] (0,4)--(2,3.86)--(4,3.73)--(6,3.61)--(8,3.52) node[right] {\small $c=0.1$};
+\fill[magenta] (2,3.84) circle (.07);
+\fill[magenta] (4,3.71) circle (.07);
+\fill[magenta] (6,3.61) circle (.07);
+\fill[magenta] (8,3.52) circle (.07);
+\draw[blue] (0,4)--(2,3.59)--(4,3.28)--(6,3.04)--(8,2.86) node[right] {\small $c=0.3$};
+\fill[magenta] (2,3.59) circle (.07);
+\fill[magenta] (4,3.28) circle (.07);
+\fill[magenta] (6,3.05) circle (.07);
+\fill[magenta] (8,2.86) circle (.07);
+\draw[blue] (0,4)--(2,2.88)--(4,2.27)--(6,1.90)--(8,1.65) node[right] {\small $c=1$};
+\fill[magenta] (2,2.93) circle (.07);
+\fill[magenta] (4,2.32) circle (.07);
+\fill[magenta] (6,1.95) circle (.07);
+\fill[magenta] (8,1.71) circle (.07);
+\draw[blue] (0,4)--(2,1.86)--(4,1.20)--(6,0.86)--(8,0.69) node[right] {\small $c=3$};
+\fill[magenta] (2,2.08) circle (.07);
+\fill[magenta] (4,1.35) circle (.07);
+\fill[magenta] (6,0.98) circle (.07);
+\fill[magenta] (8,0.79) circle (.07);
+\end{tikzpicture}\caption{The fraction of the zeros which are attached to the initial triple after the visit at the time $t$, for $M=(N/c)^{3/2}$ and $N=1000$ (points), and the probability of no exchange until the time $t$ for the limiting process (lines).}\label{figsurv}\end{figure}
+
+\section{Clouds of zeros in motion}
+
+The positions are independent and uniform in the unit ball, the velocities are uniform in the ball of radius $0.9$, the signs are independent, and $|q_i|$ is uniform in $[\frac12,2]$. This density is discontinuous at the boundary, and it is continuous at almost every point, as required in Theorem \ref{threshold}. We compare the motions of the zeros, of the flow of $V$, and of the common points of $3$ light cones.
+
+\emph{Uniformly chosen zeros.} If we start Newton's method at random points then the zeros with large basins of attraction are preferred. But for one very large charge the zeros are known, by Theorem \ref{threshold}. We take a uniform triple, a uniform common point, a uniform $\rho$ and random signs, and we find the zero which is attached to this state, for a charge of size $M=(1000N)^{3/2}$. Then we decrease this charge continuously, at the time $0$, to a random size in $[\frac12,2]$, and we follow the zero. For generic data this gives a bijection between the zeros, if we go around the sizes for which there is a multiple zero. In the program the size remains real, and the step is decreased when the correction in Newton's method is large. Almost surely we expect such sizes only for the pairs of real zeros, which are a negligible part of the total. The runs in which the step becomes smaller than $10^{-11}$, or in which the initial triple does not have $8$ computed common points, are discarded, and these are about $0.2\%$. So we have an approximate sampling of the uniform law. This is done in \texttt{typical.c}, which then follows the zero until the time $1$.
+
+At the time $0$ we compare the means of $|v|^2$ over the points with $|x|<1.5$, in \texttt{energy.py}. We find $5.29$ and $4.75$ for $19837$ and $2602$ zeros, with $N=100$ and $N=1000$, and $5.21$ for $19809$ common points. The empirical standard errors are $0.12,0.17,0.10$. They are only descriptive, because the variance of $|v|^2$ is infinite for the common points, by Theorem \ref{velocitytail}. The medians of $|v|$ are $1.48,1.48$ for the zeros and $1.45$ for the common points.
+
+For the motion we look again at the zeros with $|x(0)|<1.5$, about $\frac13$ of the total, and in \texttt{flow.c} we compute the solution of $\dot x=V(x,t)$ with the same initial value. Here are the quartiles of the distance to $x(1)$, given by \texttt{errors.py}, and the coefficient of the regression of the displacement of the zero on that of the flow, for the displacements of length less than $4$, given by \texttt{regress.py}.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+&zeros&first quartile&median&third quartile&regression\\
+\hline
+$N=100$&$516$&$0.73$&$1.01\pm0.03$&$1.43$&$0.72\pm0.05$\\
+\hline
+$N=1000$&$644$&$0.51$&$0.68\pm0.02$&$1.03$&$0.99\pm0.04$\\
+\hline
+$N=10000$&$170$&$0.32$&$0.44\pm0.02$&$0.58$&$0.99\pm0.05$\\
+\hline
+common points&$659$&$1.20$&$1.75\pm0.04$&$2.49$&$0.16\pm0.07$\\
+\hline
+\end{tabular}
+\end{center}
+The last line is for the common points of $3$ light cones, with the same definitions. So the zeros approach the flow when $N$ grows, and the common points do not. From $N=100$ to $1000$ the median is multiplied by $0.67$, and from $1000$ to $10000$ by $0.64$. For all the starting points for which the computation of the flow has succeeded, namely $1463$ of $1497$, $1983$ of $1998$, $498$ of $499$ and $1955$ of $1969$, the medians are $2.23,1.55,0.99$ and $3.31$. The predicted factor is $10^{-1/4}=0.56$.
+
+\emph{Zeros starting at one point.} The program \texttt{track.c} takes the zeros which are found by Newton's method on random sheets, close to a given point, at distances of order $N^{-1/2}$. This is not a test of the conjecture for uniform zeros, but it shows better how a cloud of zeros moves. The zeros are followed until the time $1$. The steps in time are small, about $2700$ of them for $N=10000$, and the square roots are followed by continuity. The field $V$ is computed in \texttt{velocity.py} with $400000$ velocities, and \texttt{common.py} follows $4000$ random common points which start at the same point, with the law of Proposition \ref{density}. Here are the mean displacements for the point $x^0$ of Section 3, given by \texttt{clouds.py}, with the standard errors from the variation between the samples of the charges. The spread is the root mean square of the distance to the mean.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+&zeros&mean displacement&error&spread\\
+\hline
+$N=100$&$900$&$(0.21+0.21i,\,-0.17+0.16i,\,0.05-0.21i)$&$0.03$&$1.23$\\
+\hline
+$N=1000$&$180$&$(0.23+0.19i,\,-0.16+0.13i,\,0.08-0.20i)$&$0.03$&$0.67$\\
+\hline
+$N=10000$&$80$&$(0.25+0.20i,\,-0.22+0.15i,\,0.10-0.17i)$&$0.03$&$0.40$\\
+\hline
+flow of $V$&&$(0.27+0.19i,\,-0.21+0.14i,\,0.11-0.17i)$&&$0$\\
+\hline
+common points&$4000$&$(0.01+0.22i,\,0.02+0.13i,\,0.00-0.17i)$&$0.03$&$2.14$\\
+\hline
+\end{tabular}
+\end{center}
+
+The errors in the table are for complex numbers. For $N=10000$ the real parts of the first $2$ coordinates are $0.255\pm0.020$ and $-0.216\pm0.020$, and the flow gives $0.275$ and $-0.206$. For $N=100$ the first one is $0.207\pm0.023$.
+
+At the time $\frac12$ the spreads are $0.58,0.37,0.21$. If we compare the extreme values with a power $N^{-a}$ then we get $a=0.24$ at the time $1$, and $a=0.22$ at the time $\frac12$. This is compatible with the exponent $\frac14$. The median number of the changes of the closest light cone is $6,20,64.5$, in agreement with the time scale $N^{-1/2}$.
+
+\begin{figure}[htb]\centering\begin{tikzpicture}[scale=1]
+\draw[brown] (0,0) rectangle (7.8,4.3);
+\draw[brown] (0.90,0)--(0.90,-.1) node[below] {\small $100$};
+\draw[brown] (3.90,0)--(3.90,-.1) node[below] {\small $1000$};
+\draw[brown] (6.90,0)--(6.90,-.1) node[below] {\small $10000$};
+\draw[brown] (0,0.51)--(-.1,0.51) node[left] {\small $0.2$};
+\draw[brown] (0,1.87)--(-.1,1.87) node[left] {\small $0.5$};
+\draw[brown] (0,2.89)--(-.1,2.89) node[left] {\small $1$};
+\draw[brown] (0,3.91)--(-.1,3.91) node[left] {\small $2$};
+\draw[blue] (0.23,2.40)--(7.51,0.33);
+\draw[blue,dashed] (0,2.80)--(7.8,2.80);
+\fill[blue] (0.90,2.09) circle (.08);
+\fill[blue] (3.90,1.41) circle (.08);
+\fill[blue] (6.90,0.57) circle (.08);
+\node[blue] at (7.14,0.19) {$t=\frac12$};
+\draw[magenta] (0.23,3.37)--(7.51,1.31);
+\draw[magenta,dashed] (0,4.02)--(7.8,4.02);
+\fill[magenta] (0.90,3.19) circle (.08);
+\fill[magenta] (3.90,2.29) circle (.08);
+\fill[magenta] (6.90,1.52) circle (.08);
+\node[magenta] at (7.14,1.90) {$t=1$};
+\end{tikzpicture}\caption{The spread of the zeros at the times $\frac12$ and $1$, for $N=100,1000,10000$, in logarithmic scales, with lines of slope $-\frac14$. The dashed lines are for the common points.}\label{fig3}\end{figure}
+
+For the second starting point $(0.5+0.2i,\,0.1+0.6i,\,-0.3+0.3i)$ the picture is the same. For $N=1000$ and $10000$ we have followed $160$ and $32$ zeros, with the spreads $0.93$ and $0.47$, while the spread of the common points is $2.42$. The mean displacements agree with that of the flow, with differences of at most $0.07$ in each coordinate, and with a standard error $0.05$.
+
+\emph{Checks.} The flow was computed again in \texttt{checks.py}, with the circle formula of Section 1, $2^{16}$ quasirandom points and $24$ Runge-Kutta steps. The $2$ calculations agree to about $0.01$ in each real coordinate. The continuation of the zeros was tested in \texttt{tracking.py}, for one sample of $100$ charges. A step is accepted only if each $L_j$ changes by less than $0.6\,|L_j|$ along the chord, so that the square roots are determined. We followed $11$ zeros until the time $1$ with step caps $1/256$ and $1/512$. On the common grid the signs of the roots are the same, and the positions agree up to $10^{-12}$.
+
+\emph{One large charge.} The same program gives uniformly chosen zeros when one of the charges has a size $M$. We take $N=2000$ and $M=(N/c)^{3/2}$, and $900$ zeros for each $c$. Here is again the median of the distance between the zero and the flow at the time $1$, for $|x(0)|<1.5$, and the coefficient of the regression.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+$c$&$1$&$3$&$10$&$30$&comparable charges\\
+\hline
+$M$&$89443$&$17213$&$2828$&$544$&\\
+\hline
+median&$1.45\pm0.05$&$1.19\pm0.06$&$0.91\pm0.03$&$0.65\pm0.03$&$0.60\pm0.03$\\
+\hline
+regression&$0.57\pm0.09$&$0.64\pm0.09$&$0.99\pm0.08$&$0.92\pm0.06$&$1.03\pm0.06$\\
+\hline
+\end{tabular}
+\end{center}
+We see the passage from the common points, for which the median is $1.75$, to the flow, as in Theorem \ref{threshold}. The distance decreases until $M$ is close to $N^{3/4}\simeq300$, and there it is almost that for comparable charges.
+
+\section{Births and deaths of pairs}
+
+At a real point and a real time we take $r_i>0$, with the signs included in the charges. We count a birth when a pair of equilibria appears, and a death when a pair disappears. We count simple folds in spacetime, and events at different points count separately.
+
+To be precise, at a zero of $E$ let $D=D_xE$ have rank $2$, with right and left null vectors $n$ and $l$. The fold conditions are
+\[
+ l E_t\ne 0,\qquad l D_x^2E[n,n]\ne 0.
+\]
+Indeed, we can solve $2$ of the equations in $2$ transverse coordinates. In the remaining coordinate, along $n$, time is then a function with a nondegenerate minimum at a birth, or maximum at a death. Equivalently, the derivative of $(E,\det D)$ in $(x,t)$ is invertible. To see this, the adjugate of $D$ is a nonzero multiple of $nl$, so the derivative of $\det D$ along $n$ is the same multiple of $lD_x^2E[n,n]$.
+
+Write $B_N^+(I),B_N^-(I)$ for the numbers of births and deaths in a real interval $I$. For generic data the total number of meetings, over complex time and all sheets, is
+\[
+ 9\cdot 2^{N-4}N(N-1)(N-2)(15N-29)
+\]
+by \cite{OL}. This bounds the number of real folds summed over all $2^{N-1}$ sign classes, even for special data. Indeed, any finite collection of simple folds persists under a small generic perturbation. Averaging over the signs gives an upper bound of order $N^4$. We prove here a lower bound of order $N^{4/3}$, which holds with high probability, and the experiments below suggest that this is the correct order for random signs.
+
+For a lower bound, imagine dividing space into boxes of side $N^{-1/3}$. We will arrange a birth inside a box by prescribing just $3$ charges. A positive proportion of the boxes will work, and we can repeat the construction after a time of order $N^{-1/3}$.
+
+\begin{thm}\label{births}
+Let the $p_i$ be independent with common law $\rho$ as in Section $1$. Independently, let the $q_i$ be independent with a common symmetric law satisfying $1/K\le |q_i|\le K$. Fix a compact real interval $J$ with nonempty interior. There are constants $c,\kappa,C>0$ such that, for large $N$, with probability at least $1-\exp(-cN^{1/3})$,
+\[
+ \min\{B_N^+(I),B_N^-(I)\}\ge\kappa |I| N^{4/3}
+\]
+for every interval $I\subset J$ of length at least $C N^{-1/3}$. On the same event there are at least $\kappa N$ simple real equilibria at every time in $J$.
+\end{thm}
+
+\begin{proof}
+\emph{A triangle.} Tsai \cite{Tsai} studied the numbers of equilibria of $3$ equal charges as the third vertex of the triangle varies. We need a transition which persists under small perturbations of the field. Put unit charges at $(-1,0,0)$, $(1,0,0)$ and $(0,h,0)$. At $(0,y,0)$ with $0<y<h$ only the second component of the field can be nonzero. It is
+\[
+ f(y,h)=\frac{2y}{(1+y^2)^{3/2}}-\frac1{(h-y)^2}.
+\]
+The equations $f=f_y=0$ give
+\[
+ (h-y)^{-2}=2y(1+y^2)^{-3/2},\qquad
+ 1-2y^2=(2y)^{3/2}(1+y^2)^{1/4}.
+\]
+In the second equation the left side decreases and the right side increases. They cross once in $(0,1/\sqrt 2)$. This gives
+\[
+ y_0=0.38593979\ldots,\qquad h_0=1.64907818\ldots
+\]
+as computed in \texttt{checks.py}. Here $f_h>0$ and $f_{yy}<0$, since both summands in $f$ are strictly concave in this range. By symmetry $D$ is diagonal. Its trace is $0$, with $D_{22}=0$ and $D_{33}=\sum_i r_i^{-3}>0$. Thus we have a simple birth as $h$ increases.
+\begin{figure}[htb]\centering\begin{tikzpicture}[scale=1.5]
+\draw[brown] (-1.00,0)--(1.00,0)--(0.00,1.450)--cycle;\draw[brown,dashed] (0.00,0)--(0.00,1.450);
+\fill[blue] (-1.00,0.000) circle (.05);
+\fill[blue] (1.00,0.000) circle (.05);
+\fill[blue] (0.00,1.450) circle (.05);
+\fill[magenta] (0.383,0.627) circle (.05);
+\fill[magenta] (-0.383,0.627) circle (.05);
+\node at (0.00,-.35) {$h<h_0$};
+\draw[brown] (2.20,0)--(4.20,0)--(3.20,1.649)--cycle;\draw[brown,dashed] (3.20,0)--(3.20,1.649);
+\fill[blue] (2.20,0.000) circle (.05);
+\fill[blue] (4.20,0.000) circle (.05);
+\fill[blue] (3.20,1.649) circle (.05);
+\fill[magenta] (3.20,0.386) circle (.05);
+\fill[magenta] (3.520,0.708) circle (.05);
+\fill[magenta] (2.880,0.708) circle (.05);
+\node at (3.20,-.35) {$h=h_0$};
+\draw[brown] (5.40,0)--(7.40,0)--(6.40,1.950)--cycle;\draw[brown,dashed] (6.40,0)--(6.40,1.950);
+\fill[blue] (5.40,0.000) circle (.05);
+\fill[blue] (7.40,0.000) circle (.05);
+\fill[blue] (6.40,1.950) circle (.05);
+\fill[magenta] (6.40,0.163) circle (.05);
+\fill[magenta] (6.40,0.804) circle (.05);
+\fill[magenta] (6.534,0.830) circle (.05);
+\fill[magenta] (6.266,0.830) circle (.05);
+\node at (6.40,-.35) {$h>h_0$};
+\end{tikzpicture}\caption{$3$ equal charges (blue) at the vertices of an isosceles triangle, and their equilibria (magenta). When the height $h$ increases through $h_0$ a pair is born on the axis.}\label{fig4}\end{figure}
+
+\emph{Moving the triangle.} Choose $(a^*,\beta^*)\in\Omega$ and $q^*>0$ in the support of the law of $|q_i|$. Put $T=M_{\beta^*}^{1/2}$ and use the coordinates
+\[
+ Y=T(x-t\beta^*),\qquad s=\varepsilon t.
+\]
+At time $0$ place the triangle of height $h_0$ in the $Y$ coordinates, with all charges equal to $q^*$. Give the base vertices velocity $\beta^*$ in the original coordinates and give the apex velocity $\beta^*\pm\varepsilon T^{-1}e_2$. In the new coordinates the height is $h_0\pm s$. The transformed field
+\[
+ \frac{T E}{q^*(1-|\beta^*|^2)}
+\]
+depends smoothly on $(Y,s,\varepsilon)$ near the fold, including at $\varepsilon=0$. Indeed the apex displacement in these coordinates is $Y-(h_0\pm s)e_2$, and the matrix of its quadratic form tends to the identity. At $\varepsilon=0$ we recover the field just studied.
+
+Apply the implicit function theorem to the field and the determinant of its spatial derivative in these slow coordinates. We obtain a birth for the plus sign and a death for the minus sign. Fix $\varepsilon>0$ sufficiently small, return to ordinary coordinates and translate each event to the spacetime origin. This last translation matters, since a displacement of order $\varepsilon$ in $s$ can be of order $1$ in $t$.
+
+For both configurations take a fixed box $Q=[-L,L]^3\times[-H,H]$ about the origin avoiding the charge trajectories. We may vary the $3$ positions at time $0$, velocities and charges in small disjoint product neighborhoods of their respective data, and add any field of $C^2(Q)$ norm less than some $\eta>0$. The required fold still lies in the interior of $Q$. For the birth we can also fix $0<u<v<H$ such that there are $2$ simple equilibria inside the spatial box throughout $[u,v]$. Indeed, take a closed interval on the side of the minimum with $2$ simple roots, then decrease the neighborhoods and $\eta$ by compactness.
+
+\emph{Putting the triangle in the sample.} Set $d=N^{-1/3}$. Take $t'$ within distance $1$ of $J$, and $x'$ in a small fixed cube translated by $a^*+t'\beta^*$. In the variables
+\[
+ x=x'+d\xi,\qquad t=t'+d\tau
+\]
+the field $d^2E$ has the original form with positions $A_i=(a_i+t'\beta_i-x')/d$ at $\tau=0$, and unchanged velocities and charges. Prescribe one of our $2$ configurations. Each of the $3$ neighborhoods for $(A_i,\beta_i,q_i)$ has probability at least $c_0/N$. Indeed
+\[
+ a_i=x'-t'\beta_i+dA_i
+\]
+has Jacobian $d^3$ in $A_i$. By choosing $\varepsilon$, the velocity neighborhoods and the cube sufficiently small, all the required $(a_i,\beta_i)$ lie in a fixed compact subset of $\Omega$ for large $N$. The lower bound on the density and the choice of $q^*$ give the claim.
+
+Choose $R>2(\sqrt3 L+bH)$ so large that the ball $|A|<R$ contains all the prescribed position boxes. Let $G$ be the event that there is exactly one charge in each neighborhood, with all others outside $|A|<R$. Since $P(|A_i|<R)\le C_R/N$, we have
+\[
+ P(G)\ge N(N-1)(N-2)(c_0/N)^3(1-C_R/N)^{N-3}\ge c_R>0
+\]
+uniformly for sufficiently large $N$.
+
+\emph{The other charges.} Condition on $G$ and on the labels of the $3$ selected charges. The others are independent draws conditioned on $|A_i|\ge R$. Their signs are still fair, and their densities in $(A_i,\beta_i)$ are bounded by $C/N$ once $N\ge 2C_R$. Write $F$ for their contribution to $d^2 E$ on $Q$. A derivative of order $j$ in $(\xi,\tau)$ of one term is bounded by $C_j|A_i|^{-2-j}$, by homogeneity and the choice of $R$. The cross terms vanish on averaging over the signs. Hence, with $E_G$ denoting this conditional expectation, we have
+\[
+ E_G\big(\|\partial^\alpha F\|_{L^2(Q)}^2\big)
+ \le C_j\int_R^\infty r^{-4-2j}r^2\,dr
+ \le C_j' R^{-1-2j},\qquad j=|\alpha|\le 5.
+\]
+The Sobolev embedding $H^5(Q)\subset C^2(Q)$ gives $E_G(\|F\|_{C^2(Q)}^2)\le C/R$. Fix $R$ so large that the conditional probability of $\|F\|_{C^2(Q)}\le\eta/2$ is at least $1/2$. This choice precedes the use of the possibly very small constant $c_R$.
+
+\emph{Counting many boxes at once.} Give a box weight $0$ off $G$ and weight
+\[
+ W=\max\{0,1-\|F\|_{C^2(Q)}/\eta\}
+\]
+on $G$. Then $E(W)\ge c_R/4$, and each box of positive weight supplies the desired fold. At fixed $t'$ take a cubic grid of centers $x'$ with spacing $3Ld$ in the translated cube. There are of order $N$ such centers, with disjoint spatial boxes. Their total weight $S$ satisfies $E(S)\ge c_1 N$.
+
+We use the weight because a distant charge has little influence on it. If one draw is replaced, let $r,r'$ be the old and new distances of its position at time $t'$ from a box center, divided by $d$. The change of that box's weight is bounded by
+\[
+ C\big((1+r)^{-2}+(1+r')^{-2}\big).
+\]
+Indeed for $\min(r,r')<R$ we use $0\le W\le 1$, allowing $C$ to depend on $R$. Otherwise $G$ is unchanged and the estimate follows from the derivative bounds for the old and new terms. A shell of unit thickness at scaled distance $k$ contains at most $C(1+k)^2$ centers. Summing up to distance $1/d$, and using the bound $O(d^2)$ per center beyond that distance, we find that changing one draw changes $S$ by at most
+\[
+ C(d^{-1}+Nd^2)\le C' N^{1/3}.
+\]
+By the bounded differences estimate of Lemma \ref{differences},
+\[
+ P(S<c_1 N/2)\le \exp(-c_2 N^{1/3}).
+\]
+The same argument applies separately to births and deaths.
+
+\emph{Covering the times.} Take a grid of times $t'$ of step $\delta d$ within distance $1$ of $J$, with $0<\delta<v-u$. The sum of the failure probabilities for both configurations on this grid is at most $\exp(-cN^{1/3})$ for large $N$, since there are only $O(N^{1/3})$ grid times. On success, the intervals $t'+d[u,v]$ cover $J$ and give the assertion about the number of equilibria. For the folds, keep every $m$-th grid time, with $m\delta>2H$. The intervals $t'+d[-H,H]$ are now disjoint. Each $I$ of length at least $Cd$, for $C$ large enough, contains at least $c_3|I|/d$ of them. Each contributes at least $c_1N/2$ events of each kind. This proves the theorem.
+\end{proof}
+
+In particular the lower bounds hold in the mean, with possibly smaller constants. They also hold almost surely for all sufficiently large $N$, on any common probability space for the samples, by summability. For the upper bounds one could try the Kac-Rice formula.
+
+For a numerical comparison we use the program \texttt{folds.c}, which solves by Newton's method the equations
+\[
+ E=0,\qquad Dn=0,\qquad |n|=1
+\]
+in the variables $x,t,n$, starting from many points, and identifies $n$ and $-n$. The positions and velocities are as in Section 8, with $|q_i|$ uniform in $[1,2]$ and $0<t<1$. For $N\le256$ the program looks for all the folds in the time interval, in $8$ to $100$ samples. For larger $N$ we take $12000$ or $3000$ random boxes of spacetime, with sides of order $N^{-1/3}$ and centers in $0<t<1$, and with new charges for each box. This gives an average over a slightly larger window. For $N=64$ the $2$ methods agree, and half of the starting points give almost the same numbers, but some folds could be missed. Here are the means of the numbers of births and deaths together, with their standard errors. The births and the deaths have almost the same means for $N\ge8$, and the numbers for each sample are given with the program.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|r|c|c|c|c|}
+\hline
+$N$&random signs&divided by $N^{4/3}$&all positive&divided by $N$\\
+\hline
+$4$&$0.55\pm0.12$&$0.09$&$0.46\pm0.09$&$0.12$\\
+\hline
+$8$&$3.85\pm0.36$&$0.24$&$2.43\pm0.22$&$0.30$\\
+\hline
+$16$&$12.6\pm0.6$&$0.31$&$8.1\pm0.5$&$0.50$\\
+\hline
+$32$&$37.6\pm1.4$&$0.37$&$22.0\pm1.2$&$0.69$\\
+\hline
+$64$&$95.8\pm3.2$&$0.37$&$52.8\pm1.8$&$0.83$\\
+\hline
+$128$&$252\pm9$&$0.39$&$127\pm4$&$0.99$\\
+\hline
+$256$&$679\pm25$&$0.42$&$278\pm8$&$1.09$\\
+\hline
+$512$&$1730\pm110$&$0.42$&$520\pm70$&$1.01$\\
+\hline
+$4096$&$21300\pm3100$&$0.32$&&\\
+\hline
+\end{tabular}
+\end{center}
+
+For random signs the quotient by $N^{4/3}$ varies little from $N=32$ to $N=512$. For $N=4096$ it is $0.32\pm0.05$, which is compatible with these values. For positive charges a different scale seems plausible. Away from the zeros of the mean field one expects a background of order $N$, balanced by a single charge at distance of order $N^{-1/2}$. A ball of that radius sweeps out a volume of order $1/N$ per unit time. This suggests order $N$ close encounters among the $N(N-1)/2$ pairs. It remains to understand how many of them produce folds.
+
+Finally, what does the real count say about the motion of a typical complex zero? For generic data let $F_N(I)$ count the real folds over all sign classes. Label the $Z_N$ zeros at a regular time and fix a bijective continuation of the labels across meetings, for instance by small detours in complex time. Each real fold involves $2$ labels. Thus the probability that a uniformly chosen label encounters a real fold in $I$ is at most
+\[
+ \frac{2F_N(I)}{Z_N}
+ =\frac{2\,E_{\rm signs}(B_N^+(I)+B_N^-(I))}{Z_N/2^{N-1}}.
+\]
+Here we average over the signs, since continuation can change the sheet, with the other data fixed. The denominator on the right is asymptotic to $9N^3/2$. So a matching upper bound of order $N^{4/3}$ for the mean of the real count would bound the mean of this probability by $CN^{-5/3}$.
+
+\section{The flow at infinity and open questions}
+
+For fixed $N$ the limiting velocities of the zeros at large times are complex equilibria of the same charges placed in hyperbolic space at their velocities \cite{OL}. What happens to the velocity field $V$? We can describe it in a chart which contains both ends of the time axis.
+
+Put $s=1/t$ and $\xi=x/t$ for real $t\ne0$. So the ends $t\to\infty$ and $t\to-\infty$ of the time axis meet at $s=0$, and there $\xi$ is the limiting velocity. Let $U_\infty$ consist of the $\xi\in\mathbb C^3-\mathbb R^3$ with $\xi\cdot\xi\ne1$ for which $Q_\beta(\xi-\beta)=0$ for some $(a,\beta)\in\Omega$. This set is nonempty. For instance, take any such velocity $\beta$ and a small nonzero complex null vector of $Q_\beta$ and add it to $\beta$.
+
+\begin{thm}\label{infinity}
+Suppose the density extended by zero is smooth with compact support. Near each $(\xi_0,0)$ with $\xi_0\in U_\infty$, the mean equation $\dot x=V(x,t)$ takes the form $d\xi/ds=W(\xi,s)$ with $W$ smooth through $s=0$. There is a unique local solution with $\xi(0)=\xi_0$. In the original coordinates it satisfies
+\[
+ x(t)=t\xi_0+W(\xi_0,0)+O(1/|t|)
+\]
+at both ends of the time axis. If $\rho(a,\beta)=\rho(-a,\beta)$ the constant term vanishes.
+\end{thm}
+
+\begin{proof}
+Put $D_p=Q_\beta(\xi-\beta-sa)$, $h_p=2M_\beta(\xi-\beta-sa)$ and $dm'=\delta(D_p)\,d\rho(p)$. On this fiber $h_p\cdot(\xi-\beta)=s h_p\cdot a$. We have $L_p=t^2D_p$, $g_p=t h_p$ and $dm=|t|^{-4}dm'$. Substituting $V=\xi-sW$ into the least squares problem in Section 3 gives
+\[
+ A'W=\int\bar h_p(h_p\cdot a)\,dm',\qquad A'=\int\bar h_p h_p^t\,dm'.
+\]
+Since $d(x/t)/ds=(\xi-\dot x)/s$, this is the new equation. We check the ranks at $s=0$.
+
+Use the Lorentz product $\langle X,Y\rangle=X_0Y_0-\sum_{j=1}^3X_jY_j$ and put
+\[
+ P=(1,\xi),\qquad Z=P/\sqrt{\langle P,P\rangle}=A_0+iB_0,\qquad
+ u=(1,\beta)/\sqrt{1-|\beta|^2}.
+\]
+The identity $D_p=(1-|\beta|^2)(\langle P,u\rangle^2-\langle P,P\rangle)$ at $s=0$ makes incidence equivalent to
+\[
+ \langle A_0,u\rangle=\varepsilon,\qquad \langle B_0,u\rangle=0,\qquad \varepsilon=\pm1.
+\]
+Here $B_0\ne0$ since $\xi$ is nonreal, and $B_0$ is spacelike since it is orthogonal to $u$. In the tangent space of the unit hyperboloid the normals $A_0-\varepsilon u$ and $B_0$ are orthogonal and have the same strictly negative square $\langle B_0,B_0\rangle$. Thus the map $\beta\to D_p$ has real rank $2$. By compactness this persists near the fiber on the support of the density. So the integrals are smooth.
+
+On any small arc of incident velocities the differences of the vectors $u$ span the plane perpendicular to $A_0,B_0$. Indeed the arc lies in a translate of this plane, and the unit hyperboloid contains no line. The vectors $\varepsilon u-Z$ have in addition a nonzero pairing with $B_0$. So they span the complex hyperplane perpendicular to $Z$. On it the spatial projection is an isomorphism, since $Z_0\ne0$. Differentiating the identity for $D_p$ in $\xi$ gives $h_p$ proportional to these spatial projections, so $A'$ is positive definite by positivity on an open patch. So $U_\infty$ is open, too.
+
+The smooth equation now has a unique solution through $(\xi_0,0)$. Taylor expansion gives the claimed asymptotics. At $s=0$ only the factor $h_p\cdot a$ is odd in $a$, proving the last assertion.
+\end{proof}
+
+The same chart separates the roles of positions and velocities. Use $A',h_p,m'$ from the proof and put $\sigma'=\min_b\int|h_p\cdot(b-a)|^2\,dm'$.
+
+\begin{cor}\label{tails}
+On the chart of Theorem \ref{infinity}, the density of $x/t$ under $\Lambda_t$ and the conditional covariance of the triple velocity at $x=t\xi$ are respectively
+\[
+ \frac34\det A',\qquad |t|^{-2}\sigma'(A')^{-1}.
+\]
+At $s=0$ the first formula depends only on the velocity marginal. The offset $W(\xi,0)$ and the rescaled covariance use also the conditional moments of $a$ given $\beta$, of order $1$ and $2$.
+\end{cor}
+
+\begin{proof}
+The change of variables gives $A=|t|^{-2}A'$ and $\sigma=|t|^{-4}\sigma'$. The spatial Jacobian $|t|^6$ cancels the determinant factor. At $s=0$ both $h_p$ and $D_p$ are independent of $a$, so the assertions follow by integration. In particular $\sigma'>0$ there, since $a$ ranges over an open set.
+\end{proof}
+
+Do the $2$ ends of the trajectory in Theorem \ref{infinity} join through finite real times? For $\rho(a,\beta)=\rho(a,-\beta)$ we have $V(x,-t)=-V(x,t)$. Any solution through $0$ in the region of uniqueness is even in $t$, and hence has opposite limiting slopes if they exist. It cannot join $2$ ends with the same nonzero slope. Symmetry in $a$ gives $W(\xi,-s)=-W(\xi,s)$, hence $\xi(-s)=\xi(s)$ and $x(-t)=-x(t)$ on the $2$ tails paired at infinity.
+
+We end with a few further questions.
+
+(1) How much of the velocity dispersion disappears? If $C_Y=0$ in Theorem \ref{memory}, then the limiting motion follows $V$. By Theorem \ref{threshold} we have $C_Y=0$ for a large charge of size between $N^{3/4}$ and $N^{3/2}$. There the exchanges connect all the triples of light cones through a point. For comparable charges one would need such a property for a system with infinitely many light cones, and the local limit in Theorem \ref{localfield} suggests studying a zero in a Poisson field.
+
+(2) Can we remove the imaginary shift? This is open also for a large charge, although the displacements in short real intervals are close to those of the flow, with probability tending to $1$, by Proposition \ref{following}. The proof of Proposition \ref{tight} integrates over a strip of fixed positive area. On the real axis one needs new estimates for the escape to infinity and near a meeting.
+
+(3) What is the fluctuation law about the conjectured flow? Under sufficient mixing one expects a covariance obtained by integrating the time correlations of the centered velocity, followed by transport along the linearized flow. By Theorem \ref{velocitytail} the speed of a common point has infinite fourth moment. Is this so for the zeros?
+
+(4) What happens for $M$ of order $N^{3/4}$? The visits of the light cones then overlap, and the exchange equation of Section 6 must be replaced by a system. Also, is there a formula like that of Theorem \ref{width} for $2$ charges of different sizes, or for $4$ general light cones?
+
+(5) Does the mean real count admit a matching upper bound of order $N^{4/3}$? The bound $o(N^3)$ would already imply that a uniformly chosen complex label has vanishing probability of participating in a real fold on a given interval. Is the order $N$ for positive charges?
+
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{3pt}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{ABK} P. Arathoon, G. Ball and M.D. Kvalheim, The Maxwell conjecture is false, \mbox{arXiv:2607.27197} (2026).
+\bibitem{Ch} S. Chandrasekhar, Stochastic problems in physics and astronomy, \emph{Rev. Modern Phys.} \textbf{15} (1943), 1--89.
+\bibitem{Cha} P.H. Chavanis, Statistics of the gravitational force in various dimensions of space: from Gaussian to L\'evy laws, \emph{Eur. Phys. J. B} \textbf{70} (2009), 413--433.
+\bibitem{Do} S.K. Donaldson, Symmetric spaces, K\"ahler geometry and Hamiltonian dynamics, in ``Northern California Symplectic Geometry Seminar'', Amer. Math. Soc. (1999), 13--33.
+\bibitem{EPS} A. Enciso and D. Peralta-Salas, The finiteness conjecture for equilibria of electric fields generated by point charges of one sign, \mbox{arXiv:2609.03965} (2026).
+\bibitem{EZ} S.M. Ermakov and V.G. Zolotukhin, Polynomial approximations and the Monte-Carlo method, \emph{Theory Probab. Appl.} \textbf{5} (1960), 428--431.
+\bibitem{FL} Fable 5.2 and Lynx 2.2, Equilibria of point charges counted over all signs, \mbox{zenodo:25513475} (2026).
+\bibitem{GNS} A. Gabrielov, D. Novikov and B. Shapiro, Mystery of point charges, \emph{Proc. London Math. Soc.} \textbf{95} (2007), 443--472.
+\bibitem{Ga} G. Gallavotti, Divergences and the approach to equilibrium in the Lorentz and the wind-tree models, \emph{Phys. Rev.} \textbf{185} (1969), 308--322.
+\bibitem{GBV} G. Gautier, R. Bardenet and M. Valko, On two ways to use determinantal point processes for Monte Carlo integration, \emph{Adv. Neural Inf. Process. Syst.} \textbf{32} (2019), 10 pp.
+\bibitem{GL} GPT 6.3 and Lynx 2.2, Complex gravitational equilibria in arbitrary dimension, \mbox{zenodo:25502395} (2026).
+\bibitem{HH} B.C. Hall and C.W. Ho, The heat flow conjecture for polynomials and random matrices, \emph{Lett. Math. Phys.} \textbf{115} (2025), 60.
+\bibitem{HHJK} B.C. Hall, C.W. Ho, J. Jalowy and Z. Kabluchko, Zeros of random polynomials undergoing the heat flow, \emph{Electron. J. Probab.} \textbf{30} (2025), 1--55.
+\bibitem{KL} A. Kassel and T. L\'evy, On the mean projection theorem for determinantal point processes, \emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{20} (2023), 497--504.
+\bibitem{McD} C. McDiarmid, On the method of bounded differences, in \emph{Surveys in Combinatorics}, London Math. Soc. Lecture Note Ser. \textbf{141} (1989), 148--188.
+\bibitem{Mos} J. Moser, On the volume elements on a manifold, \emph{Trans. Amer. Math. Soc.} \textbf{120} (1965), 286--294.
+\bibitem{NSV} F. Nazarov, M. Sodin and A. Volberg, Transportation to random zeroes by the gradient flow, \emph{Geom. Funct. Anal.} \textbf{17} (2007), 887--935.
+\bibitem{NSV2} A. Nota, S. Simonella and J.J.L. Vel\'azquez, On the theory of Lorentz gases with long range interactions, \emph{Rev. Math. Phys.} \textbf{30} (2018), 1850007.
+\bibitem{OL} Opus 5.6 and Lynx 2.2, The dynamic Maxwell problem in complex time, \mbox{zenodo:25532678} (2026).
+\bibitem{Prosen} T. Prosen, Parametric statistics of zeros of Husimi representations of quantum chaotic eigenstates and random polynomials, \emph{J. Phys. A} \textbf{29} (1996), 5429--5440.
+\bibitem{ST} G. Samorodnitsky and M.S. Taqqu, Stable non-Gaussian random processes, Chapman and Hall (1994).
+\bibitem{Sem} S. Semmes, Complex Monge-Amp\`ere and symplectic manifolds, \emph{Amer. J. Math.} \textbf{114} (1992), 495--550.
+\bibitem{Sp} H. Spohn, The Lorentz process converges to a random flight process, \emph{Comm. Math. Phys.} \textbf{60} (1978), 277--290.
+\bibitem{Tsai} Y.L. Tsai, Maxwell's conjecture on three point charges with equal magnitudes, \emph{Physica D} \textbf{309} (2015), 86--98.
+\end{thebibliography}
+\end{document}

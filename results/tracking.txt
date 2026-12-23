@@ -1,0 +1,17 @@
+NumPy 2.3.5  N 100  seed 314159  radius 0.2
+16 random lifts x 8 starts  Newton failures 84  outside radius 23  duplicates 10  retained 11
+Step caps 1/256 and 1/512, real time 0 to 1.
+path  initial radius  coarse/fine splits  max |dx|  |dx(1)|  max residual  sheet mismatches
+   0    0.149280           9/0         9.82e-13  3.04e-15   9.67e-13         0
+   1    0.149503          20/10        7.76e-13  4.20e-16   9.97e-13         0
+   2    0.098028           5/1         7.74e-13  1.27e-14   9.86e-13         0
+   3    0.048216           5/0         7.58e-13  1.01e-15   9.89e-13         0
+   4    0.187500          12/6         6.25e-13  8.14e-15   9.76e-13         0
+   5    0.197793           0/0         9.34e-13  3.55e-13   9.95e-13         0
+   6    0.192098          12/2         9.87e-13  8.22e-16   9.91e-13         0
+   7    0.153726           2/0         7.17e-13  9.47e-16   9.71e-13         0
+   8    0.198614           0/0         4.32e-13  3.06e-14   9.37e-13         0
+   9    0.172192          20/9         8.45e-13  6.55e-16   1.00e-12         0
+  10    0.193878          13/3         9.75e-13  9.34e-14   9.81e-13         0
+Completed pairs 11  tracking failures 0
+Maxima  path difference 9.8667e-13  endpoint difference 3.5499e-13  relative field residual 9.9960e-13
